@@ -9,7 +9,9 @@
   "scripts": {
     "compile": "hardhat build",
     "test": "hardhat test",
-    "spike:bsc": "hardhat run scripts/spike.ts --network bscTestnet"
+    "spike:bsc": "hardhat run scripts/spike.ts --network bscTestnet",
+    "deploy:bscTestnet": "printf 'y\\n' | hardhat ignition deploy ignition/modules/VeillinePool.ts --network bscTestnet",
+    "export-abi": "node scripts/export-abi.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
@@ -17,6 +19,9 @@
   },
   "devDependencies": {
     "@fhevm/hardhat-plugin-v3": "^0.14.2",
+    "@nomicfoundation/hardhat-ignition": "^3.0.7",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.0.0",
     "@fhevm/sdk": "^0.14.9",
     "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
     "@types/node": "^22.20.5",

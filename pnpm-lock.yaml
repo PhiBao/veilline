@@ -27,9 +27,18 @@ importers:
       '@fhevm/sdk':
         specifier: ^0.14.9
         version: 0.14.10(ethers@6.18.0)(typescript@6.0.3)(viem@2.55.19(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-ignition':
+        specifier: ^3.0.7
+        version: 3.1.11(@nomicfoundation/hardhat-verify@3.1.6(hardhat@3.25.0))(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-ignition-viem':
+        specifier: ^3.0.7
+        version: 3.1.6(@nomicfoundation/hardhat-ignition@3.1.11(@nomicfoundation/hardhat-verify@3.1.6(hardhat@3.25.0))(hardhat@3.25.0))(@nomicfoundation/hardhat-verify@3.1.6(hardhat@3.25.0))(@nomicfoundation/hardhat-viem@3.1.1(hardhat@3.25.0)(viem@2.55.19(typescript@6.0.3)(zod@3.25.76)))(@nomicfoundation/ignition-core@3.1.13)(hardhat@3.25.0)(viem@2.55.19(typescript@6.0.3)(zod@3.25.76))
       '@nomicfoundation/hardhat-toolbox-viem':
         specifier: ^5.0.7
         version: 5.0.7(2c8bf16459e20ebe529a4f3db51d0706)
+      '@nomicfoundation/hardhat-verify':
+        specifier: ^3.0.0
+        version: 3.1.6(hardhat@3.25.0)
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.8
