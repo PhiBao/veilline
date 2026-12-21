@@ -99,7 +99,7 @@ writeFileSync(
       ignition: "ignition/deployments/chain-97/deployed_addresses.json",
       verified: {
         sourcify: `https://sourcify.dev/server/repo-ui/97/${pool}`,
-        etherscan: "pending ETHERSCAN_API_KEY in repo-root .env (H3)",
+        etherscan: "submitted 2026-12-21 via Etherscan V2; pending BscScan queue",
       },
     },
     null,

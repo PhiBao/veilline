@@ -16,7 +16,7 @@ Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender
 ## Proof
 
 - Deploy tx: <https://testnet.bscscan.com/tx/0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004>
-- Verified source: [Sourcify](https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB) (BscScan verification pending founder Etherscan API key)
+- Verified source: [Sourcify Exact Match](https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB) (BscScan verification submitted 2026-12-21, pending their queue)
 - Full proof log (deployment, T02 spike txs, external-run slots): [`docs/proof.md`](docs/proof.md) · machine-readable: [`docs/proof.json`](docs/proof.json)
 - Re-verify independently: `pnpm --filter @veilline/contracts verify:proof`
 - Design review + screenshots: [`docs/design-review.md`](docs/design-review.md)
@@ -125,7 +125,7 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 
 | Claim                                                    | Status                                                                                                                                                        |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pool deployed + verified on BSC testnet                  | ✅ Live (`0x29C0…07fB`, Sourcify verified; BscScan pending API key)                                                                                           |
+| Pool deployed + verified on BSC testnet                  | ✅ Live (`0x29C0…07fB`, Sourcify Exact Match; BscScan verification submitted, queued)                                                                         |
 | Encrypted inputs, ops, user decryption                   | ✅ Live in T02 spike (chain 97 txs in `docs/proof.md`)                                                                                                        |
 | Operator pull/push + silent-zero safety                  | ✅ Live in T02 spike                                                                                                                                          |
 | KMS one-bit public decryption + on-chain signature check | ✅ Live in T02 spike; tampered proofs revert in tests                                                                                                         |

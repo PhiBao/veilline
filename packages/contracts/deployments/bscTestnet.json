@@ -10,6 +10,6 @@
   "ignition": "ignition/deployments/chain-97/deployed_addresses.json",
   "verified": {
     "sourcify": "https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB",
-    "etherscan": "pending ETHERSCAN_API_KEY in repo-root .env (H3)"
+    "etherscan": "submitted 2026-12-21 via Etherscan V2; pending BscScan queue"
   }
 }

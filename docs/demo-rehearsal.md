@@ -16,24 +16,26 @@ judge self-serve/live path timing and logged-out link checks only.
 ## Logged-out access check
 
 Local production preview (headless Chromium, no wallet):
+
 - `/` renders heading + specimen + steps. PASS
 - `/pool` renders heading; live pool counters load from BSC testnet RPC without a wallet. PASS
 - `/how` renders boundary table + connect-to-try. PASS
 - `/og.png`, `/favicon.svg` return HTTP 200. PASS
 
 Public proof links (fetched logged-out):
+
 - Sourcify contract page — PASS: "VeillinePool … Exact Match", Runtime 12,314 bytes, deployer/tx match.
 - BscScan address page — automated fetch was blocked by the explorer (bot protection); chain state itself was verified directly via RPC (`verify:proof` PASS: bytecode, token(), deploy receipt). Human browsers are unaffected.
 - `https://veilline.vercel.app` and GitHub repo URL — not yet live (H4/H2 founder actions); placeholders in submission package. NEEDS-ME.
 
 ## Judge path timing (target ≤ 3:00, async-friendly)
 
-| Time | Beat | Status |
-|---|---|---|
-| 0:00–0:20 | Identity + connect + network pill | Rehearsed (disconnected/stubbed states pass e2e) |
-| 0:20–0:50 | Observer vs My view + `/how` ACL refusal | Observer verified; My-view decrypt needs injected wallet session |
-| 0:50–1:50 | Draw → repay → limit steps up (explorer beside app) | Contract path live-proved (T02 + tests); UI wallet pass pending founder session |
-| 1:50–2:30 | Default bit: request → KMS → finalize; public event vs private collapse | Contract-proved; UI pending wallet session |
-| 2:30–3:00 | Proof links + boundary summary | Verified (Sourcify/RPC/proof log) |
+| Time      | Beat                                                                    | Status                                                                          |
+| --------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 0:00–0:20 | Identity + connect + network pill                                       | Rehearsed (disconnected/stubbed states pass e2e)                                |
+| 0:20–0:50 | Observer vs My view + `/how` ACL refusal                                | Observer verified; My-view decrypt needs injected wallet session                |
+| 0:50–1:50 | Draw → repay → limit steps up (explorer beside app)                     | Contract path live-proved (T02 + tests); UI wallet pass pending founder session |
+| 1:50–2:30 | Default bit: request → KMS → finalize; public event vs private collapse | Contract-proved; UI pending wallet session                                      |
+| 2:30–3:00 | Proof links + boundary summary                                          | Verified (Sourcify/RPC/proof log)                                               |
 
 Reliable-path controls already in UI: wrong-network switch banner, test-cUSDC helper, RPC fallback, relayer retries, pending-flow resume after reload, silent-zero notices. None replaces the core claim with a recording or fixture.

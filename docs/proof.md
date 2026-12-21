@@ -4,15 +4,15 @@ Verify everything below yourself: `pnpm --filter @veilline/contracts verify:proo
 
 ## Deployment (live)
 
-| Item                    | Value                                                                                                                                                                         |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contract                | `VeillinePool` `0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB`                                                                                                                   |
-| Network                 | BNB Smart Chain testnet (chainId 97)                                                                                                                                          |
-| Deploy tx               | `0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004`                                                                                                          |
-| Explorer                | https://testnet.bscscan.com/address/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB                                                                                                |
-| Verified source         | Sourcify: https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB (BscScan/Etherscan verification pending an ETHERSCAN_API_KEY in repo-root `.env`) |
-| Asset                   | Official cUSDCMock `0xbD875FBC6048461f703691793049Da082CeF9e78` (ERC-7984, underlying USDCMock `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`)                                  |
-| Machine-readable record | `packages/contracts/deployments/bscTestnet.json`, `docs/proof.json`                                                                                                           |
+| Item                    | Value                                                                                                                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contract                | `VeillinePool` `0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB`                                                                                                                                                                         |
+| Network                 | BNB Smart Chain testnet (chainId 97)                                                                                                                                                                                                |
+| Deploy tx               | `0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004`                                                                                                                                                                |
+| Explorer                | https://testnet.bscscan.com/address/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB                                                                                                                                                      |
+| Verified source         | Sourcify Exact Match: https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB (BscScan verification submitted 2026-12-21, GUID `f6ddgjsyduynwr3ctvutmqjpzrb9eiurerg1ayu9red4qvt5nf`, pending their queue) |
+| Asset                   | Official cUSDCMock `0xbD875FBC6048461f703691793049Da082CeF9e78` (ERC-7984, underlying USDCMock `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`)                                                                                        |
+| Machine-readable record | `packages/contracts/deployments/bscTestnet.json`, `docs/proof.json`                                                                                                                                                                 |
 
 ## T02 spike evidence (team-run, chain 97 — proves primitives, not user runs)
 
