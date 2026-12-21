@@ -8,7 +8,8 @@
   },
   "scripts": {
     "compile": "hardhat build",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "spike:bsc": "hardhat run scripts/spike.ts --network bscTestnet"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
