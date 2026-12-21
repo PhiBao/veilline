@@ -146,6 +146,105 @@ contract VeillinePool is ZamaBscConfig, CreditRules {
         emit Withdrawn(msg.sender, amt);
     }
 
+    function draw(
+        externalEuint64 encryptedAmount,
+        bytes calldata inputProof,
+        uint64 termSeconds
+    ) external nonReentrant {
+        Account storage a = _accounts[msg.sender];
+        _ensureAccount(msg.sender);
+        if (a.loanActive) revert LoanActive();
+        if (termSeconds < MIN_TERM || termSeconds > MAX_TERM) revert InvalidTerm();
+        euint64 request = FHE.fromExternal(encryptedAmount, inputProof);
+        euint64 approved = FHE.min(FHE.min(request, a.creditLimit), _totalLiquidity);
+        euint64 fee = _fee(approved);
+        euint64 debt = FHE.add(approved, fee);
+        a.principal = approved;
+        a.debt = debt;
+        _totalLiquidity = FHE.sub(_totalLiquidity, approved);
+        _totalOutstanding = FHE.add(_totalOutstanding, debt);
+        a.loanActive = true;
+        a.dueDate = uint64(block.timestamp) + termSeconds;
+        a.drawTime = uint64(block.timestamp);
+        a.repayPending = false;
+        a.defaultPending = false;
+        FHE.allowThis(a.principal);
+        FHE.allow(a.principal, msg.sender);
+        FHE.allowThis(a.debt);
+        FHE.allow(a.debt, msg.sender);
+        FHE.allowThis(_totalLiquidity);
+        FHE.allowThis(_totalOutstanding);
+        _push(msg.sender, approved);
+        _counters.totalLoans += 1;
+        _pushActivity(msg.sender, 3);
+        emit LoanOpened(msg.sender, a.dueDate, termSeconds);
+    }
+
+    function repay(externalEuint64 encryptedAmount, bytes calldata inputProof) external nonReentrant {
+        Account storage a = _accounts[msg.sender];
+        _ensureAccount(msg.sender);
+        if (!a.loanActive) revert NoActiveLoan();
+        if (a.repayPending || a.defaultPending) revert PendingFlow();
+        euint64 request = FHE.fromExternal(encryptedAmount, inputProof);
+        euint64 received = _pull(msg.sender, request);
+        euint64 paid = FHE.min(received, a.debt);
+        euint64 refund = FHE.sub(received, paid);
+        euint64 debtNew = FHE.sub(a.debt, paid);
+        a.debt = debtNew;
+        _totalOutstanding = FHE.sub(_totalOutstanding, FHE.min(paid, _totalOutstanding));
+        _totalLiquidity = FHE.add(_totalLiquidity, paid);
+        FHE.allowThis(a.debt);
+        FHE.allow(a.debt, msg.sender);
+        FHE.allowThis(_totalOutstanding);
+        FHE.allowThis(_totalLiquidity);
+        FHE.allow(refund, msg.sender);
+        _push(msg.sender, refund);
+        ebool closed = FHE.eq(debtNew, FHE.asEuint64(0));
+        FHE.allowThis(closed);
+        FHE.makePubliclyDecryptable(closed);
+        a.pendingClosedBit = closed;
+        a.repayPending = true;
+        a.repaySubmittedAt = uint64(block.timestamp);
+        emit RepayCheckRequested(msg.sender, FHE.toBytes32(closed));
+    }
+
+    function finalizeRepay(
+        address account,
+        bytes calldata abiEncodedCleartexts,
+        bytes calldata decryptionProof
+    ) external nonReentrant {
+        Account storage a = _accounts[account];
+        if (!a.opened || !a.loanActive || !a.repayPending) revert NoPendingRepay();
+        bytes32[] memory handles = new bytes32[](1);
+        handles[0] = FHE.toBytes32(a.pendingClosedBit);
+        FHE.checkSignatures(handles, abiEncodedCleartexts, decryptionProof);
+        bool closed = abi.decode(abiEncodedCleartexts, (bool));
+        a.repayPending = false;
+        if (closed) {
+            euint64 principalBefore = a.principal;
+            a.loanActive = false;
+            a.principal = FHE.asEuint64(0);
+            if (a.repaySubmittedAt <= a.dueDate) {
+                ebool bigEnough = FHE.ge(principalBefore, FHE.asEuint64(MIN_SCORE_PRINCIPAL));
+                euint32 earned = FHE.select(bigEnough, FHE.asEuint32(SCORE_PER_REPAY), FHE.asEuint32(0));
+                a.score = FHE.add(a.score, earned);
+                a.creditLimit = _limitFor(a.score, a.defaultCount);
+                FHE.allow(a.creditLimit, account);
+            }
+            FHE.allowThis(a.principal);
+            FHE.allow(a.principal, account);
+            FHE.allowThis(a.score);
+            FHE.allow(a.score, account);
+            a.repaidCount += 1;
+            _counters.totalRepaid += 1;
+            _pushActivity(account, 4);
+            emit LoanRepaid(account);
+        } else {
+            _pushActivity(account, 5);
+            emit RepayPartialFinalized(account);
+        }
+    }
+
     function getAccount(address user) external view returns (AccountView memory v) {
         Account storage a = _accounts[user];
         v.opened = a.opened;
@@ -179,6 +278,20 @@ contract VeillinePool is ZamaBscConfig, CreditRules {
             uint64 src = (_activityCount - 1 - i) % cap;
             out[i] = _activity[src];
         }
+    }
+
+    /// @dev 1% flat fee via plaintext scalars only (no ciphertext/ciphertext division in FHEVM 0.14.9).
+    function _fee(euint64 amount) internal returns (euint64 fee) {
+        fee = FHE.div(FHE.mul(amount, uint64(FEE_BPS)), uint64(BPS));
+        FHE.allowThis(fee);
+    }
+
+    function _limitFor(euint32 score, uint32 defaultCount) internal returns (euint64 lim) {
+        lim = FHE.asEuint64(defaultCount == 0 ? STARTER_LIMIT : REDUCED_STARTER_LIMIT);
+        lim = FHE.select(FHE.ge(score, FHE.asEuint32(TIER1_SCORE)), FHE.asEuint64(TIER1_LIMIT), lim);
+        lim = FHE.select(FHE.ge(score, FHE.asEuint32(TIER2_SCORE)), FHE.asEuint64(TIER2_LIMIT), lim);
+        lim = FHE.select(FHE.ge(score, FHE.asEuint32(TIER3_SCORE)), FHE.asEuint64(TIER3_LIMIT), lim);
+        FHE.allowThis(lim);
     }
 
     function _ensureAccount(address user) internal {
