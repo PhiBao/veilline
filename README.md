@@ -4,7 +4,7 @@
 
 Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender, credit bureau, or financial advisor. cUSDC has no value. Not affiliated with or endorsed by Zama or BNB Chain.
 
-- **Live app:** https://veilline.vercel.app (deployment pending founder Vercel auth; run locally per [Running](#running) until then — preview verified locally)
+- **Live app:** https://veilline.vercel.app
 - **Contract:** [`VeillinePool`](https://testnet.bscscan.com/address/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB) on BNB Smart Chain testnet (97)
 
 ## Try it in 60 seconds
@@ -119,7 +119,7 @@ Environment variables (names only in `.env.example`): `BSC_TESTNET_RPC_URL`, `BS
 
 ## Demo
 
-Deployed app: https://veilline.vercel.app (pending founder Vercel auth; local preview verified end-to-end by build + e2e). Judge path (self-serve, ~3 minutes): connect + switch network → toggle Observer/My view → Get test cUSDC → Open file → Draw → Repay (watch KMS bit + tier step) → `/how` ACL refusal → explorer beside the app (ciphertext only). Required setup: BSC testnet wallet with tBNB gas + test cUSDC from the in-app helper. Try first: the Privacy Lens toggle on My line.
+Deployed app: https://veilline.vercel.app (Vercel production, verified logged-out render + e2e). Judge path (self-serve, ~3 minutes): connect + switch network → toggle Observer/My view → Get test cUSDC → Open file → Draw → Repay (watch KMS bit + tier step) → `/how` ACL refusal → explorer beside the app (ciphertext only). Required setup: BSC testnet wallet with tBNB gas + test cUSDC from the in-app helper. Try first: the Privacy Lens toggle on My line.
 
 ## Verification
 
