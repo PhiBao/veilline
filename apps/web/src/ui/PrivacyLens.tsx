@@ -22,6 +22,7 @@ export default function PrivacyLens() {
         type="button"
         className={lens === "observer" ? "lens-btn lens-active" : "lens-btn"}
         aria-pressed={lens === "observer"}
+        title="Public view — ciphertext only"
         onClick={() => setLens("observer")}
       >
         Observer
@@ -30,6 +31,7 @@ export default function PrivacyLens() {
         type="button"
         className={lens === "mine" ? "lens-btn lens-active" : "lens-btn"}
         aria-pressed={lens === "mine"}
+        title="Only your wallet can decrypt your file"
         onClick={() => void chooseMine()}
       >
         My view

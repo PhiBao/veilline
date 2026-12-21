@@ -1,6 +1,7 @@
 import { Link, Route, Switch } from "wouter";
 import { LensProvider } from "./hooks/useLens.tsx";
 import { WalletProvider } from "./hooks/useWallet.tsx";
+import How from "./routes/How.tsx";
 import Line from "./routes/Line.tsx";
 import Pool from "./routes/Pool.tsx";
 import AppShell from "./ui/AppShell.tsx";
@@ -26,12 +27,7 @@ export default function App() {
           <Switch>
             <Route path="/" component={Line} />
             <Route path="/pool" component={Pool} />
-            <Route path="/how">
-              <Placeholder
-                title="What stays sealed. Who can read it. Try it."
-                body="The full privacy boundary, live ACL check, and proof links arrive with the finished app."
-              />
-            </Route>
+            <Route path="/how" component={How} />
             <Route>
               <Placeholder
                 title="This page is sealed."

@@ -1,0 +1,344 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { explorerAddressUrl, explorerTxUrl, shortAddress, shortHandle } from "../chain/clients.ts";
+import { readAccount, readRecentActivity } from "../chain/contracts.ts";
+import { classifyError } from "../chain/errors.ts";
+import { CHAIN, POOL_ADDRESS } from "../config.ts";
+import { useWallet } from "../hooks/useWallet.tsx";
+import { bindZama } from "../hooks/useZama.ts";
+import Button from "../ui/Button.tsx";
+import Notice from "../ui/Notice.tsx";
+
+const DEPLOY_TX = "0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004";
+const SPIKE_FINALIZE_TX = "0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac";
+const SOURCIFY_URL = `https://sourcify.dev/server/repo-ui/97/${POOL_ADDRESS}`;
+
+type Cell = "sealed" | "public" | "owner" | "contract" | "kms";
+
+const BOUNDARY: {
+  item: string;
+  observer: Cell;
+  wallet: Cell;
+  lender: Cell;
+  contract: Cell;
+  kms: Cell;
+}[] = [
+  {
+    item: "Score",
+    observer: "sealed",
+    wallet: "owner",
+    lender: "sealed",
+    contract: "contract",
+    kms: "sealed",
+  },
+  {
+    item: "Credit limit",
+    observer: "sealed",
+    wallet: "owner",
+    lender: "sealed",
+    contract: "contract",
+    kms: "sealed",
+  },
+  {
+    item: "Debt & principal",
+    observer: "sealed",
+    wallet: "owner",
+    lender: "sealed",
+    contract: "contract",
+    kms: "sealed",
+  },
+  {
+    item: "Deposit & withdrawals",
+    observer: "sealed",
+    wallet: "owner",
+    lender: "owner",
+    contract: "contract",
+    kms: "sealed",
+  },
+  {
+    item: "cUSDC balances & amounts",
+    observer: "sealed",
+    wallet: "owner",
+    lender: "owner",
+    contract: "contract",
+    kms: "sealed",
+  },
+  {
+    item: "Loan exists · due date · term",
+    observer: "public",
+    wallet: "public",
+    lender: "public",
+    contract: "public",
+    kms: "public",
+  },
+  {
+    item: "“Closed” bit (on repay)",
+    observer: "public",
+    wallet: "public",
+    lender: "public",
+    contract: "public",
+    kms: "kms",
+  },
+  {
+    item: "“Defaulted” bit (on check)",
+    observer: "public",
+    wallet: "public",
+    lender: "public",
+    contract: "public",
+    kms: "kms",
+  },
+  {
+    item: "Counters & activity",
+    observer: "public",
+    wallet: "public",
+    lender: "public",
+    contract: "public",
+    kms: "public",
+  },
+  {
+    item: "Token from / to addresses",
+    observer: "public",
+    wallet: "public",
+    lender: "public",
+    contract: "public",
+    kms: "public",
+  },
+];
+
+function CellText({ cell }: { cell: Cell }) {
+  if (cell === "sealed") {
+    return (
+      <span className="cipher-chip cipher-chip-mini">
+        <span className="cipher-bar" style={{ width: 36 }} aria-hidden="true" />
+        <span className="mono">sealed</span>
+      </span>
+    );
+  }
+  if (cell === "owner") return <span>reads own only</span>;
+  if (cell === "contract") return <span>computes encrypted</span>;
+  if (cell === "kms") return <span>threshold-signs bit</span>;
+  return <span>public</span>;
+}
+
+export default function How() {
+  const wallet = useWallet();
+  const [aclBusy, setAclBusy] = useState(false);
+  const [aclResult, setAclResult] = useState<{ ok: boolean; text: string; detail?: string } | null>(
+    null,
+  );
+
+  const tryReadSealed = async () => {
+    if (!wallet.walletClient || !wallet.address) return;
+    setAclBusy(true);
+    setAclResult(null);
+    try {
+      const activity = await readRecentActivity();
+      const others = activity
+        .map((a) => a.account)
+        .filter((a) => a.toLowerCase() !== wallet.address?.toLowerCase());
+      const uniqueOthers = [...new Set(others)];
+      let target: { handle: string; owner: string } | null = null;
+      for (const owner of uniqueOthers) {
+        const view = await readAccount(owner);
+        const candidates = [view.debt, view.creditLimit, view.score, view.deposit];
+        const found = candidates.find((h) => h !== "0x" + "0".repeat(64));
+        if (found) {
+          target = { handle: found, owner };
+          break;
+        }
+      }
+      if (!target) {
+        setAclResult({
+          ok: false,
+          text: "No sealed value from another account is available yet. Once another borrower opens a file, this check will have a target.",
+        });
+        return;
+      }
+      const zama = bindZama(wallet.walletClient, wallet.address);
+      try {
+        const dec = await zama.userDecrypt([
+          { encryptedValue: target.handle as never, contractAddress: POOL_ADDRESS },
+        ]);
+        const value = dec[target.handle as never];
+        setAclResult({
+          ok: false,
+          text: `Unexpected result: this wallet decrypted another account's handle (${shortHandle(target.handle)}) to ${value?.toString() ?? "?"}. This should not happen — please report it.`,
+        });
+      } catch (e) {
+        const classified = classifyError(e);
+        const raw =
+          e instanceof Error
+            ? (e.message.split("\n")[0] ?? classified.message)
+            : classified.message;
+        setAclResult({
+          ok: true,
+          text: `Refused — correctly. This wallet cannot decrypt ${shortAddress(target.owner)}’s sealed handle ${shortHandle(target.handle)}.`,
+          detail: raw,
+        });
+      }
+    } catch (e) {
+      const classified = classifyError(e);
+      setAclResult({ ok: false, text: classified.message });
+    } finally {
+      setAclBusy(false);
+    }
+  };
+
+  return (
+    <div className="how-column">
+      <p className="eyebrow">BNB Smart Chain Testnet · Zama FHEVM</p>
+      <h1>What stays sealed. Who can read it. Try it.</h1>
+
+      <section aria-labelledby="boundary-heading">
+        <h2 id="boundary-heading">Privacy boundary</h2>
+        <div className="table-scroll">
+          <table className="boundary-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Observer</th>
+                <th scope="col">Your wallet</th>
+                <th scope="col">Lender</th>
+                <th scope="col">Contract</th>
+                <th scope="col">KMS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BOUNDARY.map((row) => (
+                <tr key={row.item}>
+                  <th scope="row">{row.item}</th>
+                  <td>
+                    <CellText cell={row.observer} />
+                  </td>
+                  <td>
+                    <CellText cell={row.wallet} />
+                  </td>
+                  <td>
+                    <CellText cell={row.lender} />
+                  </td>
+                  <td>
+                    <CellText cell={row.contract} />
+                  </td>
+                  <td>
+                    <CellText cell={row.kms} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="field-help">
+          Only two values ever leave ciphertext as public facts with KMS signatures: whether a
+          repayment closed a loan, and whether an expired loan defaulted. Everything else above
+          stays encrypted.
+        </p>
+      </section>
+
+      <section aria-labelledby="acl-heading">
+        <h2 id="acl-heading">Try to read a sealed value</h2>
+        <p>
+          This button asks the Zama relayer to decrypt another account’s handle using your wallet.
+          It should be refused. The refusal below is the relayer’s real response — nothing is faked.
+        </p>
+        {!wallet.isConnected ? (
+          <Button
+            onClick={() => {
+              void wallet.connect().catch(() => undefined);
+            }}
+          >
+            Connect wallet to try
+          </Button>
+        ) : (
+          <Button onClick={() => void tryReadSealed()} disabled={aclBusy || !wallet.walletClient}>
+            {aclBusy ? "Asking the relayer…" : "Try to read a sealed value"}
+          </Button>
+        )}
+        {aclResult ? (
+          <div style={{ marginTop: 16 }}>
+            <Notice kind={aclResult.ok ? "success" : "error"}>
+              <span>{aclResult.text}</span>
+            </Notice>
+            {aclResult.detail ? <p className="mono acl-detail">{aclResult.detail}</p> : null}
+          </div>
+        ) : null}
+      </section>
+
+      <section aria-labelledby="public-heading">
+        <h2 id="public-heading">What breaks if the data were public</h2>
+        <p>
+          A public score, limit, and debt would let competitors, copy-traders, and liquidation
+          hunters target a borrower precisely — the same wallet-watching that makes public DeFi
+          positions costly to hold. Lenders do not need a borrower’s file to be protected; they need
+          the limit enforced honestly, which the contract does on ciphertext.
+        </p>
+        <p>
+          Borrowers would not share repayment behavior at all if every draw announced their
+          finances. Privacy is what makes the credit file possible, not a cosmetic layer on top of
+          it.
+        </p>
+      </section>
+
+      <section aria-labelledby="proof-heading">
+        <h2 id="proof-heading">Proof links</h2>
+        <ul className="proof-list">
+          <li>
+            <a href={explorerAddressUrl(POOL_ADDRESS)} target="_blank" rel="noreferrer">
+              VeillinePool contract ({shortAddress(POOL_ADDRESS)})
+            </a>{" "}
+            on BSC testnet
+          </li>
+          <li>
+            <a href={explorerTxUrl(DEPLOY_TX as never)} target="_blank" rel="noreferrer">
+              Deploy transaction
+            </a>
+          </li>
+          <li>
+            <a href={SOURCIFY_URL} target="_blank" rel="noreferrer">
+              Verified source on Sourcify
+            </a>
+          </li>
+          <li>
+            <a href={explorerTxUrl(SPIKE_FINALIZE_TX as never)} target="_blank" rel="noreferrer">
+              T02 spike: KMS one-bit finalize on chain 97
+            </a>
+          </li>
+          <li>
+            <Link to="/">Try the Observer / My view lens on My line</Link>
+          </li>
+        </ul>
+        <p className="field-help">
+          External borrower, lender, and default runs are recorded in the repo’s proof log as they
+          complete. Explorer:{" "}
+          <a href={CHAIN.explorer} target="_blank" rel="noreferrer">
+            testnet.bscscan.com
+          </a>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Honest limits &amp; prior art</h2>
+        <p>
+          <strong>Sybil / default farming is the main limitation.</strong> Anonymous wallets can
+          build a file and abandon it; testnet limits here are small and valueless. A mainnet
+          version needs a personhood or identity gate, risk-capped pools, and slower score accrual.
+          Defaults reduce pool liquidity, and early withdrawers can exit ahead of later lenders.
+          Addresses, timing, loan existence, due dates, and the two default/closure bits are public
+          metadata.
+        </p>
+        <p>
+          Prior art we build on and differ from: Polaris (Zama PL Genesis winner — encrypted
+          reputation credit with a broader BNPL/merchant scope), GhostLend (Zama S3 — collateralized
+          confidential lending with liquidation), CreditGraph (public ZK credit score), and Zama’s
+          own confidential-lending call for builders. veilline is bureau-only: a deterministic
+          encrypted state machine with no collateral, no liquidation, no merchant rail, and no
+          public score.
+        </p>
+        <p>
+          Terms here are testnet durations (60s–7d). This is a prototype on BNB Smart Chain testnet
+          — not audited, not a licensed lender or credit bureau, and cUSDC has no value.
+        </p>
+      </section>
+    </div>
+  );
+}

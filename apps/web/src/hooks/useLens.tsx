@@ -20,9 +20,14 @@ interface LensContextValue {
 
 const LensContext = createContext<LensContextValue | null>(null);
 
+/** Pure: stored preference resolution (exported for tests). */
+export function resolveInitialLens(stored: string | null): Lens {
+  return stored === "mine" ? "mine" : "observer";
+}
+
 function initialLens(): Lens {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "mine" ? "mine" : "observer";
+    return resolveInitialLens(localStorage.getItem(STORAGE_KEY));
   } catch {
     return "observer";
   }

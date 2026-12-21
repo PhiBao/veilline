@@ -633,6 +633,54 @@ h2 {
 .test-token-toggle .panel {
   width: 100%;
 }
+.how-column {
+  max-width: 760px;
+  padding-top: 40px;
+}
+.how-column section {
+  margin-top: 40px;
+}
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+}
+.boundary-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+.boundary-table th,
+.boundary-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.boundary-table thead th {
+  background: var(--paper-3);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.boundary-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cipher-chip-mini {
+  gap: 6px;
+}
+.acl-detail {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  word-break: break-word;
+}
+.proof-list {
+  line-height: 28px;
+  padding-left: 20px;
+}
 .page-head {
   max-width: 760px;
   padding-top: 40px;
