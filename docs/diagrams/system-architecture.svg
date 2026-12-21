@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Georgia, serif">
+  <rect width="1200" height="760" fill="#F3EFE6"/>
+  <text x="48" y="52" font-size="30" font-weight="bold" fill="#171512">What runs where</text>
+  <text x="48" y="82" font-size="16" fill="#5A5448">No backend. No database. No keeper. The browser, the chain, and the Zama relayer do everything.</text>
+
+  <!-- Browser -->
+  <g>
+    <rect x="48" y="140" width="360" height="300" fill="#FFFFFF" stroke="#171512" stroke-width="2"/>
+    <text x="72" y="182" font-size="21" font-weight="bold" fill="#171512">Browser (static SPA)</text>
+    <text x="72" y="216" font-size="16" fill="#171512">Injected wallet (EIP-1193)</text>
+    <text x="72" y="246" font-size="16" fill="#171512">viem reads + writes (chain 97)</text>
+    <text x="72" y="276" font-size="16" fill="#171512">Zama SDK web() worker</text>
+    <text x="92" y="302" font-size="15" fill="#5A5448">encrypt inputs · user decrypt</text>
+    <text x="92" y="326" font-size="15" fill="#5A5448">public decrypt (2 bits)</text>
+    <text x="72" y="356" font-size="16" fill="#171512">Flow machines + Privacy Lens</text>
+    <text x="72" y="386" font-size="16" fill="#171512">Hosted static on Vercel</text>
+  </g>
+
+  <!-- Chain -->
+  <g>
+    <rect x="520" y="140" width="360" height="300" fill="#E1ECE4" stroke="#1E4B3A" stroke-width="2"/>
+    <text x="544" y="182" font-size="21" font-weight="bold" fill="#1E4B3A">BSC testnet (97)</text>
+    <text x="544" y="216" font-size="16" fill="#171512">VeillinePool.sol</text>
+    <text x="564" y="242" font-size="15" fill="#5A5448">encrypted score/limit/debt</text>
+    <text x="544" y="272" font-size="16" fill="#171512">cUSDCMock (official ERC-7984)</text>
+    <text x="544" y="302" font-size="16" fill="#171512">Zama host contracts</text>
+    <text x="564" y="328" font-size="15" fill="#5A5448">ACL · FHEVMExecutor · KMSVerifier</text>
+    <text x="544" y="358" font-size="16" fill="#171512">Public counters + activity ring</text>
+    <text x="544" y="388" font-size="16" fill="#171512">No public TVL, no indexer needed</text>
+  </g>
+
+  <!-- Relayer -->
+  <g>
+    <rect x="960" y="140" width="192" height="300" fill="#EAE4D6" stroke="#171512" stroke-width="2"/>
+    <text x="980" y="182" font-size="20" font-weight="bold" fill="#171512">Zama relayer</text>
+    <text x="980" y="212" font-size="15" fill="#171512">testnet (no API key)</text>
+    <text x="980" y="248" font-size="15" fill="#171512">input proofs</text>
+    <text x="980" y="276" font-size="15" fill="#171512">user decrypt</text>
+    <text x="980" y="304" font-size="15" fill="#171512">public decrypt</text>
+    <text x="980" y="344" font-size="15" fill="#5A5448">KMS threshold signs</text>
+    <text x="980" y="366" font-size="15" fill="#5A5448">results + proofs</text>
+  </g>
+
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#171512"/>
+    </marker>
+  </defs>
+  <line x1="408" y1="240" x2="512" y2="240" stroke="#171512" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <text x="460" y="226" font-size="14" fill="#171512" text-anchor="middle">RPC</text>
+  <line x1="880" y1="290" x2="952" y2="290" stroke="#171512" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <text x="916" y="276" font-size="14" fill="#171512" text-anchor="middle">SDK</text>
+  <line x1="408" y1="340" x2="952" y2="340" stroke="#5A5448" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arr2)"/>
+  <text x="680" y="328" font-size="14" fill="#5A5448" text-anchor="middle">reads via publicClient (fallback RPC)</text>
+
+  <!-- bottom notes -->
+  <g>
+    <rect x="48" y="500" width="1104" height="150" fill="#FFFFFF" stroke="#C9C0AD" stroke-width="1.5"/>
+    <text x="72" y="542" font-size="18" font-weight="bold" fill="#171512">Why there is no server</text>
+    <text x="72" y="572" font-size="16" fill="#171512">• No secrets or privileged operations — writes are wallet-signed, finalizes are permissionless.</text>
+    <text x="72" y="598" font-size="16" fill="#171512">• No persistence — contract views (account, counters, last-20 activity) replace an indexer/database.</text>
+    <text x="72" y="624" font-size="16" fill="#171512">• No cron/keeper — overdue checks are triggered from the UI; pending KMS handles persist on-chain.</text>
+  </g>
+
+  <text x="48" y="710" font-size="15" fill="#5A5448">Deploy target: Vercel static (veilline.vercel.app). Secrets live only in the deployer env/keystore — never in the bundle.</text>
+</svg>

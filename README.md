@@ -1,22 +1,155 @@
 # veilline
 
-> The credit bureau nobody can read.
+> The credit bureau nobody can read — your repayment history stays encrypted, grows your borrowing limit inside the contract, and unlocks uncollateralized cUSDC credit lines while lenders only see that you qualified.
 
 Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender, credit bureau, or financial advisor. cUSDC has no value. Not affiliated with or endorsed by Zama or BNB Chain.
 
-Your repayment history stays encrypted, grows your borrowing limit inside the contract, and unlocks uncollateralized cUSDC credit lines while lenders only see that you qualified.
+- **Live app:** https://veilline.vercel.app (deployment pending founder Vercel auth; run locally per [Running](#running) until then — preview verified locally)
+- **Contract:** [`VeillinePool`](https://testnet.bscscan.com/address/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB) on BNB Smart Chain testnet (97)
 
 ## Try it in 60 seconds
 
-1. Switch your wallet to BNB Smart Chain Testnet (chain 97) and get test cUSDC in the app.
-2. Open your file, draw privately, and reveal your line in My view.
-3. Repay on time and watch your limit step up — still encrypted to everyone else.
+1. Open the app, connect an injected wallet, and switch to **BNB Smart Chain Testnet (97)** (one click from the banner). Click **Get test cUSDC** to mint + wrap test tokens.
+2. Stay in **Observer** view: the credit file shows only ciphertext bars and handles. Switch to **My view**, sign once, and watch only your numbers un-redact.
+3. **Open your file → Draw 100 cUSDC → Repay 101** and watch your limit step up to 250 — still invisible to everyone else. Verify any hash on the explorer: amounts never appear.
 
-## Status
+## Proof
 
-In build. See `docs/` for proof, privacy model, and spike results as they land.
+- Deploy tx: <https://testnet.bscscan.com/tx/0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004>
+- Verified source: [Sourcify](https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB) (BscScan verification pending founder Etherscan API key)
+- Full proof log (deployment, T02 spike txs, external-run slots): [`docs/proof.md`](docs/proof.md) · machine-readable: [`docs/proof.json`](docs/proof.json)
+- Re-verify independently: `pnpm --filter @veilline/contracts verify:proof`
+- Design review + screenshots: [`docs/design-review.md`](docs/design-review.md)
 
-## Links
+## Product
 
-- Live app: coming soon (`https://veilline.vercel.app`)
-- Contract: coming soon (BSC testnet)
+**What it is.** veilline is an encrypted credit bureau on BNB Chain. A borrower’s repayment behavior updates an encrypted score and credit limit inside a single FHEVM contract; loans are drawn and repaid in confidential cUSDC with no collateral and no liquidation. Lenders fund the pool, earn the 1% flat origination fee, and never see any borrower’s file.
+
+**Who it is for.** A repeat BSC DeFi borrower with no spare collateral — e.g., a 29-year-old remote trader/creator in Southeast Asia who borrows weekly, keeps income in stablecoins, and today must over-lock ~$150 to borrow $100 while wallet-watching bots see the position. Secondary user: a cUSDC holder funding the pool for fees without seeing anyone’s finances.
+
+**Problem.** DeFi credit is overcollateralized-only, and public positions are liquidatable by anyone watching. Onchain reputation is either public and graphable or absent. Workarounds — overcollateralized loops, custodial CeFi credit, or no credit — all leak data or lock capital.
+
+**Value proposition.** A 100 cUSDC starter line with zero collateral; each full on-time repayment adds 100 encrypted points and steps the limit up (100 → 250 → 600 → 1,500 cUSDC); score, limit, debt, and deposit decrypt only in the owner’s wallet; a missed term is settled by a one-bit KMS check that resets the file privately.
+
+**Why now.** Zama Protocol went live on BNB Smart Chain testnet on 2026-12-15 with official ERC-7984 cUSDCMock, and Zama’s own confidential-lending builder call describes exactly this primitive (encrypted credit score → uncollateralized borrowing → default decryption rights). FHE now lets a contract maintain and enforce that state on ciphertext — previously it required public execution or a trusted custodian.
+
+**Key product insight.** Reputation as encrypted state: the contract observes repayment events itself, so underwriting needs no self-reported data, no trusted bureau, and no offchain risk agent — and no lender ever reads the file.
+
+## User Experience
+
+- **Primary workflow:** Connect → Open your file → Draw (encrypted amount, testnet term) → Repay full (operator approval → repay tx → KMS closure bit → finalize) → limit steps up. Overdue loans: anyone can run the one-bit default check.
+- **Activation moment:** First draw un-redacts “Your line” in My view — only your wallet can read it.
+- **Signature interaction:** The **Privacy Lens** (Observer ↔ My view). Observer shows real ciphertext handles and public counters; My view asks your wallet for a permit and resolves only your numbers. The tier ladder marker is sealed in Observer view and positioned by your real score in My view.
+- **Differentiation:** Nothing to learn about encrypted state — every wait is narrated (encrypting → confirm → mined → KMS bit → finalizing → decrypting), failures never show fake numbers, and `/how` proves the boundary live (including a real ACL refusal when you try to read someone else’s handle).
+
+## Innovation
+
+**What is genuinely novel.** A credit file computed, updated, and enforced entirely on encrypted data: score, limit, debt, and deposit never leave ciphertext except two KMS-attested booleans (loan closed? defaulted?). Branchless encrypted clamping means even a failed draw cannot binary-search a borrower’s limit from revert reasons.
+
+**What technology enables it.** Zama FHEVM on BNB Smart Chain testnet: encrypted types (`euint32/euint64/ebool`), ACL-scoped user decryption, KMS public decryption of exactly two bits, and the official ERC-7984 cUSDCMock. Remove FHE and the product becomes either a public credit registry or a custodied bureau — the core promise breaks.
+
+**Why it is not a thin wrapper.** The contract is a deterministic credit state machine (tiers, fees, two-phase repay/default finality, pool loss accounting), not a token transfer with a privacy flag. Lending logic, ACL hygiene, async KMS state machines, and silent-zero handling are all custom-built and tested.
+
+## Hackathon Relevance
+
+- **Track:** Zama — Confidential Onchain Finance (BNB Privacy Hackathon, HackQuest). This is our only track claim (HackQuest allows one track selection).
+- **Bonus pool note:** Zama Season 6 also offers a bonus pool for prior-season submitters who win with a Zama-integrated project (same GitHub account, no extra application) — recorded as fact only; we claim the Zama track regardless.
+
+### Sponsor integration map (Zama Protocol — every integration is load-bearing)
+
+| Integration                                                       | Job in the product                                              | Where                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ZamaBscConfig` (FHEVM 0.14.9, chain 97)                          | Routes ACL/executor/KMS host contracts on BSC testnet           | [`VeillinePool.sol:5`](packages/contracts/contracts/VeillinePool.sol#L5), [`:9`](packages/contracts/contracts/VeillinePool.sol#L9)                                                                                                                                                                      |
+| Encrypted inputs (`FHE.fromExternal`)                             | Every amount enters encrypted (deposit/withdraw/draw/repay)     | [`VeillinePool.sol:118`](packages/contracts/contracts/VeillinePool.sol#L118) (+133/158/188)                                                                                                                                                                                                             |
+| Encrypted compute (`ge/min/select/mul/div` scalars)               | Limit/tier math, branchless clamps, 1% fee                      | [`CreditRules.sol`](packages/contracts/contracts/lib/CreditRules.sol), `_fee`/`_limitFor` in VeillinePool                                                                                                                                                                                               |
+| KMS public decryption (exactly 2 call sites)                      | `closed` bit on repay; `defaulted` bit on default check         | [`VeillinePool.sol:204`](packages/contracts/contracts/VeillinePool.sol#L204), [`:255`](packages/contracts/contracts/VeillinePool.sol#L255); verified by `checkSignatures` at [`:220`](packages/contracts/contracts/VeillinePool.sol#L220), [`:272`](packages/contracts/contracts/VeillinePool.sol#L272) |
+| ERC-7984 pull/push (`allowTransient` + actual-transferred handle) | Silent-zero-safe confidential transfers with official cUSDCMock | [`VeillinePool.sol:387`](packages/contracts/contracts/VeillinePool.sol#L387) (`_pull`/`_push`)                                                                                                                                                                                                          |
+| Browser SDK (`@zama-fhe/sdk`, `bscTestnet` + `web()`)             | Client encryption, permit user-decryption, public decryption    | [`chain/zama.ts`](apps/web/src/chain/zama.ts) (`encryptAmount`:50, `userDecrypt`:69, `publicDecrypt`:96, `ensurePermits`:41)                                                                                                                                                                            |
+
+### How we address each Zama judging criterion
+
+| Criterion                                                          | Evidence                                                                                                                                                                          |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use case — confidentiality unlocks something new; breaks if public | Private behavioral credit file with zero collateral; public version would expose score/limit/debt to targeting and liquidators. See [/how boundary table](docs/privacy-model.md). |
+| Confidentiality design — what stays encrypted, who decrypts        | `docs/privacy-model.md` + live `/how` ACL refusal demo; exactly two KMS bits ever leave ciphertext.                                                                               |
+| Functionality — end-to-end on BSC testnet                          | Live `VeillinePool` + T02 spike txs + 27 contract tests (draw/repay/tiers/default incl. tamper/replay/cross-account) + external-run slots in `docs/proof.md`.                     |
+| UX — encrypted state feels simple                                  | Privacy Lens, narrated TxSteps, plain error copy, test-cUSDC helper, wrong-network recovery.                                                                                      |
+| Mainnet readiness — clean, tested, documented                      | Verified source (Sourcify), `docs/security.md` threat model, HCU/size report, deterministic constants, no backend, small single-contract scope.                                   |
+
+## Provenance
+
+- **Built during the hackathon:** everything in this repo — `VeillinePool.sol`, constants, deploy/export/verify scripts, Hardhat tests, spike, web app (all flows, Privacy Lens, `/how`, activity), docs and diagrams. Fresh repo, per-task commit history from minute one.
+- **Reused libraries (pinned):** `@fhevm/solidity 0.14.9`, `@fhevm/hardhat-plugin-v3`, Hardhat 3, `@zama-fhe/sdk 3.9.2`, `@nomicfoundation/hardhat-ignition` + `-verify`, viem, Vite/React/wouter, fontsource fonts. No OpenZeppelin confidential-contracts dependency (minimal ERC-7984 interface instead; avoids a peer-version mismatch). No prior-project code reused; prior Zama FHEVM experience (Season 5) informed design only.
+- **AI tools:** AI coding assistants were used for discovery, planning, and implementation assistance throughout; all code was executed and verified in this environment (live testnet txs, test suites, browser render checks).
+- **Prior art (disclosed, differentiated):** Polaris — Private Credit for Web3 (Zama PL Genesis winner; encrypted reputation BNPL/merchant credit, localhost prototype), GhostLend (Zama S3; collateralized confidential lending/leverage with liquidation bit), CreditGraph (public ZK credit score, Arbitrum), and Zama’s Feb-2025 confidential-lending builder call (encrypted credit scores → uncollateralized borrowing). veilline differs as a bureau-only deterministic encrypted state machine on BSC testnet: no collateral, no liquidation, no merchant rail, no public score — only two booleans ever leave ciphertext.
+
+## Architecture
+
+No backend (see `docs/privacy-model.md` for the boundary and [Diagrams](#diagrams) below). The browser talks directly to BSC testnet RPC (viem, publicnode + BSC fallback) and to the Zama shared testnet relayer via the SDK `web()` transport; the single `VeillinePool` contract holds all state on-chain; default/repay finalization is permissionless from any wallet. Static hosting only.
+
+Diagrams: [`credit-state-machine.svg`](docs/diagrams/credit-state-machine.svg) (how a file becomes a line) · [`privacy-boundary.svg`](docs/diagrams/privacy-boundary.svg) (who can read what) · [`system-architecture.svg`](docs/diagrams/system-architecture.svg) (what runs where).
+
+Key files: [`VeillinePool.sol`](packages/contracts/contracts/VeillinePool.sol) · [`CreditRules.sol`](packages/contracts/contracts/lib/CreditRules.sol) · [`chain/zama.ts`](apps/web/src/chain/zama.ts) · flows in [`apps/web/src/flows/`](apps/web/src/flows/) · routes in [`apps/web/src/routes/`](apps/web/src/routes/).
+
+One correction from the T02 spike: FHEVM 0.14.9 division is encrypted ÷ plaintext scalar only, so the 1% fee uses scalar mul/div (`packages/contracts/contracts/VeillinePool.sol`, `_fee`). Semantics unchanged.
+
+## Running
+
+Prerequisites: Node ≥ 22.23.4, pnpm 11.29.1 (see `package.json`).
+
+```bash
+pnpm install
+cp .env.example .env   # set BSC_TESTNET_PRIVATE_KEY (testnet deployer) — never commit .env
+```
+
+| Task                         | Command                                               |
+| ---------------------------- | ----------------------------------------------------- |
+| Compile contracts            | `pnpm --filter @veilline/contracts compile`           |
+| Contract tests (27)          | `pnpm --filter @veilline/contracts test`              |
+| T02 live spike (re-runnable) | `pnpm --filter @veilline/contracts spike:bsc`         |
+| Deploy to BSC testnet        | `pnpm --filter @veilline/contracts deploy:bscTestnet` |
+| Export ABIs/addresses        | `pnpm --filter @veilline/contracts export-abi`        |
+| Verify proof on-chain        | `pnpm --filter @veilline/contracts verify:proof`      |
+| Web dev server               | `pnpm --filter @veilline/web dev`                     |
+| Web build                    | `pnpm --filter @veilline/web build`                   |
+| Web unit tests               | `pnpm --filter @veilline/web test`                    |
+| Web e2e (Playwright)         | `pnpm --filter @veilline/web e2e`                     |
+
+Environment variables (names only in `.env.example`): `BSC_TESTNET_RPC_URL`, `BSC_TESTNET_RPC_FALLBACK_URL`, `BSC_TESTNET_PRIVATE_KEY` (or legacy `PRIVATE_KEY`, deploy only), `ETHERSCAN_API_KEY` (verification only), `VITE_BSC_TESTNET_RPC_URL`, `VITE_BSC_TESTNET_RPC_FALLBACK_URL`. Contract addresses come from generated `packages/contracts/abi/addresses.ts`, not env.
+
+## Demo
+
+Deployed app: https://veilline.vercel.app (pending founder Vercel auth; local preview verified end-to-end by build + e2e). Judge path (self-serve, ~3 minutes): connect + switch network → toggle Observer/My view → Get test cUSDC → Open file → Draw → Repay (watch KMS bit + tier step) → `/how` ACL refusal → explorer beside the app (ciphertext only). Required setup: BSC testnet wallet with tBNB gas + test cUSDC from the in-app helper. Try first: the Privacy Lens toggle on My line.
+
+## Verification
+
+| Claim                                                    | Status                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pool deployed + verified on BSC testnet                  | ✅ Live (`0x29C0…07fB`, Sourcify verified; BscScan pending API key)                                                                                           |
+| Encrypted inputs, ops, user decryption                   | ✅ Live in T02 spike (chain 97 txs in `docs/proof.md`)                                                                                                        |
+| Operator pull/push + silent-zero safety                  | ✅ Live in T02 spike                                                                                                                                          |
+| KMS one-bit public decryption + on-chain signature check | ✅ Live in T02 spike; tampered proofs revert in tests                                                                                                         |
+| Draw/repay/tiers/default state machine                   | ✅ 27 Hardhat cleartext-FHEVM tests                                                                                                                           |
+| Browser flows (open/draw/repay/default/fund)             | Code-complete + type-checked + e2e state tests; wallet-signed pass needs an injected-wallet session (no stubbing used)                                        |
+| External non-team runs                                   | ⏳ Slots in `docs/proof.md` pending founder-recruited testers (H5/H6) — not claimed until hashes verify                                                       |
+| Mocked/simulated behavior                                | TestCusdc exists only in Hardhat tests; Playwright stubs only the wallet provider for UI-state tests (reads are live RPC). No demo mode, no seeded histories. |
+
+## Security and Reliability
+
+See [`docs/security.md`](docs/security.md) (threat model, ACL checklist, size) and [`docs/privacy-model.md`](docs/privacy-model.md) (boundary). Headlines: no encrypted-condition reverts (no probing side-channel); exactly two public-decryption sites; finalizers verify KMS signatures and clear pending flags (replay-safe); short-lived operator approvals; pending holds survive reloads and can be finished by anyone.
+
+Deployed size: 12,314 bytes (< 24KB). HCU headroom and live gas anchors: [`docs/spikes/02-hcu-report.md`](docs/spikes/02-hcu-report.md).
+
+## Limitations and Roadmap
+
+- **Sybil / default farming** (main limitation): anonymous wallets can build a file and abandon debt. Testnet limits are small and valueless; mainnet needs a personhood/identity gate (e.g., BNB BABT or World ID), risk-capped pools, a first-loss reserve, and slower time-weighted score accrual.
+- Testnet terms (60s–7d), flat 1% fee (no interest curve), single asset, pool losses socialized with early-withdrawer advantage, public metadata (addresses, loan existence, due dates, two bits).
+- No audit; prototype only.
+
+Roadmap: identity-gated limits, risk-priced pools with reserves, multi-asset confidential pools, portable encrypted credit attestation for other BSC protocols, mainnet when Zama Protocol launches on BSC mainnet.
+
+## Diagrams
+
+- [`docs/diagrams/credit-state-machine.svg`](docs/diagrams/credit-state-machine.svg) — How a file becomes a credit line (encrypted vs public states).
+- [`docs/diagrams/privacy-boundary.svg`](docs/diagrams/privacy-boundary.svg) — Who can read what (observer / owner / lender / contract / KMS).
+- [`docs/diagrams/system-architecture.svg`](docs/diagrams/system-architecture.svg) — What runs where (browser, RPC, pool, token, Zama host + relayer; no backend).
