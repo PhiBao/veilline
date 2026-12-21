@@ -1,0 +1,47 @@
+import { addresses } from "@veilline/contracts/abi/addresses";
+
+/** Mirrors packages/contracts/contracts/lib/CreditRules.sol (asserted in tests). */
+export const CREDIT = {
+  MIN_TERM: 60,
+  MAX_TERM: 604800,
+  GRACE: 60,
+  FEE_BPS: 100,
+  BPS: 10000,
+  STARTER_LIMIT: 100_000_000n,
+  REDUCED_STARTER_LIMIT: 25_000_000n,
+  TIER1_SCORE: 100,
+  TIER1_LIMIT: 250_000_000n,
+  TIER2_SCORE: 300,
+  TIER2_LIMIT: 600_000_000n,
+  TIER3_SCORE: 600,
+  TIER3_LIMIT: 1_500_000_000n,
+  SCORE_PER_REPAY: 100,
+  MIN_SCORE_PRINCIPAL: 10_000_000n,
+  ACTIVITY_CAP: 20,
+} as const;
+
+export const TERM_OPTIONS = [
+  { seconds: 60, label: "60s" },
+  { seconds: 3600, label: "1h" },
+  { seconds: 86400, label: "1d" },
+  { seconds: 604800, label: "7d" },
+] as const;
+
+export const CHAIN = {
+  id: 97,
+  name: "BNB Smart Chain Testnet",
+  hexId: "0x61",
+  explorer: "https://testnet.bscscan.com",
+} as const;
+
+export { addresses };
+
+export const POOL_ADDRESS = addresses.veillinePool as `0x${string}`;
+export const CUSDC_ADDRESS = addresses.cusdcMock as `0x${string}`;
+export const USDCMOCK_ADDRESS = addresses.usdcMock as `0x${string}`;
+
+export const RPC_PRIMARY =
+  import.meta.env.VITE_BSC_TESTNET_RPC_URL || "https://bsc-testnet-rpc.publicnode.com";
+export const RPC_FALLBACK =
+  import.meta.env.VITE_BSC_TESTNET_RPC_FALLBACK_URL ||
+  "https://data-seed-prebsc-1-s1.bnbchain.org:8545";
