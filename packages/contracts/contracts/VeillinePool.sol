@@ -245,6 +245,69 @@ contract VeillinePool is ZamaBscConfig, CreditRules {
         }
     }
 
+    function requestDefault(address account) external nonReentrant {
+        Account storage a = _accounts[account];
+        if (!a.opened || !a.loanActive) revert NoActiveLoan();
+        if (a.repayPending || a.defaultPending) revert PendingFlow();
+        if (block.timestamp <= uint256(a.dueDate) + GRACE) revert TooEarly();
+        ebool isDefault = FHE.gt(a.debt, FHE.asEuint64(0));
+        FHE.allowThis(isDefault);
+        FHE.makePubliclyDecryptable(isDefault);
+        a.pendingDefaultBit = isDefault;
+        a.defaultPending = true;
+        _pushActivity(account, 6);
+        emit DefaultCheckRequested(account, FHE.toBytes32(isDefault));
+    }
+
+    function finalizeDefault(
+        address account,
+        bytes calldata abiEncodedCleartexts,
+        bytes calldata decryptionProof
+    ) external nonReentrant {
+        Account storage a = _accounts[account];
+        if (!a.opened || !a.loanActive || !a.defaultPending) revert NoPendingDefault();
+        if (block.timestamp <= uint256(a.dueDate) + GRACE) revert TooEarly();
+        bytes32[] memory handles = new bytes32[](1);
+        handles[0] = FHE.toBytes32(a.pendingDefaultBit);
+        FHE.checkSignatures(handles, abiEncodedCleartexts, decryptionProof);
+        bool defaulted = abi.decode(abiEncodedCleartexts, (bool));
+        a.defaultPending = false;
+        if (defaulted) {
+            euint64 writtenOff = a.debt;
+            _totalOutstanding = FHE.sub(_totalOutstanding, FHE.min(writtenOff, _totalOutstanding));
+            FHE.allowThis(_totalOutstanding);
+            euint64 z64 = FHE.asEuint64(0);
+            a.debt = z64;
+            a.principal = z64;
+            a.score = FHE.asEuint32(0);
+            a.creditLimit = FHE.asEuint64(REDUCED_STARTER_LIMIT);
+            a.loanActive = false;
+            a.defaultCount += 1;
+            _counters.totalDefaults += 1;
+            FHE.allowThis(a.debt);
+            FHE.allow(a.debt, account);
+            FHE.allowThis(a.principal);
+            FHE.allow(a.principal, account);
+            FHE.allowThis(a.score);
+            FHE.allow(a.score, account);
+            FHE.allowThis(a.creditLimit);
+            FHE.allow(a.creditLimit, account);
+            _pushActivity(account, 8);
+            emit LoanDefaulted(account);
+        } else {
+            euint64 z64 = FHE.asEuint64(0);
+            a.debt = z64;
+            a.principal = z64;
+            a.loanActive = false;
+            FHE.allowThis(a.debt);
+            FHE.allow(a.debt, account);
+            FHE.allowThis(a.principal);
+            FHE.allow(a.principal, account);
+            _pushActivity(account, 7);
+            emit DefaultCheckCleared(account);
+        }
+    }
+
     function getAccount(address user) external view returns (AccountView memory v) {
         Account storage a = _accounts[user];
         v.opened = a.opened;
