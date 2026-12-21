@@ -593,6 +593,10 @@ h2 {
   margin-left: 0;
 }
 
+.panel-seal {
+  border-color: var(--seal);
+  border-left: 3px solid var(--seal);
+}
 .page-head {
   max-width: 760px;
   padding-top: 40px;

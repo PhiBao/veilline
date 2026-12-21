@@ -13,6 +13,7 @@ import { useWallet } from "../hooks/useWallet.tsx";
 import { bindZama } from "../hooks/useZama.ts";
 import Button from "../ui/Button.tsx";
 import CipherValue, { CipherChip } from "../ui/CipherValue.tsx";
+import DefaultPanel from "../ui/DefaultPanel.tsx";
 import DrawPanel from "../ui/DrawPanel.tsx";
 import Notice from "../ui/Notice.tsx";
 import RepayPanel from "../ui/RepayPanel.tsx";
@@ -319,23 +320,42 @@ export default function Line() {
                   {finishAction.isRunning ? "Working…" : "Finish check"}
                 </Button>
               </section>
-            ) : data.loanActive ? (
-              <RepayPanel
+            ) : data.defaultPending ? (
+              <DefaultPanel
                 walletClient={wallet.walletClient}
                 address={wallet.address}
+                borrower={wallet.address as never}
                 accountView={data}
-                decryptedDebt={decrypted.values?.debt}
-                isObserver={isObserver}
                 onDone={refreshAll}
               />
             ) : (
-              <DrawPanel
-                walletClient={wallet.walletClient}
-                address={wallet.address}
-                decryptedLimit={decrypted.values?.creditLimit}
-                isObserver={isObserver}
-                onDone={refreshAll}
-              />
+              <>
+                <DefaultPanel
+                  walletClient={wallet.walletClient}
+                  address={wallet.address}
+                  borrower={wallet.address as never}
+                  accountView={data}
+                  onDone={refreshAll}
+                />
+                {data.loanActive ? (
+                  <RepayPanel
+                    walletClient={wallet.walletClient}
+                    address={wallet.address}
+                    accountView={data}
+                    decryptedDebt={decrypted.values?.debt}
+                    isObserver={isObserver}
+                    onDone={refreshAll}
+                  />
+                ) : (
+                  <DrawPanel
+                    walletClient={wallet.walletClient}
+                    address={wallet.address}
+                    decryptedLimit={decrypted.values?.creditLimit}
+                    isObserver={isObserver}
+                    onDone={refreshAll}
+                  />
+                )}
+              </>
             )
           ) : (
             <section className="panel" aria-label="Get started">
@@ -349,11 +369,7 @@ export default function Line() {
               </p>
             </section>
           )}
-          {data?.defaultPending ? (
-            <Notice kind="info">
-              <span>A default check is waiting for its KMS proof.</span>
-            </Notice>
-          ) : null}
+          {null}
         </aside>
       </div>
     </div>
