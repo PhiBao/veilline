@@ -2,7 +2,7 @@
 // Run: pnpm --filter @veilline/contracts spike:bsc
 // Loads deployer key from repo-root .env (BSC_TESTNET_PRIVATE_KEY || PRIVATE_KEY).
 // Never prints key material.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ZamaSDK } from "@zama-fhe/sdk";
@@ -15,8 +15,8 @@ import {
   defineChain,
   encodeAbiParameters,
   encodeFunctionData,
-  http,
   type Hex,
+  http,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
@@ -25,37 +25,199 @@ const USDCMOCK = "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc" as const;
 const ZERO32 = "0x0000000000000000000000000000000000000000000000000000000000000000" as Hex;
 
 const usdcAbi = [
-  { type: "function", name: "mint", stateMutability: "nonpayable", inputs: [{ name: "to", type: "address" }, { name: "amount", type: "uint256" }], outputs: [] },
-  { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ name: "", type: "bool" }] },
-  { type: "function", name: "allowance", stateMutability: "view", inputs: [{ name: "owner", type: "address" }, { name: "spender", type: "address" }], outputs: [{ name: "", type: "uint256" }] },
-  { type: "function", name: "balanceOf", stateMutability: "view", inputs: [{ name: "account", type: "address" }], outputs: [{ name: "", type: "uint256" }] },
-  { type: "function", name: "decimals", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint8" }] },
+  {
+    type: "function",
+    name: "mint",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "to", type: "address" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "approve",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "spender", type: "address" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "allowance",
+    stateMutability: "view",
+    inputs: [
+      { name: "owner", type: "address" },
+      { name: "spender", type: "address" },
+    ],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "balanceOf",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "decimals",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint8" }],
+  },
 ] as const;
 
 const cusdcAbi = [
-  { type: "function", name: "wrap", stateMutability: "nonpayable", inputs: [{ name: "to", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "underlying", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
-  { type: "function", name: "decimals", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint8" }] },
-  { type: "function", name: "confidentialBalanceOf", stateMutability: "view", inputs: [{ name: "account", type: "address" }], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "setOperator", stateMutability: "nonpayable", inputs: [{ name: "operator", type: "address" }, { name: "until", type: "uint48" }], outputs: [] },
+  {
+    type: "function",
+    name: "wrap",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "to", type: "address" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "underlying",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "decimals",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint8" }],
+  },
+  {
+    type: "function",
+    name: "confidentialBalanceOf",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "setOperator",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "operator", type: "address" },
+      { name: "until", type: "uint48" },
+    ],
+    outputs: [],
+  },
 ] as const;
 
 const spikeAbi = [
-  { type: "function", name: "store", stateMutability: "nonpayable", inputs: [{ name: "amount", type: "bytes32" }, { name: "proof", type: "bytes" }], outputs: [] },
+  {
+    type: "function",
+    name: "store",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "amount", type: "bytes32" },
+      { name: "proof", type: "bytes" },
+    ],
+    outputs: [],
+  },
   { type: "function", name: "compute", stateMutability: "nonpayable", inputs: [], outputs: [] },
-  { type: "function", name: "getValue", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getSum", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getFee", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getMin", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getSel", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getGe", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
-  { type: "function", name: "getReceived", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bytes32" }] },
+  {
+    type: "function",
+    name: "getValue",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getSum",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getFee",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getMin",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getSel",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getGe",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
+  {
+    type: "function",
+    name: "getReceived",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bytes32" }],
+  },
   { type: "function", name: "requestBit", stateMutability: "nonpayable", inputs: [], outputs: [] },
-  { type: "function", name: "finalizeBit", stateMutability: "nonpayable", inputs: [{ name: "cleartexts", type: "bytes" }, { name: "proof", type: "bytes" }], outputs: [] },
-  { type: "function", name: "bitResult", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bool" }] },
-  { type: "function", name: "bitFinalized", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bool" }] },
-  { type: "function", name: "deposit", stateMutability: "nonpayable", inputs: [{ name: "amount", type: "bytes32" }, { name: "proof", type: "bytes" }], outputs: [] },
-  { type: "function", name: "withdrawAll", stateMutability: "nonpayable", inputs: [{ name: "to", type: "address" }], outputs: [] },
+  {
+    type: "function",
+    name: "finalizeBit",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "cleartexts", type: "bytes" },
+      { name: "proof", type: "bytes" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "bitResult",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "bitFinalized",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "deposit",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "amount", type: "bytes32" },
+      { name: "proof", type: "bytes" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "withdrawAll",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "to", type: "address" }],
+    outputs: [],
+  },
 ] as const;
 
 function loadEnv(): Record<string, string> {
@@ -73,7 +235,10 @@ function loadEnv(): Record<string, string> {
         const t = line.trim();
         if (!t || t.startsWith("#") || !t.includes("=")) continue;
         const i = t.indexOf("=");
-        out[t.slice(0, i).trim()] = t.slice(i + 1).trim().replace(/^"|"$/g, "");
+        out[t.slice(0, i).trim()] = t
+          .slice(i + 1)
+          .trim()
+          .replace(/^"|"$/g, "");
       }
       return out;
     }
@@ -118,15 +283,27 @@ function findArtifact(): { abi: never; bytecode: Hex } {
       if (bc && bc !== "0x") return { abi: j.abi, bytecode: bc as Hex };
     }
   }
-  throw new Error("SpikeVault artifact not found — run `pnpm --filter @veilline/contracts compile` first");
+  throw new Error(
+    "SpikeVault artifact not found — run `pnpm --filter @veilline/contracts compile` first",
+  );
 }
 
 async function main(): Promise<void> {
   const env = loadEnv();
-  const pkRaw = env.BSC_TESTNET_PRIVATE_KEY || env.PRIVATE_KEY || process.env.BSC_TESTNET_PRIVATE_KEY || process.env.PRIVATE_KEY;
-  if (!pkRaw) throw new Error("No deployer key: set BSC_TESTNET_PRIVATE_KEY or PRIVATE_KEY in repo-root .env");
+  const pkRaw =
+    env.BSC_TESTNET_PRIVATE_KEY ||
+    env.PRIVATE_KEY ||
+    process.env.BSC_TESTNET_PRIVATE_KEY ||
+    process.env.PRIVATE_KEY;
+  if (!pkRaw)
+    throw new Error(
+      "No deployer key: set BSC_TESTNET_PRIVATE_KEY or PRIVATE_KEY in repo-root .env",
+    );
   const account = privateKeyToAccount((pkRaw.startsWith("0x") ? pkRaw : `0x${pkRaw}`) as Hex);
-  const rpc = env.BSC_TESTNET_RPC_URL || process.env.BSC_TESTNET_RPC_URL || "https://bsc-testnet-rpc.publicnode.com";
+  const rpc =
+    env.BSC_TESTNET_RPC_URL ||
+    process.env.BSC_TESTNET_RPC_URL ||
+    "https://bsc-testnet-rpc.publicnode.com";
 
   const chain = defineChain({
     id: 97,
@@ -174,7 +351,12 @@ async function main(): Promise<void> {
     return hash as Hex;
   };
 
-  const read = async (args: { address: Hex; abi: never; functionName: string; args?: readonly unknown[] }) =>
+  const read = async (args: {
+    address: Hex;
+    abi: never;
+    functionName: string;
+    args?: readonly unknown[];
+  }) =>
     publicClient.readContract({
       address: args.address,
       abi: args.abi,
@@ -192,27 +374,58 @@ async function main(): Promise<void> {
   console.log(`[spike] relayer=${bscTestnet.relayerUrl}`);
 
   // --- Probe cUSDCMock metadata + isOperator shape (raw call) ---
-  const underlying = (await read({ address: CUSDC, abi: cusdcAbi as never, functionName: "underlying" })) as string;
+  const underlying = (await read({
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "underlying",
+  })) as string;
   console.log(`[token] underlying=${underlying} expected=${USDCMOCK}`);
   assertEq("underlying==USDCMock", underlying.toLowerCase(), USDCMOCK.toLowerCase());
-  const cDec = (await read({ address: CUSDC, abi: cusdcAbi as never, functionName: "decimals" })) as number;
+  const cDec = (await read({
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "decimals",
+  })) as number;
   assertEq("cUSDCMock decimals", cDec, 6);
 
-  const probeOperator = async (holder: string, spender: string): Promise<{ raw: string; words: number; firstBool: boolean }> => {
+  const probeOperator = async (
+    holder: string,
+    spender: string,
+  ): Promise<{ raw: string; words: number; firstBool: boolean }> => {
     const data = encodeFunctionData({
-      abi: [{ type: "function", name: "isOperator", stateMutability: "view", inputs: [{ name: "holder", type: "address" }, { name: "spender", type: "address" }], outputs: [{ name: "", type: "bool" }] }] as const,
+      abi: [
+        {
+          type: "function",
+          name: "isOperator",
+          stateMutability: "view",
+          inputs: [
+            { name: "holder", type: "address" },
+            { name: "spender", type: "address" },
+          ],
+          outputs: [{ name: "", type: "bool" }],
+        },
+      ] as const,
       functionName: "isOperator",
       args: [holder as Hex, spender as Hex],
     });
     const callRes = await publicClient.call({ to: CUSDC, data });
     const raw = ((callRes as { data?: Hex }).data ?? (callRes as unknown as Hex)) as Hex;
     const hex = raw.slice(2);
-    return { raw, words: hex.length / 64, firstBool: BigInt(`0x${hex.slice(0, 64) || "0"}`) !== 0n };
+    return {
+      raw,
+      words: hex.length / 64,
+      firstBool: BigInt(`0x${hex.slice(0, 64) || "0"}`) !== 0n,
+    };
   };
 
   // --- Step 1: USDCMock mint -> approve -> wrap ---
   console.log("[step1] mint/approve/wrap");
-  const balBeforeCusdcHandle = (await read({ address: CUSDC, abi: cusdcAbi as never, functionName: "confidentialBalanceOf", args: [account.address] })) as Hex;
+  const balBeforeCusdcHandle = (await read({
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "confidentialBalanceOf",
+    args: [account.address],
+  })) as Hex;
   let balBefore = 0n;
   if (balBeforeCusdcHandle !== ZERO32) {
     const d = await userDecrypt([{ encryptedValue: balBeforeCusdcHandle, contractAddress: CUSDC }]);
@@ -220,14 +433,41 @@ async function main(): Promise<void> {
   }
   console.log(`  cUSDC balance before: ${balBefore.toString()}`);
 
-  await write("usdc-mint", { address: USDCMOCK, abi: usdcAbi as never, functionName: "mint", args: [account.address, 1_000_000_000n] });
-  const allowance = (await read({ address: USDCMOCK, abi: usdcAbi as never, functionName: "allowance", args: [account.address, CUSDC] })) as bigint;
+  await write("usdc-mint", {
+    address: USDCMOCK,
+    abi: usdcAbi as never,
+    functionName: "mint",
+    args: [account.address, 1_000_000_000n],
+  });
+  const allowance = (await read({
+    address: USDCMOCK,
+    abi: usdcAbi as never,
+    functionName: "allowance",
+    args: [account.address, CUSDC],
+  })) as bigint;
   if (allowance < 500_000_000n) {
-    await write("usdc-approve", { address: USDCMOCK, abi: usdcAbi as never, functionName: "approve", args: [CUSDC, 1_000_000_000n] });
+    await write("usdc-approve", {
+      address: USDCMOCK,
+      abi: usdcAbi as never,
+      functionName: "approve",
+      args: [CUSDC, 1_000_000_000n],
+    });
   }
-  await write("cusdc-wrap-500", { address: CUSDC, abi: cusdcAbi as never, functionName: "wrap", args: [account.address, 500_000_000n] });
-  const balAfterWrapHandle = (await read({ address: CUSDC, abi: cusdcAbi as never, functionName: "confidentialBalanceOf", args: [account.address] })) as Hex;
-  const dAfterWrap = await userDecrypt([{ encryptedValue: balAfterWrapHandle, contractAddress: CUSDC }]);
+  await write("cusdc-wrap-500", {
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "wrap",
+    args: [account.address, 500_000_000n],
+  });
+  const balAfterWrapHandle = (await read({
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "confidentialBalanceOf",
+    args: [account.address],
+  })) as Hex;
+  const dAfterWrap = await userDecrypt([
+    { encryptedValue: balAfterWrapHandle, contractAddress: CUSDC },
+  ]);
   const balAfterWrap = toBig(dAfterWrap[balAfterWrapHandle]);
   assertEq("cUSDC balance after wrap (delta)", balAfterWrap - balBefore, 500_000_000n);
 
@@ -254,11 +494,25 @@ async function main(): Promise<void> {
     contractAddress: spike,
     userAddress: account.address,
   });
-  await write("spike-store", { address: spike, abi: spikeAbi as never, functionName: "store", args: [enc250.encryptedValues[0], enc250.inputProof] });
-  await write("spike-compute", { address: spike, abi: spikeAbi as never, functionName: "compute", args: [] });
+  await write("spike-store", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "store",
+    args: [enc250.encryptedValues[0], enc250.inputProof],
+  });
+  await write("spike-compute", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "compute",
+    args: [],
+  });
 
   const handles = {
-    value: (await read({ address: spike, abi: spikeAbi as never, functionName: "getValue" })) as Hex,
+    value: (await read({
+      address: spike,
+      abi: spikeAbi as never,
+      functionName: "getValue",
+    })) as Hex,
     sum: (await read({ address: spike, abi: spikeAbi as never, functionName: "getSum" })) as Hex,
     fee: (await read({ address: spike, abi: spikeAbi as never, functionName: "getFee" })) as Hex,
     min: (await read({ address: spike, abi: spikeAbi as never, functionName: "getMin" })) as Hex,
@@ -283,10 +537,17 @@ async function main(): Promise<void> {
   // --- Step 4: operator pull/push + silent zero ---
   console.log("[step4] operator deposit/withdraw + silent-zero");
   const probeBefore = await probeOperator(account.address, spike);
-  console.log(`  isOperator raw words=${probeBefore.words} firstBool=${probeBefore.firstBool} raw=${probeBefore.raw.slice(0, 66)}`);
+  console.log(
+    `  isOperator raw words=${probeBefore.words} firstBool=${probeBefore.firstBool} raw=${probeBefore.raw.slice(0, 66)}`,
+  );
   if (!probeBefore.firstBool) {
     const until = BigInt(Math.floor(Date.now() / 1000) + 1800);
-    await write("cusdc-setOperator", { address: CUSDC, abi: cusdcAbi as never, functionName: "setOperator", args: [spike, until] });
+    await write("cusdc-setOperator", {
+      address: CUSDC,
+      abi: cusdcAbi as never,
+      functionName: "setOperator",
+      args: [spike, until],
+    });
   }
 
   const enc200 = await sdk.encrypt({
@@ -294,31 +555,72 @@ async function main(): Promise<void> {
     contractAddress: spike,
     userAddress: account.address,
   });
-  await write("spike-deposit-200", { address: spike, abi: spikeAbi as never, functionName: "deposit", args: [enc200.encryptedValues[0], enc200.inputProof] });
-  const recv1 = (await read({ address: spike, abi: spikeAbi as never, functionName: "getReceived" })) as Hex;
+  await write("spike-deposit-200", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "deposit",
+    args: [enc200.encryptedValues[0], enc200.inputProof],
+  });
+  const recv1 = (await read({
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "getReceived",
+  })) as Hex;
   const dRecv1 = await userDecrypt([{ encryptedValue: recv1, contractAddress: spike }]);
   assertEq("received after deposit 200", toBig(dRecv1[recv1]), 200_000_000n);
 
-  await write("spike-withdrawAll", { address: spike, abi: spikeAbi as never, functionName: "withdrawAll", args: [account.address] });
-  const balAfterWithdrawHandle = (await read({ address: CUSDC, abi: cusdcAbi as never, functionName: "confidentialBalanceOf", args: [account.address] })) as Hex;
-  const dBal2 = await userDecrypt([{ encryptedValue: balAfterWithdrawHandle, contractAddress: CUSDC }]);
-  assertEq("cUSDC balance after withdrawAll (back to after-wrap)", toBig(dBal2[balAfterWithdrawHandle]), balAfterWrap);
+  await write("spike-withdrawAll", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "withdrawAll",
+    args: [account.address],
+  });
+  const balAfterWithdrawHandle = (await read({
+    address: CUSDC,
+    abi: cusdcAbi as never,
+    functionName: "confidentialBalanceOf",
+    args: [account.address],
+  })) as Hex;
+  const dBal2 = await userDecrypt([
+    { encryptedValue: balAfterWithdrawHandle, contractAddress: CUSDC },
+  ]);
+  assertEq(
+    "cUSDC balance after withdrawAll (back to after-wrap)",
+    toBig(dBal2[balAfterWithdrawHandle]),
+    balAfterWrap,
+  );
 
   const encHuge = await sdk.encrypt({
     values: [{ value: 999_000_000_000n, type: "euint64" }],
     contractAddress: spike,
     userAddress: account.address,
   });
-  await write("spike-deposit-huge-silentzero", { address: spike, abi: spikeAbi as never, functionName: "deposit", args: [encHuge.encryptedValues[0], encHuge.inputProof] });
-  const recv2 = (await read({ address: spike, abi: spikeAbi as never, functionName: "getReceived" })) as Hex;
+  await write("spike-deposit-huge-silentzero", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "deposit",
+    args: [encHuge.encryptedValues[0], encHuge.inputProof],
+  });
+  const recv2 = (await read({
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "getReceived",
+  })) as Hex;
   const dRecv2 = await userDecrypt([{ encryptedValue: recv2, contractAddress: spike }]);
   assertEq("received after huge deposit (silent zero)", toBig(dRecv2[recv2]), 0n);
 
   // --- Step 5: public decrypt ebool + checkSignatures ---
   console.log("[step5] public decrypt ebool");
-  await write("spike-requestBit", { address: spike, abi: spikeAbi as never, functionName: "requestBit", args: [] });
+  await write("spike-requestBit", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "requestBit",
+    args: [],
+  });
   const pub = await sdk.decryption.decryptPublicValues([handles.ge]);
-  const clearGe = toBig((pub as unknown as { clearValues: Record<string, unknown> }).clearValues[handles.ge]);
+  const clearGe = toBig(
+    (pub as unknown as { clearValues: Record<string, unknown> }).clearValues[handles.ge],
+  );
   assertEq("public ge clear", clearGe, 1n);
   const abiEncoded = (pub as unknown as { abiEncodedClearValues: Hex }).abiEncodedClearValues;
   const proof = (pub as unknown as { decryptionProof: Hex }).decryptionProof;
@@ -345,19 +647,38 @@ async function main(): Promise<void> {
   if (!tamperReverted) throw new Error("ASSERT FAIL tamper finalize should have reverted");
   console.log("  ok tamper finalize reverted");
 
-  await write("spike-finalizeBit", { address: spike, abi: spikeAbi as never, functionName: "finalizeBit", args: [abiEncoded, proof] });
-  const bitResult = (await read({ address: spike, abi: spikeAbi as never, functionName: "bitResult" })) as boolean;
-  const bitFinalized = (await read({ address: spike, abi: spikeAbi as never, functionName: "bitFinalized" })) as boolean;
+  await write("spike-finalizeBit", {
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "finalizeBit",
+    args: [abiEncoded, proof],
+  });
+  const bitResult = (await read({
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "bitResult",
+  })) as boolean;
+  const bitFinalized = (await read({
+    address: spike,
+    abi: spikeAbi as never,
+    functionName: "bitFinalized",
+  })) as boolean;
   assertEq("bitResult", bitResult, true);
   assertEq("bitFinalized", bitFinalized, true);
 
   console.log("[spike] ALL PASS");
-  console.log(JSON.stringify({ spike, txs, gas, relayer: bscTestnet.relayerUrl, cusdc: CUSDC, deployer: account.address }, null, 2));
+  console.log(
+    JSON.stringify(
+      { spike, txs, gas, relayer: bscTestnet.relayerUrl, cusdc: CUSDC, deployer: account.address },
+      null,
+      2,
+    ),
+  );
 }
 
 main()
   .then(() => process.exit(0))
   .catch((e) => {
-    console.error("[spike] FAIL:", e instanceof Error ? e.stack ?? e.message : e);
+    console.error("[spike] FAIL:", e instanceof Error ? (e.stack ?? e.message) : e);
     process.exit(1);
   });
