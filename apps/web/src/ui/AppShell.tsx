@@ -3,18 +3,10 @@ import { CHAIN, POOL_ADDRESS } from "../config.ts";
 import Disclaimer from "./Disclaimer.tsx";
 import Masthead from "./Masthead.tsx";
 
-export default function AppShell({
-  children,
-  walletLabel,
-  onConnect,
-}: {
-  children: ReactNode;
-  walletLabel?: string;
-  onConnect?: () => void;
-}) {
+export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
-      <Masthead walletLabel={walletLabel} onConnect={onConnect} />
+      <Masthead />
       <main className="sheet">{children}</main>
       <footer className="footer">
         <Disclaimer />

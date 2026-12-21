@@ -1,17 +1,16 @@
 import { Link, useRoute } from "wouter";
+import { shortAddress } from "../chain/clients.ts";
+import { useWallet } from "../hooks/useWallet.tsx";
 import Button from "./Button.tsx";
+import PrivacyLens from "./PrivacyLens.tsx";
 import Wordmark from "./Wordmark.tsx";
 
-export default function Masthead({
-  walletLabel = "Connect wallet",
-  onConnect,
-}: {
-  walletLabel?: string;
-  onConnect?: () => void;
-}) {
+export default function Masthead() {
+  const wallet = useWallet();
   const [isLine] = useRoute("/");
   const [isPool] = useRoute("/pool");
   const [isHow] = useRoute("/how");
+
   return (
     <header className="masthead">
       <Link href="/">
@@ -29,13 +28,27 @@ export default function Masthead({
         </Link>
       </nav>
       <div className="masthead-right">
+        <PrivacyLens />
         <span className="network-pill">
           <span className="dot" aria-hidden="true" />
           BSC Testnet · 97
         </span>
-        <Button onClick={onConnect} disabled={!onConnect}>
-          {walletLabel}
-        </Button>
+        {wallet.isConnected && wallet.address ? (
+          <>
+            <span className="mono wallet-chip">{shortAddress(wallet.address)}</span>
+            <Button variant="secondary" onClick={wallet.disconnect} title="Disconnect wallet">
+              Disconnect
+            </Button>
+          </>
+        ) : (
+          <Button
+            onClick={() => {
+              void wallet.connect().catch(() => undefined);
+            }}
+          >
+            Connect wallet
+          </Button>
+        )}
       </div>
     </header>
   );
