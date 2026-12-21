@@ -141,7 +141,7 @@ export default function How() {
       for (const owner of uniqueOthers) {
         const view = await readAccount(owner);
         const candidates = [view.debt, view.creditLimit, view.score, view.deposit];
-        const found = candidates.find((h) => h !== "0x" + "0".repeat(64));
+        const found = candidates.find((h) => h !== `0x${"0".repeat(64)}`);
         if (found) {
           target = { handle: found, owner };
           break;

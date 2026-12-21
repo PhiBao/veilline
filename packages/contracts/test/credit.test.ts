@@ -3,7 +3,6 @@ import { before, describe, it } from "node:test";
 import { encodeAbiParameters } from "viem";
 import {
   type AnyContract,
-  type AnyFhevm,
   type AnyWallet,
   approveOperator,
   decryptU32,

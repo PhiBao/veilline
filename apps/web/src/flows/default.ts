@@ -46,7 +46,7 @@ async function decryptAndFinalizeDefault(args: {
   const { api, walletClient, borrower, zama } = args;
   api.setStep("decryptBit", { status: "running" });
   const pending = await readAccount(borrower);
-  if (!pending.defaultPending || pending.pendingDefaultBit === "0x" + "0".repeat(64)) {
+  if (!pending.defaultPending || pending.pendingDefaultBit === `0x${"0".repeat(64)}`) {
     throw new Error("No pending default check to finish.");
   }
   const bitHandle = pending.pendingDefaultBit;

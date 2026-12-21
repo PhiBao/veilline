@@ -32,7 +32,9 @@ async function stubWallet(page: Page, chainHex: "0x61" | "0x1"): Promise<void> {
           }
         },
         on: (event: string, fn: (...args: unknown[]) => void) => {
-          (listeners[event] ??= []).push(fn);
+          const arr = listeners[event] ?? [];
+          arr.push(fn);
+          listeners[event] = arr;
         },
         removeListener: (event: string, fn: (...args: unknown[]) => void) => {
           listeners[event] = (listeners[event] ?? []).filter((f) => f !== fn);

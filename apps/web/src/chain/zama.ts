@@ -72,7 +72,7 @@ export async function userDecrypt(
   pairs: readonly { encryptedValue: Hex; contractAddress: Address }[],
 ): Promise<Record<Hex, bigint>> {
   const sdk = getSdk(walletClient, address);
-  const plain = pairs.filter((p) => p.encryptedValue !== (("0x" + "0".repeat(64)) as Hex));
+  const plain = pairs.filter((p) => p.encryptedValue !== (`0x${"0".repeat(64)}` as Hex));
   const out: Record<Hex, bigint> = {};
   for (const p of pairs) {
     if (!plain.includes(p)) out[p.encryptedValue] = 0n;

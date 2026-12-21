@@ -120,7 +120,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     } catch {
       return null;
     }
-  }, [address, chainId]);
+  }, [address]);
 
   const value: WalletContextValue = {
     address,

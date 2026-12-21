@@ -51,8 +51,8 @@ void describe("VeillinePool: security regressions", async () => {
   });
 
   void it("finalize/request on zero or unopened accounts revert", async () => {
-    const dummyProof = ("0x" + "00".repeat(32)) as `0x${string}`;
-    const dummyClear = ("0x" + "00".repeat(32)) as `0x${string}`;
+    const dummyProof = `0x${"00".repeat(32)}` as `0x${string}`;
+    const dummyClear = `0x${"00".repeat(32)}` as `0x${string}`;
     await assert.rejects(
       pool.write.finalizeRepay([zeroAddress, dummyClear, dummyProof], {
         account: deployer.account,

@@ -17,7 +17,7 @@ export default function PrivacyLens() {
   };
 
   return (
-    <div className="lens" role="group" aria-label="Privacy lens">
+    <div className="lens">
       <button
         type="button"
         className={lens === "observer" ? "lens-btn lens-active" : "lens-btn"}

@@ -48,6 +48,7 @@ export default function ActivityStrip({ limit = 8 }: { limit?: number }) {
       ) : (
         <ol className="activity-list">
           {items.slice(0, limit).map((a, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: ring-buffer events have no stable unique id; list is a sliding window
             <li key={`${a.timestamp}-${a.account}-${i}`} className="activity-row">
               <span className="mono muted">{timeLabel(a.timestamp)}</span>
               <a

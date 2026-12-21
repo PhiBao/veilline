@@ -3,11 +3,9 @@ import { network } from "hardhat";
 
 export const ZERO32 = "0x0000000000000000000000000000000000000000000000000000000000000000" as const;
 
-// biome-ignore lint/suspicious/noExplicitAny: Hardhat viem contract clients are dynamically typed
+// Dynamically-typed Hardhat/viem clients (noExplicitAny disabled for test dirs in biome.json).
 export type AnyContract = any;
-// biome-ignore lint/suspicious/noExplicitAny: fhevm helper object is dynamically typed
 export type AnyFhevm = any;
-// biome-ignore lint/suspicious/noExplicitAny: wallet client is dynamically typed
 export type AnyWallet = any;
 
 export async function setupConnection() {

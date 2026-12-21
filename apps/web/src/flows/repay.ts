@@ -31,7 +31,7 @@ async function decryptAndFinalize(args: {
   const { api, walletClient, address, zama } = args;
   api.setStep("decryptBit", { status: "running" });
   const pending = await readAccount(address);
-  if (!pending.repayPending || pending.pendingClosedBit === "0x" + "0".repeat(64)) {
+  if (!pending.repayPending || pending.pendingClosedBit === `0x${"0".repeat(64)}`) {
     throw new Error("No pending repayment check to finish.");
   }
   const bitHandle = pending.pendingClosedBit;

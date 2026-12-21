@@ -144,6 +144,7 @@ a:hover {
   transform: translateY(1px);
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: disabled state intentionally declared after interaction states */
 .btn:disabled {
   background: var(--rule);
   border-color: var(--rule);

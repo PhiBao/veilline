@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Georgia, serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Georgia, serif"><title>Who can read what</title>
   <rect width="1200" height="760" fill="#F3EFE6"/>
   <text x="48" y="52" font-size="30" font-weight="bold" fill="#171512">Who can read what</text>
   <text x="48" y="82" font-size="16" fill="#5A5448">Black bar = sealed ciphertext handle. “Reads own only” = ACL-scoped user decryption.</text>

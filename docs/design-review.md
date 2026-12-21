@@ -27,8 +27,30 @@ session (see `docs/spikes/03-walking-skeleton.md`) rather than screenshots here.
 2. **Pool counter labels wrapped** ("WITHDRAW CALLS", "LOANS OPENED" two lines) — shortened to single-word labels (Loans/Repaid/Defaults/Deposits/Withdrawals). Re-shot `pool-desktop.png`.
 3. **Boundary table on mobile** — correctly scrolls horizontally inside its bordered container (by design); first columns remain legible. No change.
 
+## T22 final review (2026-12-21)
+
+- **Lint:** `pnpm lint` exits 0 (Biome schema-version infos only). Fixes applied in T22: template literals, SVG `<title>`s, semantic term chips (aria-pressed), Privacy Lens without invalid role-group suppression, TierLadder `role="img"` containers, test-dir `noExplicitAny` override, CSS specificity suppression with justification.
+- **Tests:** contracts 27/27 (Hardhat FHEVM cleartext), web unit 15/15 (Vitest), Playwright e2e 14/14 (desktop + mobile projects: disconnected, wrong-network switch, observer/my-view stubbed-wallet states, reduced motion, live pool counters).
+- **Dependency audit:** `pnpm audit` clean after workspace overrides (`ws` ^8.23.0, `zod` ^4.6.6 — both transitive via viem/Zama SDK).
+- **Secret scan:** no `.env` tracked; no key-shaped strings in tracked files or the built bundle; no `dangerouslySetInnerHTML`; no third-party scripts (fonts bundled, CSP in `vercel.json`).
+- **Bundle:** Vite chunk-size warning accepted (Zama SDK is large; splitting the SDK behind dynamic import was judged riskier than the warning at this stage — noted, not hidden).
+- **Connected-state screenshots:** still pending an injected-wallet session (mocking signing for screenshots would misrepresent the core flow). Disconnected/pool/how states are screenshot-verified above.
+
+### Finalist-bar self-check (AGENTS §23, honest)
+
+| Axis         | Score   | Basis                                                                                                                    |
+| ------------ | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Technicality | 8       | Live FHEVM state machine, KMS two-bit finality, 27 adversarial tests, HCU/size report                                    |
+| Practicality | 7       | End-to-end on-chain proven incl. spike; browser wallet-signed pass + external runs pending founder/testers               |
+| Originality  | 7       | Bureau-only encrypted state machine; capped by Polaris prior art (disclosed)                                             |
+| UI/UX        | 8       | Screenshot-verified editorial system, Privacy Lens, narrated steps, e2e states                                           |
+| WOW          | 8       | Privacy Lens un-redaction + limit stepping privately on live testnet                                                     |
+| Demo         | 7       | Async judging: self-serve path + proof links verified; live walkthrough pending wallet session                           |
+| Presentation | 8       | README/docs/diagrams/proof log complete                                                                                  |
+| **Average**  | **7.6** | Below the 8+ top-10 bar mainly on practicality/demo (pending human wallet runs, H5) — named gap for Gate 3, not inflated |
+
 ## Remaining polish notes (for T22 final review)
 
-- JS bundle >500kB warning (Zama SDK WASM/relayer code) — consider manual chunks / dynamic import for the SDK adapter in T22 if time allows; functionality unaffected.
+- JS bundle >500kB warning (Zama SDK WASM/relayer code) — accepted in T22 (see above); revisit only if load performance becomes a judging issue.
 - Connected-state screenshots (My view revealed values) to capture during founder wallet session and append here.
-- OG image (1200×630) lands in T21; favicon SVG already present from T09.
+- OG image (1200×630) landed in T21; favicon PNGs + SVG present.

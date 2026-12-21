@@ -8,7 +8,7 @@ const TIERS = [
 export default function TierLadder({ mode, score }: { mode: "observer" | "mine"; score?: number }) {
   if (mode === "observer") {
     return (
-      <div className="tier-ladder" aria-label="Credit tiers, sealed in Observer view">
+      <div className="tier-ladder" role="img" aria-label="Credit tiers, sealed in Observer view">
         <p className="label">Limit tiers</p>
         {TIERS.map((t) => (
           <div key={t.limitLabel} className="tier-row">
@@ -37,12 +37,12 @@ export default function TierLadder({ mode, score }: { mode: "observer" | "mine";
   }
 
   return (
-    <div className="tier-ladder" aria-label="Your credit tiers">
+    <div className="tier-ladder" role="img" aria-label="Your credit tiers">
       <p className="label">Limit tiers</p>
       {TIERS.map((t, i) => (
         <div key={t.limitLabel} className={`tier-row${i === current ? " tier-current" : ""}`}>
           <span className="tier-rule" style={{ width: `${t.width}%` }}>
-            {i === current ? <span className="tier-marker" aria-label="current tier" /> : null}
+            {i === current ? <span className="tier-marker" aria-hidden="true" /> : null}
           </span>
           <span className="tier-limit">{t.limitLabel}</span>
           <span className="tier-threshold">{t.thresholdLabel}</span>

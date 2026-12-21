@@ -15,7 +15,7 @@ export interface DecryptedAccount {
   lastWithdrawn: bigint;
 }
 
-const ZERO32 = ("0x" + "0".repeat(64)) as Hex;
+const ZERO32 = `0x${"0".repeat(64)}` as Hex;
 
 export function useDecryptedAccount(args: {
   walletClient: WalletClient | null;

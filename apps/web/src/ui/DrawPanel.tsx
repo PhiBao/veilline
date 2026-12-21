@@ -102,13 +102,12 @@ export default function DrawPanel({
         <span className="field-label" id="term-label">
           Term (testnet)
         </span>
-        <div className="term-chips" role="radiogroup" aria-labelledby="term-label">
+        <div className="term-chips">
           {TERM_OPTIONS.map((t) => (
             <button
               key={t.seconds}
               type="button"
-              role="radio"
-              aria-checked={term === t.seconds}
+              aria-pressed={term === t.seconds}
               className={term === t.seconds ? "term-chip term-chip-active" : "term-chip"}
               onClick={() => setTerm(t.seconds)}
             >

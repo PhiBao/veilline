@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { AccountView } from "../src/chain/contracts.ts";
 import { validateDefaultEligible } from "../src/flows/default.ts";
 
-const ZERO = ("0x" + "0".repeat(64)) as AccountView["score"];
+const ZERO = `0x${"0".repeat(64)}` as AccountView["score"];
 
 function view(over: Partial<AccountView>): AccountView {
   return {
