@@ -28,12 +28,12 @@ function PoolRecord({ counters }: { counters: PoolCounters | null }) {
     <section className="panel" aria-labelledby="pool-record-heading">
       <h2 id="pool-record-heading">Pool record</h2>
       <div className="ledger">
-        <CounterRow label="Loans opened" value={counters ? String(counters.totalLoans) : "—"} />
-        <CounterRow label="Loans repaid" value={counters ? String(counters.totalRepaid) : "—"} />
+        <CounterRow label="Loans" value={counters ? String(counters.totalLoans) : "—"} />
+        <CounterRow label="Repaid" value={counters ? String(counters.totalRepaid) : "—"} />
         <CounterRow label="Defaults" value={counters ? String(counters.totalDefaults) : "—"} />
-        <CounterRow label="Deposit calls" value={counters ? String(counters.totalDeposits) : "—"} />
+        <CounterRow label="Deposits" value={counters ? String(counters.totalDeposits) : "—"} />
         <CounterRow
-          label="Withdraw calls"
+          label="Withdrawals"
           value={counters ? String(counters.totalWithdrawals) : "—"}
         />
         <CounterRow label="Fee" value="1% flat" />

@@ -739,8 +739,19 @@ h2 {
     line-height: 26px;
   }
 
+  .masthead {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 10px;
+  }
+
   .masthead-right {
     margin-left: 0;
+    width: 100%;
+  }
+
+  .masthead-right .btn {
+    flex: 1 1 auto;
   }
 
   .landing-grid,
