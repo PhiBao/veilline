@@ -1,0 +1,15 @@
+{
+  "chainId": 97,
+  "pool": "0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB",
+  "deployTx": "0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004",
+  "sourcify": "https://sourcify.dev/server/repo-ui/97/0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB",
+  "spike": {
+    "vault": "0xbce84a6c7bec94bfd5b71cb6014090b073a94b82",
+    "note": "T02 lifecycle spike on BSC testnet (wrap, FHE ops, operator pull/push, silent-zero, KMS bit finalize). See docs/spikes/01-bsc-fhevm-lifecycle.md.",
+    "finalizeBitTx": "0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac",
+    "depositTx": "0x017d62acc852127d82dffa12d788dbe2da7fad14c621c7eee2bc4cb7788a2db5",
+    "silentZeroTx": "0x09db03810b1ecf7a8d28b349e1f8a2a005d2e81393e02ec18d41fb393a6e1aca"
+  },
+  "runs": [],
+  "externalRunsStatus": "PENDING founder-recruited testers (H5/H6): >=2 borrowers, >=1 lender, >=1 default. No external run is claimed until tx hashes are recorded here and verified by verify:proof."
+}

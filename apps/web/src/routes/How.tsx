@@ -3,15 +3,15 @@ import { Link } from "wouter";
 import { explorerAddressUrl, explorerTxUrl, shortAddress, shortHandle } from "../chain/clients.ts";
 import { readAccount, readRecentActivity } from "../chain/contracts.ts";
 import { classifyError } from "../chain/errors.ts";
-import { CHAIN, POOL_ADDRESS } from "../config.ts";
+import { CHAIN, POOL_ADDRESS, PROOF } from "../config.ts";
 import { useWallet } from "../hooks/useWallet.tsx";
 import { bindZama } from "../hooks/useZama.ts";
 import Button from "../ui/Button.tsx";
 import Notice from "../ui/Notice.tsx";
 
-const DEPLOY_TX = "0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004";
-const SPIKE_FINALIZE_TX = "0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac";
-const SOURCIFY_URL = `https://sourcify.dev/server/repo-ui/97/${POOL_ADDRESS}`;
+const DEPLOY_TX = PROOF.deployTx;
+const SPIKE_FINALIZE_TX = PROOF.spikeFinalizeTx;
+const SOURCIFY_URL = PROOF.sourcify;
 
 type Cell = "sealed" | "public" | "owner" | "contract" | "kms";
 

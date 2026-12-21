@@ -40,6 +40,13 @@ export const POOL_ADDRESS = addresses.veillinePool as `0x${string}`;
 export const CUSDC_ADDRESS = addresses.cusdcMock as `0x${string}`;
 export const USDCMOCK_ADDRESS = addresses.usdcMock as `0x${string}`;
 
+/** Live proof anchors (deploy + T02 spike). External runs land in docs/proof.json (T18). */
+export const PROOF = {
+  deployTx: "0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004",
+  spikeFinalizeTx: "0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac",
+  sourcify: `https://sourcify.dev/server/repo-ui/97/${POOL_ADDRESS}`,
+} as const;
+
 export const RPC_PRIMARY =
   import.meta.env.VITE_BSC_TESTNET_RPC_URL || "https://bsc-testnet-rpc.publicnode.com";
 export const RPC_FALLBACK =

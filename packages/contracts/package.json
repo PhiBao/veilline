@@ -11,7 +11,8 @@
     "test": "hardhat test",
     "spike:bsc": "hardhat run scripts/spike.ts --network bscTestnet",
     "deploy:bscTestnet": "printf 'y\\n' | hardhat ignition deploy ignition/modules/VeillinePool.ts --network bscTestnet",
-    "export-abi": "node scripts/export-abi.ts"
+    "export-abi": "node scripts/export-abi.ts",
+    "verify:proof": "node scripts/verify-proof.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
