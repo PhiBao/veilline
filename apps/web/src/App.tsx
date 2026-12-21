@@ -2,6 +2,7 @@ import { Link, Route, Switch } from "wouter";
 import { LensProvider } from "./hooks/useLens.tsx";
 import { WalletProvider } from "./hooks/useWallet.tsx";
 import Line from "./routes/Line.tsx";
+import Pool from "./routes/Pool.tsx";
 import AppShell from "./ui/AppShell.tsx";
 
 function Placeholder({ title, body }: { title: string; body: string }) {
@@ -24,12 +25,7 @@ export default function App() {
         <AppShell>
           <Switch>
             <Route path="/" component={Line} />
-            <Route path="/pool">
-              <Placeholder
-                title="Fund the pool. See only your own position."
-                body="Pool funding arrives next. Lenders earn the 1% flat origination fee and never see a borrower's file."
-              />
-            </Route>
+            <Route path="/pool" component={Pool} />
             <Route path="/how">
               <Placeholder
                 title="What stays sealed. Who can read it. Try it."
