@@ -29,9 +29,16 @@ export default function Masthead() {
       </nav>
       <div className="masthead-right">
         <PrivacyLens />
-        <span className="network-pill">
+        <span
+          className={wallet.isWrongNetwork ? "network-pill network-pill-wrong" : "network-pill"}
+          title={
+            wallet.isWrongNetwork
+              ? "Wrong network — switch to BSC Testnet (97)"
+              : "BNB Smart Chain Testnet"
+          }
+        >
           <span className="dot" aria-hidden="true" />
-          BSC Testnet · 97
+          BSC Testnet · 97{wallet.isWrongNetwork ? " — switch network" : ""}
         </span>
         {wallet.isConnected && wallet.address ? (
           <>

@@ -11,12 +11,14 @@ import { useDecryptedAccount } from "../hooks/useDecryptedAccount.ts";
 import { useLens } from "../hooks/useLens.tsx";
 import { useWallet } from "../hooks/useWallet.tsx";
 import { bindZama } from "../hooks/useZama.ts";
+import ActivityStrip from "../ui/ActivityStrip.tsx";
 import Button from "../ui/Button.tsx";
 import CipherValue, { CipherChip } from "../ui/CipherValue.tsx";
 import DefaultPanel from "../ui/DefaultPanel.tsx";
 import DrawPanel from "../ui/DrawPanel.tsx";
 import Notice from "../ui/Notice.tsx";
 import RepayPanel from "../ui/RepayPanel.tsx";
+import TestTokenPanel from "../ui/TestTokenPanel.tsx";
 import TierLadder from "../ui/TierLadder.tsx";
 import TxSteps from "../ui/TxSteps.tsx";
 
@@ -54,6 +56,7 @@ export default function Line() {
   const openAction = useAction();
   const finishAction = useAction();
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [showTestToken, setShowTestToken] = useState(false);
 
   useEffect(() => {
     if (!data?.loanActive) return;
@@ -372,6 +375,27 @@ export default function Line() {
           {null}
         </aside>
       </div>
+
+      {wallet.address ? (
+        <div className="test-token-toggle">
+          <button
+            type="button"
+            className="inline-action"
+            onClick={() => setShowTestToken((s) => !s)}
+          >
+            {showTestToken ? "Hide test cUSDC helper" : "Get test cUSDC"}
+          </button>
+          {showTestToken ? (
+            <TestTokenPanel
+              walletClient={wallet.walletClient}
+              address={wallet.address}
+              onDone={refreshAll}
+            />
+          ) : null}
+        </div>
+      ) : null}
+
+      <ActivityStrip />
     </div>
   );
 }

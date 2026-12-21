@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { formatUsdc6, shortAddress } from "../chain/clients.ts";
 import type { PoolCounters } from "../chain/contracts.ts";
@@ -6,10 +7,12 @@ import { useDecryptedAccount } from "../hooks/useDecryptedAccount.ts";
 import { useLens } from "../hooks/useLens.tsx";
 import { usePool } from "../hooks/usePool.ts";
 import { useWallet } from "../hooks/useWallet.tsx";
+import ActivityStrip from "../ui/ActivityStrip.tsx";
 import Button from "../ui/Button.tsx";
 import CipherValue from "../ui/CipherValue.tsx";
 import Notice from "../ui/Notice.tsx";
 import PoolPanel from "../ui/PoolPanel.tsx";
+import TestTokenPanel from "../ui/TestTokenPanel.tsx";
 
 function CounterRow({ label, value }: { label: string; value: string }) {
   return (
@@ -59,6 +62,7 @@ export default function Pool() {
     data: account.data,
     enabled: lens === "mine" && wallet.isConnected,
   });
+  const [showTestToken, setShowTestToken] = useState(false);
 
   const refreshAll = async () => {
     await account.refresh();
@@ -180,16 +184,36 @@ export default function Pool() {
           </section>
 
           {wallet.isConnected ? (
-            <PoolPanel
-              walletClient={wallet.walletClient}
-              address={wallet.address}
-              onDone={refreshAll}
-            />
+            <>
+              <PoolPanel
+                walletClient={wallet.walletClient}
+                address={wallet.address}
+                onDone={refreshAll}
+              />
+              <div>
+                <button
+                  type="button"
+                  className="inline-action"
+                  onClick={() => setShowTestToken((s) => !s)}
+                >
+                  {showTestToken ? "Hide test cUSDC helper" : "Get test cUSDC"}
+                </button>
+                {showTestToken ? (
+                  <TestTokenPanel
+                    walletClient={wallet.walletClient}
+                    address={wallet.address}
+                    onDone={refreshAll}
+                  />
+                ) : null}
+              </div>
+            </>
           ) : null}
         </div>
 
         <PoolRecord counters={pool.counters} />
       </div>
+
+      <ActivityStrip />
     </div>
   );
 }
