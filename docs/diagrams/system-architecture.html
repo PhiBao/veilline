@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>veilline — what runs where</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #F3EFE6;
+      --color-paper-2: #EAE4D6;
+      --color-ink:     #171512;
+      --color-muted:   #5A5448;
+      --color-accent:  #1E4B3A;
+      --color-link:    #8C6A24;
+      --color-danger:  #B83A26;
+      --font-sans:     'Public Sans', system-ui, sans-serif;
+      --font-serif:    'Fraunces', Georgia, serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1120px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · what runs where</p>
+    <h1>What runs where</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
+        <title id="system-architecture-title">What runs where</title>
+        <desc id="system-architecture-desc">Architecture diagram showing the browser SPA with owner wallet, app and Zama SDK talking over RPC and HTTPS to VeillinePool on BSC testnet, cUSDCMock and Zama host contracts, plus the Zama testnet relayer, with no backend.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5A5448"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1E4B3A"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8C6A24"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F3EFE6"/>
+
+        <!-- Zones (drawn before arrows and nodes) -->
+        <rect x="24" y="44" width="296" height="352" rx="8" fill="rgba(23,21,18,0.02)" stroke="rgba(23,21,18,0.10)" stroke-width="0.8"/>
+        <text x="40" y="66" fill="#6B6456" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">BROWSER · STATIC SPA</text>
+        <rect x="376" y="44" width="352" height="352" rx="8" fill="rgba(23,21,18,0.02)" stroke="rgba(23,21,18,0.10)" stroke-width="0.8"/>
+        <text x="392" y="66" fill="#6B6456" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">BNB SMART CHAIN TESTNET · 97</text>
+        <rect x="784" y="44" width="152" height="352" rx="8" fill="rgba(23,21,18,0.02)" stroke="rgba(23,21,18,0.10)" stroke-width="0.8"/>
+        <text x="800" y="66" fill="#6B6456" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">ZAMA RELAYER</text>
+
+        <!-- Arrows (drawn before nodes) -->
+        <line x1="156" y1="152" x2="156" y2="180" stroke="#5A5448" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="156" y1="248" x2="156" y2="276" stroke="#5A5448" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 264 208 H 376 Q 384 208 384 200 V 132 Q 384 124 392 124 H 396" fill="none" stroke="#8C6A24" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 264 312 H 752 Q 760 312 760 304 V 132 Q 760 124 768 124 H 796" fill="none" stroke="#8C6A24" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="472" y1="160" x2="472" y2="212" stroke="#5A5448" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="632" y1="160" x2="632" y2="212" stroke="#5A5448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels: opaque masks, 6–10px clear of each stroke -->
+        <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="8" text-anchor="middle" letter-spacing="0.06em" fill="#5A5448">
+          <rect x="164" y="160" width="36" height="12" rx="2" fill="#F3EFE6"/><text x="182" y="169">SIGN</text>
+          <rect x="164" y="256" width="56" height="12" rx="2" fill="#F3EFE6"/><text x="192" y="265">ENCRYPT</text>
+          <rect x="310" y="190" width="52" height="12" rx="2" fill="#F3EFE6"/><text x="336" y="199" fill="#8C6A24">RPC · TX</text>
+          <rect x="322" y="294" width="76" height="12" rx="2" fill="#F3EFE6"/><text x="360" y="303" fill="#8C6A24">SDK · HTTPS</text>
+          <rect x="480" y="176" width="48" height="12" rx="2" fill="#F3EFE6"/><text x="504" y="185">cUSDC</text>
+          <rect x="640" y="176" width="56" height="12" rx="2" fill="#F3EFE6"/><text x="668" y="185">FHE · ACL</text>
+        </g>
+
+        <!-- Browser zone nodes -->
+        <rect x="48" y="88" width="216" height="64" rx="6" fill="#F3EFE6"/>
+        <rect x="48" y="88" width="216" height="64" rx="6" fill="rgba(90,84,72,0.08)" stroke="#5A5448" stroke-width="1"/>
+        <rect x="56" y="96" width="40" height="12" rx="2" fill="none" stroke="rgba(90,84,72,0.45)" stroke-width="0.8"/>
+        <text x="76" y="105" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OWNER</text>
+        <text x="156" y="124" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Owner wallet</text>
+        <text x="156" y="140" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">signs permit + tx</text>
+
+        <rect x="48" y="184" width="216" height="64" rx="6" fill="#F3EFE6"/>
+        <rect x="48" y="184" width="216" height="64" rx="6" fill="#FFFFFF" stroke="#171512" stroke-width="1"/>
+        <rect x="56" y="192" width="28" height="12" rx="2" fill="none" stroke="rgba(23,21,18,0.40)" stroke-width="0.8"/>
+        <text x="70" y="201" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APP</text>
+        <text x="156" y="220" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">veilline app</text>
+        <text x="156" y="236" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">Privacy Lens · flows</text>
+
+        <rect x="48" y="280" width="216" height="64" rx="6" fill="#F3EFE6"/>
+        <rect x="48" y="280" width="216" height="64" rx="6" fill="#FFFFFF" stroke="#171512" stroke-width="1"/>
+        <rect x="56" y="288" width="28" height="12" rx="2" fill="none" stroke="rgba(23,21,18,0.40)" stroke-width="0.8"/>
+        <text x="70" y="297" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SDK</text>
+        <text x="156" y="316" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Zama SDK · web()</text>
+        <text x="156" y="332" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">encrypt · decrypt</text>
+
+        <!-- Chain zone nodes -->
+        <rect x="400" y="88" width="304" height="72" rx="6" fill="#F3EFE6"/>
+        <rect x="400" y="88" width="304" height="72" rx="6" fill="rgba(30,75,58,0.08)" stroke="#1E4B3A" stroke-width="1"/>
+        <rect x="408" y="96" width="32" height="12" rx="2" fill="none" stroke="rgba(30,75,58,0.50)" stroke-width="0.8"/>
+        <text x="424" y="105" fill="#1E4B3A" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POOL</text>
+        <text x="552" y="124" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">VeillinePool</text>
+        <text x="552" y="140" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">FHEVM · encrypted credit file</text>
+
+        <rect x="400" y="216" width="144" height="64" rx="6" fill="#F3EFE6"/>
+        <rect x="400" y="216" width="144" height="64" rx="6" fill="rgba(23,21,18,0.04)" stroke="#5A5448" stroke-width="1"/>
+        <rect x="408" y="224" width="36" height="12" rx="2" fill="none" stroke="rgba(90,84,72,0.45)" stroke-width="0.8"/>
+        <text x="426" y="233" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOKEN</text>
+        <text x="472" y="252" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">cUSDCMock</text>
+        <text x="472" y="268" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">ERC-7984 token</text>
+
+        <rect x="560" y="216" width="144" height="64" rx="6" fill="#F3EFE6"/>
+        <rect x="560" y="216" width="144" height="64" rx="6" fill="rgba(23,21,18,0.04)" stroke="#5A5448" stroke-width="1"/>
+        <rect x="568" y="224" width="32" height="12" rx="2" fill="none" stroke="rgba(90,84,72,0.45)" stroke-width="0.8"/>
+        <text x="584" y="233" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HOST</text>
+        <text x="632" y="252" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Zama host</text>
+        <text x="632" y="268" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">ACL · FHEVM · KMS</text>
+
+        <!-- Relayer zone node -->
+        <rect x="800" y="88" width="120" height="72" rx="6" fill="#F3EFE6"/>
+        <rect x="800" y="88" width="120" height="72" rx="6" fill="rgba(140,106,36,0.08)" stroke="#8C6A24" stroke-width="1"/>
+        <rect x="808" y="96" width="28" height="12" rx="2" fill="none" stroke="rgba(140,106,36,0.50)" stroke-width="0.8"/>
+        <text x="822" y="105" fill="#8C6A24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KMS</text>
+        <text x="860" y="124" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Zama relayer</text>
+        <text x="860" y="140" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">testnet · no key</text>
+
+        <!-- Legend strip -->
+        <line x1="32" y1="452" x2="928" y2="452" stroke="rgba(23,21,18,0.10)" stroke-width="0.8"/>
+        <text x="32" y="472" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="108" y="462" width="14" height="10" rx="2" fill="rgba(30,75,58,0.08)" stroke="#1E4B3A" stroke-width="1"/>
+        <text x="128" y="471" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Focal: encrypted credit state</text>
+        <line x1="356" y1="467" x2="380" y2="467" stroke="#8C6A24" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="388" y="471" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">RPC / HTTPS</text>
+        <line x1="512" y1="467" x2="536" y2="467" stroke="#5A5448" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="544" y="471" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Onchain call</text>
+        <text x="32" y="516" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">No backend, no database, no keeper — contract views replace the indexer and anyone can finalize a pending KMS bit.</text>
+        <text x="32" y="540" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Static SPA on Vercel · secrets live only in the deployer env/keystore, never in the bundle.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

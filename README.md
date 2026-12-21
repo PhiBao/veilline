@@ -35,6 +35,12 @@ Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender
 
 **Key product insight.** Reputation as encrypted state: the contract observes repayment events itself, so underwriting needs no self-reported data, no trusted bureau, and no offchain risk agent — and no lender ever reads the file.
 
+### How it works
+
+![State machine: an encrypted credit file moves from Open file through Active loan and Repay pending to Repaid and a higher limit, with a default path through Default pending to Defaulted](docs/diagrams/how-it-works.png)
+
+_Open file → draw with no collateral → repay on time → score +100 and the limit steps up. A missed term moves to the default check; only the two KMS-attested bits (`closed`, `defaulted`) ever leave ciphertext._
+
 ## User Experience
 
 - **Primary workflow:** Connect → Open your file → Draw (encrypted amount, testnet term) → Repay full (operator approval → repay tx → KMS closure bit → finalize) → limit steps up. Overdue loans: anyone can run the one-bit default check.
@@ -49,6 +55,12 @@ Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender
 **What technology enables it.** Zama FHEVM on BNB Smart Chain testnet: encrypted types (`euint32/euint64/ebool`), ACL-scoped user decryption, KMS public decryption of exactly two bits, and the official ERC-7984 cUSDCMock. Remove FHE and the product becomes either a public credit registry or a custodied bureau — the core promise breaks.
 
 **Why it is not a thin wrapper.** The contract is a deterministic credit state machine (tiers, fees, two-phase repay/default finality, pool loss accounting), not a token transfer with a privacy flag. Lending logic, ACL hygiene, async KMS state machines, and silent-zero handling are all custom-built and tested.
+
+### What happens on one repayment
+
+![Sequence diagram: owner requests repayment, the app submits an encrypted transaction to VeillinePool, the pool pulls cUSDCMock, KMS reveals only the closed bit, and the owner receives a new private limit](docs/diagrams/repayment-sequence.png)
+
+_The amount and debt are encrypted in the browser and never appear onchain. The only public fact from this repayment is the single `closed` bit signed by KMS; the new limit decrypts only in the owner’s wallet._
 
 ## Hackathon Relevance
 
@@ -87,7 +99,9 @@ Testnet prototype on BNB Smart Chain testnet. Not audited; not a licensed lender
 
 No backend (see `docs/privacy-model.md` for the boundary and [Diagrams](#diagrams) below). The browser talks directly to BSC testnet RPC (viem, publicnode + BSC fallback) and to the Zama shared testnet relayer via the SDK `web()` transport; the single `VeillinePool` contract holds all state on-chain; default/repay finalization is permissionless from any wallet. Static hosting only.
 
-Diagrams: [`credit-state-machine.svg`](docs/diagrams/credit-state-machine.svg) (how a file becomes a line) · [`privacy-boundary.svg`](docs/diagrams/privacy-boundary.svg) (who can read what) · [`system-architecture.svg`](docs/diagrams/system-architecture.svg) (what runs where).
+![Architecture: browser SPA with owner wallet, veilline app and Zama SDK talks over RPC and HTTPS to VeillinePool, cUSDCMock and Zama host contracts on BSC testnet, plus the Zama testnet relayer; no backend](docs/diagrams/system-architecture.png)
+
+_Everything runs in the browser, the single `VeillinePool` contract, the official cUSDCMock token and Zama’s host contracts/relayer. There is no backend, database, indexer or keeper._
 
 Key files: [`VeillinePool.sol`](packages/contracts/contracts/VeillinePool.sol) · [`CreditRules.sol`](packages/contracts/contracts/lib/CreditRules.sol) · [`chain/zama.ts`](apps/web/src/chain/zama.ts) · flows in [`apps/web/src/flows/`](apps/web/src/flows/) · routes in [`apps/web/src/routes/`](apps/web/src/routes/).
 
@@ -136,6 +150,10 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 
 ## Security and Reliability
 
+![Access matrix: observer, lender and KMS see sealed handles for score, limit, debt, deposits and balances; the owner reads only their own; the contract computes encrypted; only closed and defaulted bits are public and KMS signs them](docs/diagrams/privacy-boundary.png)
+
+_Who can read what — the full boundary table is also in [`docs/privacy-model.md`](docs/privacy-model.md) and rendered live at `/how`._
+
 See [`docs/security.md`](docs/security.md) (threat model, ACL checklist, size) and [`docs/privacy-model.md`](docs/privacy-model.md) (boundary). Headlines: no encrypted-condition reverts (no probing side-channel); exactly two public-decryption sites; finalizers verify KMS signatures and clear pending flags (replay-safe); short-lived operator approvals; pending holds survive reloads and can be finished by anyone.
 
 Deployed size: 12,314 bytes (< 24KB). HCU headroom and live gas anchors: [`docs/spikes/02-hcu-report.md`](docs/spikes/02-hcu-report.md).
@@ -150,6 +168,11 @@ Roadmap: identity-gated limits, risk-priced pools with reserves, multi-asset con
 
 ## Diagrams
 
-- [`docs/diagrams/credit-state-machine.svg`](docs/diagrams/credit-state-machine.svg) — How a file becomes a credit line (encrypted vs public states).
-- [`docs/diagrams/privacy-boundary.svg`](docs/diagrams/privacy-boundary.svg) — Who can read what (observer / owner / lender / contract / KMS).
-- [`docs/diagrams/system-architecture.svg`](docs/diagrams/system-architecture.svg) — What runs where (browser, RPC, pool, token, Zama host + relayer; no backend).
+Diagrams are built with the [diagram-design](https://github.com/cathrynlavery/diagram-design) skill in the veilline brand skin. Each has a self-contained HTML source (the source of truth), plus exported PNG and SVG:
+
+- [`docs/diagrams/how-it-works.html`](docs/diagrams/how-it-works.html) — state machine: how a file becomes a credit line.
+- [`docs/diagrams/repayment-sequence.html`](docs/diagrams/repayment-sequence.html) — sequence: one repayment, end to end.
+- [`docs/diagrams/privacy-boundary.html`](docs/diagrams/privacy-boundary.html) — access matrix: who can read what.
+- [`docs/diagrams/system-architecture.html`](docs/diagrams/system-architecture.html) — architecture: what runs where.
+
+See [`docs/diagrams/README.md`](docs/diagrams/README.md) for regeneration commands and design assumptions.

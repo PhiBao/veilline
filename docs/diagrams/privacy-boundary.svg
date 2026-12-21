@@ -1,76 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Georgia, serif"><title>Who can read what</title>
-  <rect width="1200" height="760" fill="#F3EFE6"/>
-  <text x="48" y="52" font-size="30" font-weight="bold" fill="#171512">Who can read what</text>
-  <text x="48" y="82" font-size="16" fill="#5A5448">Black bar = sealed ciphertext handle. “Reads own only” = ACL-scoped user decryption.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1084 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="privacy-boundary-title privacy-boundary-desc" id="privacy-boundary-root">
+        <title id="privacy-boundary-title">Who can read what</title>
+        <desc id="privacy-boundary-desc">Access matrix showing that observer, lender and KMS see sealed handles for score, limit, debt, deposits and balances; the owner reads only their own; the contract computes encrypted; and only the closed and defaulted bits are public with KMS signing them.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600&amp;display=swap');
+      #privacy-boundary-root { --color-paper: #F3EFE6; --color-ink: #171512; --color-muted: #5A5448; --color-accent: #1E4B3A;
+      --font-sans: 'Public Sans', system-ui, sans-serif; --font-serif: 'Fraunces', Georgia, serif; --font-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+      #privacy-boundary-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #privacy-boundary-root .diagram-container { width: 100%; overflow-x: auto; }
+      #privacy-boundary-root .diagram-container { overflow-x: visible; }</style>
+  </defs>
+        <rect width="100%" height="100%" fill="#F3EFE6"/>
 
-  <!-- header -->
-  <g font-size="17" font-weight="bold" fill="#171512">
-    <text x="48" y="140">Item</text>
-    <text x="380" y="140">Observer</text>
-    <text x="560" y="140">Your wallet</text>
-    <text x="750" y="140">Lender</text>
-    <text x="920" y="140">Contract / KMS</text>
-  </g>
-  <line x1="48" y1="154" x2="1152" y2="154" stroke="#171512" stroke-width="2.5"/>
-
-  <!-- rows generated manually: y positions -->
-  <g font-size="17" fill="#171512">
-    <text x="48" y="200">Score · limit · debt</text>
-    <text x="48" y="272">Principal · deposit</text>
-    <text x="48" y="344">cUSDC balances</text>
-    <text x="48" y="416">Loan exists · due date</text>
-    <text x="48" y="488">“Closed” bit (repay)</text>
-    <text x="48" y="560">“Defaulted” bit (check)</text>
-    <text x="48" y="632">Counters · activity</text>
-  </g>
-
-  <!-- sealed chips helper positions -->
-  <g>
-    <rect x="380" y="182" width="72" height="19" fill="#22201C"/><text x="380" y="222" font-size="14" fill="#5A5448">sealed</text>
-    <text x="560" y="200" font-size="16" fill="#1E4B3A">reads own only</text>
-    <rect x="750" y="182" width="72" height="19" fill="#22201C"/><text x="750" y="222" font-size="14" fill="#5A5448">sealed</text>
-    <text x="920" y="200" font-size="16" fill="#171512">computes encrypted</text>
-
-    <rect x="380" y="254" width="72" height="19" fill="#22201C"/><text x="380" y="294" font-size="14" fill="#5A5448">sealed</text>
-    <text x="560" y="272" font-size="16" fill="#1E4B3A">reads own only</text>
-    <text x="750" y="272" font-size="16" fill="#1E4B3A">reads own only</text>
-    <text x="920" y="272" font-size="16" fill="#171512">computes encrypted</text>
-
-    <rect x="380" y="326" width="72" height="19" fill="#22201C"/><text x="380" y="366" font-size="14" fill="#5A5448">sealed</text>
-    <text x="560" y="344" font-size="16" fill="#1E4B3A">reads own only</text>
-    <text x="750" y="344" font-size="16" fill="#1E4B3A">reads own only</text>
-    <text x="920" y="344" font-size="16" fill="#171512">transient ACL only</text>
-
-    <text x="380" y="416" font-size="16">public</text>
-    <text x="560" y="416" font-size="16">public</text>
-    <text x="750" y="416" font-size="16">public</text>
-    <text x="920" y="416" font-size="16">public</text>
-
-    <text x="380" y="488" font-size="16">public</text>
-    <text x="560" y="488" font-size="16">public</text>
-    <text x="750" y="488" font-size="16">public</text>
-    <text x="920" y="488" font-size="16" fill="#B83A26">KMS threshold-signs bit</text>
-
-    <text x="380" y="560" font-size="16">public</text>
-    <text x="560" y="560" font-size="16">public</text>
-    <text x="750" y="560" font-size="16">public</text>
-    <text x="920" y="560" font-size="16" fill="#B83A26">KMS threshold-signs bit</text>
-
-    <text x="380" y="632" font-size="16">public</text>
-    <text x="560" y="632" font-size="16">public</text>
-    <text x="750" y="632" font-size="16">public</text>
-    <text x="920" y="632" font-size="16">public</text>
-  </g>
-
-  <g stroke="#C9C0AD" stroke-width="1.5">
-    <line x1="48" y1="238" x2="1152" y2="238"/>
-    <line x1="48" y1="310" x2="1152" y2="310"/>
-    <line x1="48" y1="382" x2="1152" y2="382"/>
-    <line x1="48" y1="454" x2="1152" y2="454"/>
-    <line x1="48" y1="526" x2="1152" y2="526"/>
-    <line x1="48" y1="598" x2="1152" y2="598"/>
-    <line x1="48" y1="664" x2="1152" y2="664"/>
-  </g>
-
-  <text x="48" y="712" font-size="15" fill="#5A5448">Exactly two KMS public-decryption sites exist. Everything else stays ciphertext — try the live ACL refusal on /how.</text>
-</svg>
+        <rect x="12" y="72" width="208" height="52" rx="6" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="116.0" y="96" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Item</text>
+        <text x="116.0" y="112" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">what it is</text>
+        <rect x="232" y="72" width="148" height="52" rx="6" fill="#171512"/>
+        <text x="306.0" y="94" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Observer</text>
+        <text x="306.0" y="110" fill="#FFFFFF" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OBSERVER</text>
+        <rect x="396" y="72" width="148" height="52" rx="6" fill="#171512"/>
+        <text x="470.0" y="94" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Owner wallet</text>
+        <text x="470.0" y="110" fill="#FFFFFF" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OWNER</text>
+        <rect x="560" y="72" width="148" height="52" rx="6" fill="#171512"/>
+        <text x="634.0" y="94" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Lender</text>
+        <text x="634.0" y="110" fill="#FFFFFF" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LENDER</text>
+        <rect x="724" y="72" width="148" height="52" rx="6" fill="#171512"/>
+        <text x="798.0" y="94" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Contract</text>
+        <text x="798.0" y="110" fill="#FFFFFF" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">POOL</text>
+        <rect x="888" y="72" width="148" height="52" rx="6" fill="#171512"/>
+        <text x="962.0" y="94" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">KMS</text>
+        <text x="962.0" y="110" fill="#FFFFFF" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KMS</text>
+        <rect x="12" y="140" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="162" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Score</text>
+        <text x="208" y="162" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">euint32</text>
+        <rect x="232" y="140" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="162" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="396" y="140" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="162" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="560" y="140" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="162" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="724" y="140" width="148" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="162" fill="#171512" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Computes encrypted</text>
+        <rect x="888" y="140" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="162" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="12" y="180" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="202" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Limit &amp; debt</text>
+        <text x="208" y="202" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">euint64</text>
+        <rect x="232" y="180" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="202" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="396" y="180" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="202" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="560" y="180" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="202" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="724" y="180" width="148" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="202" fill="#171512" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Computes encrypted</text>
+        <rect x="888" y="180" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="202" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="12" y="220" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="242" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Deposit &amp; withdrawals</text>
+        <text x="208" y="242" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">euint64</text>
+        <rect x="232" y="220" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="242" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="396" y="220" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="242" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="560" y="220" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="242" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="724" y="220" width="148" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="242" fill="#171512" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Computes encrypted</text>
+        <rect x="888" y="220" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="242" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="12" y="260" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="282" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">cUSDC balances</text>
+        <text x="208" y="282" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">ERC-7984</text>
+        <rect x="232" y="260" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="282" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="396" y="260" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="282" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="560" y="260" width="148" height="36" rx="4" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="282" fill="#171512" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Reads own</text>
+        <rect x="724" y="260" width="148" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="282" fill="#171512" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Transient ACL</text>
+        <rect x="888" y="260" width="148" height="36" rx="4" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="282" fill="#6B6456" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Sealed</text>
+        <rect x="12" y="300" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="322" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Loan exists · due date</text>
+        <text x="208" y="322" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">public</text>
+        <rect x="232" y="300" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="322" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="396" y="300" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="322" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="560" y="300" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="322" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="724" y="300" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="322" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="888" y="300" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="322" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="12" y="340" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="362" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">“Closed” bit (repay)</text>
+        <text x="208" y="362" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">KMS bit</text>
+        <rect x="232" y="340" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="362" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="396" y="340" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="362" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="560" y="340" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="362" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="724" y="340" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="362" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="888" y="340" width="148" height="36" rx="4" fill="#1e4b3a" fill-opacity="0.07" stroke="#1E4B3A" stroke-width="1.4"/>
+        <text x="962.0" y="356" fill="#1E4B3A" font-size="10" font-weight="600" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Signs bit only</text>
+        <text x="962.0" y="368" fill="#1E4B3A" fill-opacity="0.85" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">threshold KMS</text>
+        <rect x="12" y="380" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="402" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">“Defaulted” bit (check)</text>
+        <text x="208" y="402" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">KMS bit</text>
+        <rect x="232" y="380" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="402" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="396" y="380" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="402" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="560" y="380" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="402" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="724" y="380" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="402" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="888" y="380" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="402" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Signs bit only</text>
+        <rect x="12" y="420" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="442" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Counters &amp; activity</text>
+        <text x="208" y="442" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">public</text>
+        <rect x="232" y="420" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="442" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="396" y="420" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="442" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="560" y="420" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="442" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="724" y="420" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="442" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="888" y="420" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="442" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="12" y="460" width="208" height="36" rx="4" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="24" y="482" fill="#171512" font-size="11" font-weight="600" font-family="'Public Sans', system-ui, sans-serif">Token from/to</text>
+        <text x="208" y="482" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end">public</text>
+        <rect x="232" y="460" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="306.0" y="482" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="396" y="460" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="470.0" y="482" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="560" y="460" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="634.0" y="482" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="724" y="460" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="798.0" y="482" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <rect x="888" y="460" width="148" height="36" rx="4" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.6"/>
+        <text x="962.0" y="482" fill="#5A5448" font-size="10" font-weight="400" font-family="'Public Sans', system-ui, sans-serif" text-anchor="middle">Public</text>
+        <line x1="12" y1="516" x2="1072" y2="516" stroke="#171512" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="12" y="536" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="76" y="526" width="14" height="12" rx="2" fill="#171512" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="98" y="536" fill="#5A5448" font-size="9" font-family="'Public Sans', system-ui, sans-serif">Owner reads own</text>
+        <rect x="207" y="526" width="14" height="12" rx="2" fill="#FFFFFF" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="229" y="536" fill="#5A5448" font-size="9" font-family="'Public Sans', system-ui, sans-serif">Contract computes encrypted</text>
+        <rect x="398" y="526" width="14" height="12" rx="2" fill="#5a5448" fill-opacity="0.08" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="420" y="536" fill="#5A5448" font-size="9" font-family="'Public Sans', system-ui, sans-serif">Public fact</text>
+        <rect x="509" y="526" width="14" height="12" rx="2" fill="#F3EFE6" stroke="#171512" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="531" y="536" fill="#5A5448" font-size="9" font-family="'Public Sans', system-ui, sans-serif">Sealed / no access</text>
+        <rect x="655" y="526" width="14" height="12" rx="2" fill="#1e4b3a" fill-opacity="0.07" stroke="#1E4B3A" stroke-width="1.4"/>
+        <text x="677" y="536" fill="#5A5448" font-size="9" font-family="'Public Sans', system-ui, sans-serif">KMS signs only the two bits</text>
+      </svg>

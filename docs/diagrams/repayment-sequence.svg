@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="repayment-sequence-title repayment-sequence-desc" id="repayment-sequence-root">
+        <title id="repayment-sequence-title">One repayment, end to end</title>
+        <desc id="repayment-sequence-desc">Sequence diagram showing an owner requesting repayment, the app submitting an encrypted transaction to VeillinePool, the pool pulling cUSDCMock, KMS revealing only the closed bit, and the owner receiving a new private limit.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600&amp;display=swap');
+      #repayment-sequence-root { --color-paper:   #F3EFE6;
+      --color-paper-2: #EAE4D6;
+      --color-ink:     #171512;
+      --color-muted:   #5A5448;
+      --color-accent:  #1E4B3A;
+      --color-link:    #8C6A24;
+      --color-danger:  #B83A26;
+      --font-sans:     'Public Sans', system-ui, sans-serif;
+      --font-serif:    'Fraunces', Georgia, serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace; }
+      #repayment-sequence-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #repayment-sequence-root .diagram-container { width: 100%; overflow-x: auto; }
+      #repayment-sequence-root .diagram-container { overflow-x: visible; }</style>
+          <marker id="repayment-sequence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5A5448"/></marker>
+          <marker id="repayment-sequence-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1E4B3A"/></marker>
+          <marker id="repayment-sequence-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8C6A24"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F3EFE6"/>
+
+        <!-- Lifelines -->
+        <line x1="96" y1="92" x2="96" y2="548" stroke="#171512" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="288" y1="92" x2="288" y2="548" stroke="#171512" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="480" y1="92" x2="480" y2="548" stroke="#171512" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="672" y1="92" x2="672" y2="548" stroke="#171512" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="864" y1="92" x2="864" y2="548" stroke="#171512" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- Activation bars -->
+        <rect x="284" y="128" width="8" height="412" fill="#171512" fill-opacity="0.06" stroke="#5A5448" stroke-width="0.8"/>
+        <rect x="476" y="168" width="8" height="348" fill="#1e4b3a" fill-opacity="0.06" stroke="#1E4B3A" stroke-width="0.8"/>
+        <rect x="668" y="208" width="8" height="40" fill="#171512" fill-opacity="0.06" stroke="#5A5448" stroke-width="0.8"/>
+        <rect x="860" y="364" width="8" height="40" fill="#8c6a24" fill-opacity="0.06" stroke="#8C6A24" stroke-width="0.8"/>
+
+        <!-- Messages (time flows top to bottom) -->
+        <line x1="96" y1="128" x2="284" y2="128" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="292" y1="168" x2="476" y2="168" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="484" y1="208" x2="668" y2="208" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="668" y1="248" x2="484" y2="248" stroke="#5A5448" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#repayment-sequence-arrow)"/>
+        <path d="M 484 288 H 512 Q 520 288 520 296 V 320 Q 520 328 512 328 H 488" fill="none" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="292" y1="364" x2="860" y2="364" stroke="#8C6A24" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow-link)"/>
+        <line x1="860" y1="404" x2="292" y2="404" stroke="#5A5448" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="292" y1="440" x2="476" y2="440" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <path d="M 484 476 H 512 Q 520 476 520 484 V 504 Q 520 512 512 512 H 488" fill="none" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <line x1="284" y1="540" x2="100" y2="540" stroke="#1E4B3A" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#repayment-sequence-arrow-accent)"/>
+
+        <!-- Message labels: opaque masks, 6–10px clear of each stroke -->
+        <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="8" text-anchor="middle" letter-spacing="0.06em" fill="#5A5448">
+          <rect x="156" y="110" width="72" height="12" rx="2" fill="#F3EFE6"/><text x="192" y="119">REPAY REQUEST</text>
+          <rect x="346" y="150" width="76" height="12" rx="2" fill="#F3EFE6"/><text x="384" y="159">ENCRYPTED TX</text>
+          <rect x="544" y="190" width="64" height="12" rx="2" fill="#F3EFE6"/><text x="576" y="199">PULL cUSDC</text>
+          <rect x="544" y="230" width="64" height="12" rx="2" fill="#F3EFE6"/><text x="576" y="239">RECEIVED</text>
+          <rect x="532" y="298" width="64" height="12" rx="2" fill="#F3EFE6"/><text x="564" y="307">COMPUTE BIT</text>
+          <rect x="342" y="346" width="84" height="12" rx="2" fill="#F3EFE6"/><text x="384" y="355" fill="#8C6A24">PUBLIC DECRYPT</text>
+          <rect x="540" y="386" width="72" height="12" rx="2" fill="#F3EFE6"/><text x="576" y="395">BIT + PROOF</text>
+          <rect x="354" y="422" width="60" height="12" rx="2" fill="#F3EFE6"/><text x="384" y="431">FINALIZE</text>
+          <rect x="532" y="486" width="68" height="12" rx="2" fill="#F3EFE6"/><text x="566" y="495">SCORE +100</text>
+          <rect x="160" y="522" width="64" height="12" rx="2" fill="#F3EFE6"/><text x="192" y="531" fill="#1E4B3A">NEW LIMIT</text>
+        </g>
+
+        <!-- Actor boxes -->
+        <rect x="16" y="36" width="160" height="56" rx="6" fill="#F3EFE6"/>
+        <rect x="16" y="36" width="160" height="56" rx="6" fill="#5a5448" fill-opacity="0.08" stroke="#5A5448" stroke-width="1"/>
+        <rect x="24" y="44" width="40" height="12" rx="2" fill="none" stroke="#5a5448" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="44" y="53" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OWNER</text>
+        <text x="96" y="68" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Owner wallet</text>
+        <text x="96" y="83" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">signs permit + tx</text>
+
+        <rect x="208" y="36" width="160" height="56" rx="6" fill="#F3EFE6"/>
+        <rect x="208" y="36" width="160" height="56" rx="6" fill="#FFFFFF" stroke="#171512" stroke-width="1"/>
+        <rect x="216" y="44" width="28" height="12" rx="2" fill="none" stroke="#171512" stroke-opacity="0.40" stroke-width="0.8"/>
+        <text x="230" y="53" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APP</text>
+        <text x="288" y="68" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">veilline app</text>
+        <text x="288" y="83" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">Zama SDK · flows</text>
+
+        <rect x="400" y="36" width="160" height="56" rx="6" fill="#F3EFE6"/>
+        <rect x="400" y="36" width="160" height="56" rx="6" fill="#1e4b3a" fill-opacity="0.08" stroke="#1E4B3A" stroke-width="1"/>
+        <rect x="408" y="44" width="32" height="12" rx="2" fill="none" stroke="#1e4b3a" stroke-opacity="0.50" stroke-width="0.8"/>
+        <text x="424" y="53" fill="#1E4B3A" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POOL</text>
+        <text x="480" y="68" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">VeillinePool</text>
+        <text x="480" y="83" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">encrypted credit state</text>
+
+        <rect x="592" y="36" width="160" height="56" rx="6" fill="#F3EFE6"/>
+        <rect x="592" y="36" width="160" height="56" rx="6" fill="#171512" fill-opacity="0.04" stroke="#5A5448" stroke-width="1"/>
+        <rect x="600" y="44" width="36" height="12" rx="2" fill="none" stroke="#5a5448" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="618" y="53" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOKEN</text>
+        <text x="672" y="68" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">cUSDCMock</text>
+        <text x="672" y="83" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">ERC-7984 token</text>
+
+        <rect x="784" y="36" width="160" height="56" rx="6" fill="#F3EFE6"/>
+        <rect x="784" y="36" width="160" height="56" rx="6" fill="#8c6a24" fill-opacity="0.08" stroke="#8C6A24" stroke-width="1"/>
+        <rect x="792" y="44" width="28" height="12" rx="2" fill="none" stroke="#8c6a24" stroke-opacity="0.50" stroke-width="0.8"/>
+        <text x="806" y="53" fill="#8C6A24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">KMS</text>
+        <text x="864" y="68" fill="#171512" font-size="12" font-weight="600" font-family="'Public Sans', sans-serif" text-anchor="middle">Zama relayer</text>
+        <text x="864" y="83" fill="#5A5448" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">testnet · no key</text>
+
+        <!-- Legend strip -->
+        <line x1="32" y1="560" x2="928" y2="560" stroke="#171512" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="32" y="580" fill="#5A5448" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="108" y1="576" x2="132" y2="576" stroke="#5A5448" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow)"/>
+        <text x="140" y="580" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Call</text>
+        <line x1="188" y1="576" x2="212" y2="576" stroke="#5A5448" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#repayment-sequence-arrow)"/>
+        <text x="220" y="580" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Return</text>
+        <line x1="280" y1="576" x2="304" y2="576" stroke="#8C6A24" stroke-width="1.2" marker-end="url(#repayment-sequence-arrow-link)"/>
+        <text x="312" y="580" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">KMS / external</text>
+        <line x1="420" y1="576" x2="444" y2="576" stroke="#1E4B3A" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#repayment-sequence-arrow-accent)"/>
+        <text x="452" y="580" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Private result</text>
+        <text x="576" y="580" fill="#5A5448" font-size="9" font-family="'Public Sans', sans-serif">Public: one bit + tx metadata · Sealed: amount, debt, score, limit</text>
+      </svg>
