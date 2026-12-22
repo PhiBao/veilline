@@ -3,6 +3,7 @@ import { bscTestnet } from "@zama-fhe/sdk/chains";
 import { createConfig } from "@zama-fhe/sdk/viem";
 import { web } from "@zama-fhe/sdk/web";
 import type { Address, Hex, WalletClient } from "viem";
+import { RPC_PRIMARY } from "../config.ts";
 import { publicClient } from "./clients.ts";
 import { isRetryableDecryptError, normalizeClearValue } from "./errors.ts";
 
@@ -14,7 +15,9 @@ function getSdk(walletClient: WalletClient, address: Address): InstanceType<type
   if (cached) return cached;
   const sdk = new ZamaSDK(
     createConfig({
-      chains: [bscTestnet],
+      // Override the preset network (bsc-testnet.bnbchain.org) with our CSP-allowed primary RPC:
+      // the SDK makes internal reads against chain.network, which production CSP would block.
+      chains: [{ ...bscTestnet, network: RPC_PRIMARY }],
       publicClient: publicClient as never,
       walletClient: walletClient as never,
       relayers: { [bscTestnet.id]: web() },

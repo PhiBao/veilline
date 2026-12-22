@@ -15,12 +15,14 @@ export default function DrawPanel({
   decryptedLimit,
   isObserver,
   onDone,
+  onNotice,
 }: {
   walletClient: WalletClient | null;
   address: Address | null;
   decryptedLimit?: bigint;
   isObserver: boolean;
   onDone: () => void | Promise<void>;
+  onNotice?: (kind: "success" | "error" | "info", text: string) => void;
 }) {
   const [amountStr, setAmountStr] = useState("");
   const [term, setTerm] = useState<number>(3600);
@@ -53,7 +55,10 @@ export default function DrawPanel({
       }),
     );
     if (result) {
-      if (result.debt === 0n) setZeroDebtNotice(true);
+      if (result.debt === 0n) {
+        setZeroDebtNotice(true);
+        onNotice?.("error", "Nothing was drawn — the pool has no available liquidity right now.");
+      }
       await onDone();
     }
   };

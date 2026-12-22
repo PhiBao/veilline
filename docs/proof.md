@@ -24,6 +24,21 @@ SpikeVault `0xbce84a6c7bec94bfd5b71cb6014090b073a94b82`; full table in `docs/spi
 - Silent-zero oversized pull (received 0, no revert): `0x09db03810b1ecf7a8d28b349e1f8a2a005d2e81393e02ec18d41fb393a6e1aca`
 - KMS one-bit public decrypt + `checkSignatures` finalize: `0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac`
 
+## Founder bootstrap live run (team accounts — proves the product contract)
+
+Full tx list: [`docs/proof-bootstrap.json`](proof-bootstrap.json) (script: `packages/contracts/scripts/live-run.ts`, run 2026-12-21/22).
+
+- Lender seeded 10,000 cUSDC total (two 5,000 deposits; first landed via a gas-bumped replacement `0x9b4a529e…` after a 0-gas-price mempool stall — recorded honestly).
+- Borrower A `0xA63B…698`: open → draw 100 → repay 101 → finalize (score 100, limit 250 verified by owner decrypt) → draw 250 (principal/debt decrypt-verified).
+- Borrower B `0x42c6…72E0`: 60s draw left unpaid → anyone `requestDefault` → KMS bit → `finalizeDefault` (score 0, limit 25, debt 0 decrypt-verified).
+- Lender withdrew 500 (received decrypt-verified). Counters after bootstrap: loans 3 · repaid 1 · defaults 1 · deposits 2 · withdrawals 1; activity populated.
+
+## Browser production run (team burner — proves the live app)
+
+Production `https://veilline.vercel.app` driven in Chromium with a real signer bridge (Playwright `exposeFunction` → viem account; no stubbed transactions). Account `0x3a43…5681` completed mint/wrap → open → draw 100 → repay 101 → KMS finalize across three cycles, ending at **score 300 · limit 600.00 cUSDC · loans repaid 3** (final-cycle txs in `docs/proof.json` `browserProductionRun`; final screen in rehearsal notes). This run found and fixed two production bugs: CSP missing SDK hosts (preset RPC, MPC key bucket, Sepolia key-verification RPC, `data:`) and a success notice that unmounted with its panel (now a page banner).
+
+These are team-run proofs of the deployed product contract and app. They are **not** external-user runs; the slots below remain the required external proof.
+
 ## External real-input runs (required proof — PENDING)
 
 Status: **not yet recorded.** This section must contain runs by non-team wallets, each with tx hashes appended to `docs/proof.json` (`runs[]`) and re-verified with `pnpm --filter @veilline/contracts verify:proof`. Until then, do not treat team/spike evidence as user proof.

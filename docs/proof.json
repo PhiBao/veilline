@@ -11,5 +11,33 @@
     "silentZeroTx": "0x09db03810b1ecf7a8d28b349e1f8a2a005d2e81393e02ec18d41fb393a6e1aca"
   },
   "runs": [],
-  "externalRunsStatus": "PENDING founder-recruited testers (H5/H6): >=2 borrowers, >=1 lender, >=1 default. No external run is claimed until tx hashes are recorded here and verified by verify:proof."
+  "externalRunsStatus": "PENDING founder-recruited testers (H5/H6): >=2 borrowers, >=1 lender, >=1 default. No external run is claimed until tx hashes are recorded here and verified by verify:proof.",
+  "founderBootstrap": {
+    "note": "Team-generated burner accounts on live VeillinePool (valueless test tokens). Proves product lifecycle; NOT external-user proof. Full tx list: docs/proof-bootstrap.json.",
+    "lender": "0xDbFe5c4d0256D2459bB216caB905999Ca41bE349",
+    "borrowerA": "0xA63Bddf44487A980783cBDe8b621F862AC308698",
+    "borrowerBDefault": "0x42c629000ccCC1FbC899b5c25BD12585f58272E0",
+    "keyTxs": {
+      "lenderDeposit": "0xa51e3febdb5b662dd0bc114b39bc35f0989997166a22ae8a28dec1f60cbeb484",
+      "aFinalizeRepay": "0x9093f0e6e2d26d3c85f69c5faa1029d279221922fec4726130144597e954e3a4",
+      "bFinalizeDefault": "0xb3944b73a373ebdbf3dad1dd5053430d3f614d7d18839064428597cd84eb55aa"
+    },
+    "countersAfterBootstrap": {
+      "totalLoans": "3",
+      "totalRepaid": "1",
+      "totalDefaults": "1",
+      "totalDeposits": "2",
+      "totalWithdrawals": "1"
+    }
+  },
+  "browserProductionRun": {
+    "note": "Production app (https://veilline.vercel.app) driven in Chromium with a real signer bridge (Playwright exposeFunction -> viem account). Team-generated burner; NOT external-user proof. Found+fixed production CSP gaps (SDK preset RPC, MPC key bucket, Sepolia key-verification RPC, data:) and an unmounting success-notice bug (now page banner).",
+    "account": "0x3a435b687b8Af3865e14bC1c0B7290eDb8055681",
+    "finalState": { "score": 300, "limit": "600.00 cUSDC", "loansRepaid": 3 },
+    "finalCycleTxs": {
+      "draw": "0xde119fe3f9468ffb196910b774e0ef0cc37c3c41f5e01779e9ac171dc0ba89e3",
+      "repay": "0x61bc961926c02c3a96685540c78f260b80373f2c8594f6f7a9981b9776fd80ed",
+      "finalizeRepay": "0x021632179587fa10677683f52718484d65633f22127bc633c17fd1314c5944cf"
+    }
+  }
 }

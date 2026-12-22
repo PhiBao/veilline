@@ -57,6 +57,9 @@ export default function Line() {
   const finishAction = useAction();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [showTestToken, setShowTestToken] = useState(false);
+  const [banner, setBanner] = useState<{ kind: "success" | "error" | "info"; text: string } | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!data?.loanActive) return;
@@ -178,6 +181,19 @@ export default function Line() {
         <div className="banner-stack">
           <Notice kind="error">
             <span>{wallet.error.message}</span>
+          </Notice>
+        </div>
+      ) : null}
+
+      {banner ? (
+        <div className="banner-stack">
+          <Notice kind={banner.kind}>
+            <span>
+              {banner.text}{" "}
+              <button type="button" className="inline-action" onClick={() => setBanner(null)}>
+                Dismiss
+              </button>
+            </span>
           </Notice>
         </div>
       ) : null}
@@ -348,6 +364,7 @@ export default function Line() {
                     decryptedDebt={decrypted.values?.debt}
                     isObserver={isObserver}
                     onDone={refreshAll}
+                    onNotice={(kind, text) => setBanner({ kind, text })}
                   />
                 ) : (
                   <DrawPanel
@@ -356,6 +373,7 @@ export default function Line() {
                     decryptedLimit={decrypted.values?.creditLimit}
                     isObserver={isObserver}
                     onDone={refreshAll}
+                    onNotice={(kind, text) => setBanner({ kind, text })}
                   />
                 )}
               </>

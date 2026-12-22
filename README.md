@@ -91,9 +91,18 @@ _The amount and debt are encrypted in the browser and never appear onchain. The 
 ## Provenance
 
 - **Built during the hackathon:** everything in this repo — `VeillinePool.sol`, constants, deploy/export/verify scripts, Hardhat tests, spike, web app (all flows, Privacy Lens, `/how`, activity), docs and diagrams. Fresh repo, per-task commit history from minute one.
-- **Reused libraries (pinned):** `@fhevm/solidity 0.14.9`, `@fhevm/hardhat-plugin-v3`, Hardhat 3, `@zama-fhe/sdk 3.9.2`, `@nomicfoundation/hardhat-ignition` + `-verify`, viem, Vite/React/wouter, fontsource fonts. No OpenZeppelin confidential-contracts dependency (minimal ERC-7984 interface instead; avoids a peer-version mismatch). No prior-project code reused; prior Zama FHEVM experience (Season 5) informed design only.
+- **Reused libraries (pinned):** `@fhevm/solidity 0.14.9`, `@fhevm/hardhat-plugin-v3`, Hardhat 3, `@zama-fhe/sdk 3.9.2`, `@nomicfoundation/hardhat-ignition` + `-verify`, viem, Vite/React/wouter, fontsource fonts. No OpenZeppelin confidential-contracts dependency (minimal ERC-7984 interface instead; avoids a peer-version mismatch). No prior-project code reused (0 shared file hashes with prior repos); prior Zama FHEVM experience informed design only (Season 5 `noescape` and the `cipher` project below).
 - **AI tools:** AI coding assistants were used for discovery, planning, and implementation assistance throughout; all code was executed and verified in this environment (live testnet txs, test suites, browser render checks).
-- **Prior art (disclosed, differentiated):** Polaris — Private Credit for Web3 (Zama PL Genesis winner; encrypted reputation BNPL/merchant credit, localhost prototype), GhostLend (Zama S3; collateralized confidential lending/leverage with liquidation bit), CreditGraph (public ZK credit score, Arbitrum), and Zama’s Feb-2025 confidential-lending builder call (encrypted credit scores → uncollateralized borrowing). veilline differs as a bureau-only deterministic encrypted state machine on BSC testnet: no collateral, no liquidation, no merchant rail, no public score — only two booleans ever leave ciphertext.
+- **Prior work by this founder (disclosed): [`PhiBao/cipher`](https://github.com/PhiBao/cipher)** — a Zama Developer Program Season 2 (Mainnet) Builder Track project (Apr–May 2026, Sepolia): FHE credit scoring from user-submitted encrypted metrics (tx count/volume/wallet age) with a self-reported `revealTier()` its own README flags as bypassable, ETH micro-loans, and a Next.js/Scaffold-ETH frontend. veilline shares no code with it and exists to fix its trust hole:
+
+  |                     | `cipher` (2026, Sepolia)                               | veilline (this hackathon, BSC testnet)                                            |
+  | ------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+  | Score inputs        | User submits & encrypts own metrics (self-reported)    | **Protocol-observed repayments only** — nothing to lie about                      |
+  | Tier/access         | User self-reports tier via `revealTier()` (bypassable) | **No self-reported tier** — encrypted limit enforced by branchless clamps         |
+  | What becomes public | Score/tier decryptable + public loan amounts (ETH)     | **Only two KMS bits** (`closed`, `defaulted`); amounts always ERC-7984 ciphertext |
+  | Stack               | Foundry + Scaffold-ETH/Next.js/RainbowKit, ETH         | Hardhat 3/FHEVM 0.14.9 + Vite/React/viem, official cUSDCMock, no backend          |
+
+- **Other prior art (disclosed, differentiated):** Polaris — Private Credit for Web3 (Zama PL Genesis winner; encrypted reputation BNPL/merchant credit, localhost prototype), GhostLend (Zama S3; collateralized confidential lending/leverage with liquidation bit), CreditGraph (public ZK credit score, Arbitrum), and Zama’s Feb-2025 confidential-lending builder call (encrypted credit scores → uncollateralized borrowing). veilline differs as a bureau-only deterministic encrypted state machine on BSC testnet: no collateral, no liquidation, no merchant rail, no public score — only two booleans ever leave ciphertext.
 
 ## Architecture
 
@@ -139,12 +148,12 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 
 | Claim                                                    | Status                                                                                                                                                        |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pool deployed + verified on BSC testnet                  | ✅ Live (`0x29C0…07fB`, Sourcify Exact Match; BscScan verification submitted, queued)                                                                         |
+| Pool deployed + verified on BSC testnet                  | ✅ Live (`0x29C0…07fB`, Sourcify + BscScan verified; seeded + used: loans/repaid/default live, see proof log)                                                 |
 | Encrypted inputs, ops, user decryption                   | ✅ Live in T02 spike (chain 97 txs in `docs/proof.md`)                                                                                                        |
 | Operator pull/push + silent-zero safety                  | ✅ Live in T02 spike                                                                                                                                          |
 | KMS one-bit public decryption + on-chain signature check | ✅ Live in T02 spike; tampered proofs revert in tests                                                                                                         |
 | Draw/repay/tiers/default state machine                   | ✅ 27 Hardhat cleartext-FHEVM tests                                                                                                                           |
-| Browser flows (open/draw/repay/default/fund)             | Code-complete + type-checked + e2e state tests; wallet-signed pass needs an injected-wallet session (no stubbing used)                                        |
+| Browser flows (open/draw/repay/default/fund)             | ✅ Production pass with real signer bridge (mint→open→draw→repay→KMS finalize, score 300/limit 600); e2e state tests + type-checked                           |
 | External non-team runs                                   | ⏳ Slots in `docs/proof.md` pending founder-recruited testers (H5/H6) — not claimed until hashes verify                                                       |
 | Mocked/simulated behavior                                | TestCusdc exists only in Hardhat tests; Playwright stubs only the wallet provider for UI-state tests (reads are live RPC). No demo mode, no seeded histories. |
 

@@ -20,6 +20,7 @@ export default function RepayPanel({
   decryptedDebt,
   isObserver,
   onDone,
+  onNotice,
 }: {
   walletClient: WalletClient | null;
   address: Address | null;
@@ -27,6 +28,7 @@ export default function RepayPanel({
   decryptedDebt?: bigint;
   isObserver: boolean;
   onDone: () => void | Promise<void>;
+  onNotice?: (kind: "success" | "error" | "info", text: string) => void;
 }) {
   const [amountStr, setAmountStr] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
@@ -60,19 +62,14 @@ export default function RepayPanel({
       repayFlow({ api, walletClient, address, zama: bindZama(walletClient, address), amount }),
     );
     if (result) {
-      if (!result.closed) {
-        setResultNotice(
-          `Partial repayment recorded. You still owe ${formatUsdc6(result.debtAfter)} cUSDC.`,
-        );
-      } else if (onTimeAtSubmit) {
-        setResultNotice(
-          "Loan closed. Score +100. Your limit steps up privately — switch to My view to read it.",
-        );
-      } else {
-        setResultNotice(
-          "Loan closed. No points added — repayment was submitted after the due date.",
-        );
-      }
+      const text = !result.closed
+        ? `Partial repayment recorded. You still owe ${formatUsdc6(result.debtAfter)} cUSDC.`
+        : onTimeAtSubmit
+          ? "Loan closed. Score +100. Your limit steps up privately — switch to My view to read it."
+          : "Loan closed. No points added — repayment was submitted after the due date.";
+      setResultNotice(text);
+      // Panel unmounts when the loan closes; lift the notice to the page banner so it survives refresh.
+      onNotice?.("success", text);
       await onDone();
     }
   };

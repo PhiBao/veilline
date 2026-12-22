@@ -330,9 +330,15 @@ export default function How() {
           Prior art we build on and differ from: Polaris (Zama PL Genesis winner — encrypted
           reputation credit with a broader BNPL/merchant scope), GhostLend (Zama S3 — collateralized
           confidential lending with liquidation), CreditGraph (public ZK credit score), and Zama’s
-          own confidential-lending call for builders. veilline is bureau-only: a deterministic
-          encrypted state machine with no collateral, no liquidation, no merchant rail, and no
-          public score.
+          own confidential-lending call for builders. Our founder’s earlier{" "}
+          <a href="https://github.com/PhiBao/cipher" target="_blank" rel="noreferrer">
+            PhiBao/cipher
+          </a>{" "}
+          (Zama Season 2, Sepolia) scored users from self-submitted encrypted metrics and a
+          self-reported tier — veilline removes both trust holes: the contract only trusts
+          repayments it observed itself, computes limits encrypted, and reveals only two KMS bits.
+          It shares no code with cipher. veilline is bureau-only: a deterministic encrypted state
+          machine with no collateral, no liquidation, no merchant rail, and no public score.
         </p>
         <p>
           Terms here are testnet durations (60s–7d). This is a prototype on BNB Smart Chain testnet
