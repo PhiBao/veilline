@@ -6,7 +6,12 @@ const STUB_ADDRESS = "0x000000000000000000000000000000000000dEaD";
 async function stubWallet(
   page: Page,
   chainHex: "0x61" | "0x1",
-  opts: { rejectFirstSwitch?: boolean; missingChain?: boolean; wrappedUnrecognized?: boolean } = {},
+  opts: {
+    rejectFirstSwitch?: boolean;
+    missingChain?: boolean;
+    wrappedUnrecognized?: boolean;
+    address?: string;
+  } = {},
 ): Promise<void> {
   await page.addInitScript(
     (cfg: {
@@ -83,7 +88,7 @@ async function stubWallet(
       };
     },
     {
-      addr: STUB_ADDRESS,
+      addr: opts.address ?? STUB_ADDRESS,
       chainHex,
       rejectFirstSwitch: opts.rejectFirstSwitch ?? false,
       missingChain: opts.missingChain ?? false,
@@ -203,6 +208,30 @@ test.describe("stubbed wallet: correct network", () => {
       "true",
     );
     await expect(page.getByRole("button", { name: /open your file/i })).toBeVisible();
+  });
+
+  test("opened file: tier ladder stays inside the panel and page has no horizontal overflow", async ({
+    page,
+  }) => {
+    // Borrower A from the live bootstrap run has an opened file on chain 97.
+    await stubWallet(page, "0x61", { address: "0xA63Bddf44487A980783cBDe8b621F862AC308698" });
+    await page.goto("/");
+    await expect(page.locator(".tier-row").first()).toBeVisible({ timeout: 20_000 });
+    const bounds = await page.evaluate(() => {
+      const panel = document.querySelector(".line-grid section.panel")?.getBoundingClientRect();
+      const rows = [...document.querySelectorAll(".tier-row")].map(
+        (r) => r.getBoundingClientRect().right,
+      );
+      return {
+        panelRight: panel?.right ?? 0,
+        maxRowRight: Math.max(...rows),
+        docWidth: document.documentElement.scrollWidth,
+        viewport: window.innerWidth,
+      };
+    });
+    expect(bounds.panelRight).toBeGreaterThan(0);
+    expect(bounds.maxRowRight).toBeLessThanOrEqual(bounds.panelRight + 1);
+    expect(bounds.docWidth).toBeLessThanOrEqual(bounds.viewport + 1);
   });
 
   test("pool page shows position panel when connected", async ({ page }) => {

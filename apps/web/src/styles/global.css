@@ -380,6 +380,7 @@ h2 {
 }
 .specimen,
 .panel {
+  min-width: 0;
   border: 1px solid var(--rule);
   background: var(--paper);
   padding: 24px;
@@ -390,6 +391,11 @@ h2 {
   gap: 32px;
   padding-top: 32px;
   align-items: start;
+}
+
+.line-grid > *,
+.pool-grid > * {
+  min-width: 0;
 }
 .actions-col {
   display: flex;
@@ -463,17 +469,17 @@ h2 {
   padding-top: 16px;
 }
 .tier-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 56px;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 7px 0;
 }
 .tier-rule {
   height: 3px;
+  max-width: 100%;
   background: var(--forest);
   position: relative;
-  flex: none;
-  min-width: 64px;
   transition: width var(--t-step);
 }
 .tier-current .tier-rule {
