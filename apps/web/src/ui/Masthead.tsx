@@ -38,7 +38,7 @@ export default function Masthead() {
           }
         >
           <span className="dot" aria-hidden="true" />
-          BSC Testnet · 97{wallet.isWrongNetwork ? " — switch network" : ""}
+          BSC Testnet · 97
         </span>
         {wallet.isConnected && wallet.address ? (
           <>

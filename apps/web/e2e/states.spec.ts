@@ -3,30 +3,57 @@ import { expect, type Page, test } from "@playwright/test";
 const STUB_ADDRESS = "0x000000000000000000000000000000000000dEaD";
 
 /** Inject a minimal EIP-1193 wallet stub (reads + chain switch only; no signing flows). */
-async function stubWallet(page: Page, chainHex: "0x61" | "0x1"): Promise<void> {
+async function stubWallet(
+  page: Page,
+  chainHex: "0x61" | "0x1",
+  opts: { rejectFirstSwitch?: boolean; missingChain?: boolean } = {},
+): Promise<void> {
   await page.addInitScript(
-    (cfg: { addr: string; chainHex: string }) => {
+    (cfg: {
+      addr: string;
+      chainHex: string;
+      rejectFirstSwitch: boolean;
+      missingChain: boolean;
+    }) => {
       let chain = cfg.chainHex;
+      let switchCalls = 0;
+      let addCalls = 0;
+      let addedChain: Record<string, unknown> | null = null;
       const listeners: Record<string, ((...args: unknown[]) => void)[]> = {};
       const emit = (event: string, arg: unknown) => {
         for (const fn of listeners[event] ?? []) fn(arg);
       };
+      (window as unknown as { __switchCalls: () => number }).__switchCalls = () => switchCalls;
+      (window as unknown as { __addChainCalls: () => number }).__addChainCalls = () => addCalls;
+      (window as unknown as { __addedChain: () => Record<string, unknown> | null }).__addedChain =
+        () => addedChain;
       (window as unknown as { ethereum: unknown }).ethereum = {
-        request: async ({ method }: { method: string }) => {
+        request: async ({ method, params }: { method: string; params?: unknown[] }) => {
           switch (method) {
             case "eth_accounts":
             case "eth_requestAccounts":
               return [cfg.addr];
             case "eth_chainId":
               return chain;
-            case "wallet_switchEthereumChain":
+            case "wallet_switchEthereumChain": {
+              switchCalls += 1;
+              if (cfg.missingChain) {
+                throw Object.assign(new Error("Unrecognized chain ID"), { code: 4902 });
+              }
+              if (cfg.rejectFirstSwitch && switchCalls === 1) {
+                throw Object.assign(new Error("User rejected the request"), { code: 4001 });
+              }
               chain = "0x61";
               emit("chainChanged", chain);
               return null;
-            case "wallet_addEthereumChain":
+            }
+            case "wallet_addEthereumChain": {
+              addCalls += 1;
+              addedChain = (params?.[0] ?? null) as Record<string, unknown> | null;
               chain = "0x61";
               emit("chainChanged", chain);
               return null;
+            }
             default:
               throw new Error(`stub: unexpected method ${method}`);
           }
@@ -41,7 +68,12 @@ async function stubWallet(page: Page, chainHex: "0x61" | "0x1"): Promise<void> {
         },
       };
     },
-    { addr: STUB_ADDRESS, chainHex },
+    {
+      addr: STUB_ADDRESS,
+      chainHex,
+      rejectFirstSwitch: opts.rejectFirstSwitch ?? false,
+      missingChain: opts.missingChain ?? false,
+    },
   );
 }
 
@@ -84,12 +116,43 @@ test.describe("disconnected states", () => {
 });
 
 test.describe("stubbed wallet: wrong network", () => {
-  test("banner offers switch and switch clears it", async ({ page }) => {
+  test("auto-switches to BSC testnet on load without a click", async ({ page }) => {
     await stubWallet(page, "0x1");
+    await page.goto("/");
+    await expect(page.getByText(/wrong network/i)).toBeHidden({ timeout: 15_000 });
+    const calls = await page.evaluate(() =>
+      (window as unknown as { __switchCalls: () => number }).__switchCalls(),
+    );
+    expect(calls).toBeGreaterThanOrEqual(1);
+  });
+
+  test("rejected auto-switch leaves the banner; manual switch then succeeds", async ({ page }) => {
+    await stubWallet(page, "0x1", { rejectFirstSwitch: true });
     await page.goto("/");
     await expect(page.getByText(/wrong network/i)).toBeVisible();
     await page.getByRole("button", { name: /switch network/i }).click();
     await expect(page.getByText(/wrong network/i)).toBeHidden({ timeout: 15_000 });
+  });
+
+  test("missing chain falls back to add-network with BSC testnet params", async ({ page }) => {
+    await stubWallet(page, "0x1", { missingChain: true });
+    await page.goto("/");
+    await expect(page.getByText(/wrong network/i)).toBeHidden({ timeout: 15_000 });
+    const result = await page.evaluate(() => {
+      const w = window as unknown as {
+        __addChainCalls: () => number;
+        __addedChain: () => Record<string, unknown> | null;
+      };
+      return { addCalls: w.__addChainCalls(), added: w.__addedChain() };
+    });
+    expect(result.addCalls).toBe(1);
+    expect(result.added).toMatchObject({
+      chainId: "0x61",
+      chainName: "BNB Smart Chain Testnet",
+      nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+      rpcUrls: ["https://bsc-testnet-rpc.publicnode.com"],
+      blockExplorerUrls: ["https://testnet.bscscan.com"],
+    });
   });
 });
 

@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { Address, WalletClient } from "viem";
@@ -84,17 +85,32 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     try {
       const acct = await connectWallet();
       setAddress(acct);
-      try {
-        await ensureBscTestnet();
-      } catch {
-        // wrong-network state surfaces in UI with a switch action
-      }
+      // Network switching is owned by the auto-switch effect below (single prompt per account+chain).
       await refreshChain();
     } catch (e) {
       setError(classifyError(e));
       throw e;
     }
   }, [refreshChain]);
+
+  // Auto-switch to BSC testnet (add-network popup via ensureBscTestnet on 4902)
+  // whenever a connected wallet sits on the wrong chain — once per account+chain
+  // so a rejected popup is not re-spammed; the banner's manual switch can retry.
+  const attemptedRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!address || chainId === null || chainId === CHAIN.id) return;
+    const key = `${address.toLowerCase()}:${chainId}`;
+    if (attemptedRef.current.has(key)) return;
+    attemptedRef.current.add(key);
+    void (async () => {
+      try {
+        await ensureBscTestnet();
+        await refreshChain();
+      } catch {
+        // user dismissed/rejected the wallet popup; wrong-network banner remains with a manual switch action
+      }
+    })();
+  }, [address, chainId, refreshChain]);
 
   const switchNetwork = useCallback(async () => {
     setError(null);

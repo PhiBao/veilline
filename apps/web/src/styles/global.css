@@ -44,9 +44,20 @@ a:hover {
   min-height: 64px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   border-bottom: 1px solid var(--rule);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+.masthead .wordmark {
+  flex: none;
+}
+
+.masthead .btn {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .wordmark {
@@ -68,8 +79,9 @@ a:hover {
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   align-items: center;
+  flex: none;
 }
 
 .nav-links a {
@@ -79,6 +91,7 @@ a:hover {
   font-size: 15px;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 
 .nav-links a.active {
@@ -90,16 +103,16 @@ a:hover {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .network-pill {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   border: 1px solid var(--rule);
   background: var(--paper-2);
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -276,6 +289,7 @@ h2 {
 }
 .lens {
   display: inline-flex;
+  flex: none;
   border: 1px solid var(--rule);
   background: var(--paper-2);
   border-radius: 2px;
@@ -285,8 +299,9 @@ h2 {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 14px;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 5px 10px;
+  white-space: nowrap;
   border: none;
   background: transparent;
   color: var(--ink-2);
@@ -302,6 +317,23 @@ h2 {
   background: var(--paper-2);
   padding: 6px 10px;
   border-radius: 2px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+@media (max-width: 1099px) {
+  .masthead {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .masthead-right {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
 }
 .btn-small {
   min-height: 36px;
