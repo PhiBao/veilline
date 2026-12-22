@@ -36,12 +36,40 @@ export async function getWalletChainId(): Promise<number> {
   return Number.parseInt(hex, 16);
 }
 
+/**
+ * Wallets report an unknown chain in different shapes: MetaMask uses code 4902,
+ * while others wrap it as -32603 with "Unrecognized chain ID" in message or
+ * data.originalError.message. Treat all of them as "needs addEthereumChain".
+ */
+export function isUnrecognizedChainError(e: unknown): boolean {
+  const seen = new Set<unknown>();
+  const check = (v: unknown, depth: number): boolean => {
+    if (depth > 4) return false;
+    if (typeof v === "string") {
+      return /unrecognized chain|try adding the chain|wallet_addethereumchain/i.test(v);
+    }
+    if (!v || typeof v !== "object" || seen.has(v)) return false;
+    seen.add(v);
+    const obj = v as Record<string, unknown>;
+    if (Number(obj.code) === 4902) return true;
+    const message = typeof obj.message === "string" ? obj.message : "";
+    if (/unrecognized chain|try adding the chain|wallet_addethereumchain/i.test(message)) {
+      return true;
+    }
+    const data =
+      obj.data && typeof obj.data === "object" ? (obj.data as Record<string, unknown>) : null;
+    return (
+      check(obj.cause, depth + 1) || check(data, depth + 1) || check(data?.originalError, depth + 1)
+    );
+  };
+  return check(e, 0);
+}
+
 export async function ensureBscTestnet(): Promise<void> {
   try {
     await rpc("wallet_switchEthereumChain", [{ chainId: CHAIN.hexId }]);
   } catch (e) {
-    const code = (e as { code?: number })?.code;
-    if (code === 4902) {
+    if (isUnrecognizedChainError(e)) {
       await rpc("wallet_addEthereumChain", [
         {
           chainId: CHAIN.hexId,
@@ -51,6 +79,14 @@ export async function ensureBscTestnet(): Promise<void> {
           blockExplorerUrls: [CHAIN.explorer],
         },
       ]);
+      // Some wallets add the chain without switching; switch now that it exists.
+      try {
+        if ((await getWalletChainId()) !== CHAIN.id) {
+          await rpc("wallet_switchEthereumChain", [{ chainId: CHAIN.hexId }]);
+        }
+      } catch {
+        // add may already have switched; the chainChanged event/refresh settles state.
+      }
       return;
     }
     throw e;

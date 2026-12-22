@@ -6,7 +6,7 @@ const STUB_ADDRESS = "0x000000000000000000000000000000000000dEaD";
 async function stubWallet(
   page: Page,
   chainHex: "0x61" | "0x1",
-  opts: { rejectFirstSwitch?: boolean; missingChain?: boolean } = {},
+  opts: { rejectFirstSwitch?: boolean; missingChain?: boolean; wrappedUnrecognized?: boolean } = {},
 ): Promise<void> {
   await page.addInitScript(
     (cfg: {
@@ -14,6 +14,7 @@ async function stubWallet(
       chainHex: string;
       rejectFirstSwitch: boolean;
       missingChain: boolean;
+      wrappedUnrecognized: boolean;
     }) => {
       let chain = cfg.chainHex;
       let switchCalls = 0;
@@ -39,6 +40,19 @@ async function stubWallet(
               switchCalls += 1;
               if (cfg.missingChain) {
                 throw Object.assign(new Error("Unrecognized chain ID"), { code: 4902 });
+              }
+              if (cfg.wrappedUnrecognized) {
+                throw {
+                  code: -32603,
+                  message:
+                    'Unrecognized chain ID "0x61". Try adding the chain using wallet_switchEthereumChain first.',
+                  data: {
+                    originalError: {
+                      message:
+                        'Unrecognized chain ID "0x61". Try adding the chain using wallet_switchEthereumChain first.',
+                    },
+                  },
+                };
               }
               if (cfg.rejectFirstSwitch && switchCalls === 1) {
                 throw Object.assign(new Error("User rejected the request"), { code: 4001 });
@@ -73,6 +87,7 @@ async function stubWallet(
       chainHex,
       rejectFirstSwitch: opts.rejectFirstSwitch ?? false,
       missingChain: opts.missingChain ?? false,
+      wrappedUnrecognized: opts.wrappedUnrecognized ?? false,
     },
   );
 }
@@ -153,6 +168,21 @@ test.describe("stubbed wallet: wrong network", () => {
       rpcUrls: ["https://bsc-testnet-rpc.publicnode.com"],
       blockExplorerUrls: ["https://testnet.bscscan.com"],
     });
+  });
+
+  test("wrapped -32603 unrecognized-chain error still triggers add-network", async ({ page }) => {
+    await stubWallet(page, "0x1", { wrappedUnrecognized: true });
+    await page.goto("/");
+    await expect(page.getByText(/wrong network/i)).toBeHidden({ timeout: 15_000 });
+    const result = await page.evaluate(() => {
+      const w = window as unknown as {
+        __addChainCalls: () => number;
+        __addedChain: () => Record<string, unknown> | null;
+      };
+      return { addCalls: w.__addChainCalls(), added: w.__addedChain() };
+    });
+    expect(result.addCalls).toBe(1);
+    expect(result.added).toMatchObject({ chainId: "0x61" });
   });
 });
 

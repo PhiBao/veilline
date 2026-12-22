@@ -13,6 +13,7 @@ import {
   isRetryableDecryptError,
   normalizeClearValue,
 } from "../src/chain/errors.ts";
+import { isUnrecognizedChainError } from "../src/chain/wallet.ts";
 import { CREDIT } from "../src/config.ts";
 
 describe("formatUsdc6 / parseUsdc6", () => {
@@ -51,6 +52,34 @@ describe("short helpers + countdown", () => {
     expect(formatCountdown(30)).toBe("30s");
     expect(formatCountdown(0)).toBe("Past due");
     expect(formatCountdown(-5)).toBe("Past due");
+  });
+});
+
+describe("isUnrecognizedChainError", () => {
+  it("accepts code 4902", () => {
+    expect(isUnrecognizedChainError(Object.assign(new Error("unknown"), { code: 4902 }))).toBe(
+      true,
+    );
+  });
+
+  it("accepts wrapped -32603 with unrecognized-chain message in data.originalError", () => {
+    const err = {
+      code: -32603,
+      message: 'Unrecognized chain ID "0x61".',
+      data: {
+        originalError: {
+          message: 'Unrecognized chain ID "0x61". Try adding the chain first.',
+        },
+      },
+    };
+    expect(isUnrecognizedChainError(err)).toBe(true);
+  });
+
+  it("rejects unrelated wallet errors", () => {
+    expect(
+      isUnrecognizedChainError(Object.assign(new Error("User rejected"), { code: 4001 })),
+    ).toBe(false);
+    expect(isUnrecognizedChainError(new Error("insufficient funds"))).toBe(false);
   });
 });
 
