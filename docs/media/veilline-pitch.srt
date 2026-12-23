@@ -1,0 +1,161 @@
+1
+00:00:00,100 --> 00:00:04,387
+This is veilline, a credit file that stays sealed while you use it.
+
+2
+00:00:04,336 --> 00:00:09,311
+Your repayments build a score and a credit line inside an encrypted
+contract.
+
+3
+00:00:09,311 --> 00:00:12,537
+You borrow against it and spend it at checkout.
+
+4
+00:00:12,537 --> 00:00:15,974
+Nobody else can read it, not even the lender.
+
+5
+00:00:16,530 --> 00:00:19,641
+Think about what borrowing costs you today.
+
+6
+00:00:19,591 --> 00:00:24,292
+Onchain you lock up more than you borrow, and anyone can watch your
+position.
+
+7
+00:00:24,292 --> 00:00:28,879
+With a lender you hand over payslips, statements and a credit report.
+
+8
+00:00:28,879 --> 00:00:32,655
+Both make you show your whole financial life for one answer.
+
+9
+00:00:33,229 --> 00:00:36,166
+veilline keeps that answer encrypted.
+
+10
+00:00:36,116 --> 00:00:41,716
+You open a file, get a hundred cUSDC starter line, and draw with no
+collateral.
+
+11
+00:00:41,716 --> 00:00:47,216
+Repay on time and your limit steps up: two fifty, six hundred, fifteen
+hundred.
+
+12
+00:00:47,216 --> 00:00:50,854
+Nothing to liquidate, because there is no collateral.
+
+13
+00:00:51,409 --> 00:00:53,896
+Here is the part that matters.
+
+14
+00:00:53,846 --> 00:00:58,884
+Observer view shows bars and ciphertext handles, the whole public
+picture.
+
+15
+00:00:58,884 --> 00:01:06,846
+Switch to My view and sign once, and the same file opens for you:
+three hundred points, a six hundred cUSDC line, Established.
+
+16
+00:01:06,846 --> 00:01:09,947
+The contract did the math without seeing it.
+
+17
+00:01:10,509 --> 00:01:12,435
+Now spend it.
+
+18
+00:01:12,384 --> 00:01:16,310
+Pick a four hundred cUSDC item in the demo shop.
+
+19
+00:01:16,310 --> 00:01:23,721
+The contract checks your sealed score, your sealed limit and the pool
+funds, then pays the merchant in confidential cUSDC.
+
+20
+00:01:23,721 --> 00:01:27,584
+The shop learns one bit: paid, or not eligible.
+
+21
+00:01:27,584 --> 00:01:30,709
+You get a receipt and repay it from the app.
+
+22
+00:01:31,259 --> 00:01:34,421
+The same trick proves things without telling them.
+
+23
+00:01:34,371 --> 00:01:40,159
+A service asks: does this person have three hundred points and a four
+hundred cUSDC line?
+
+24
+00:01:40,159 --> 00:01:44,084
+The contract replies on ciphertext with one signed bit.
+
+25
+00:01:44,084 --> 00:01:49,060
+Only you can start a check, so nobody can repeat questions and map
+your file.
+
+26
+00:01:49,609 --> 00:01:52,884
+This runs on BNB Smart Chain testnet.
+
+27
+00:01:52,834 --> 00:02:01,859
+In a real browser wallet I repaid four loans, reached four hundred
+points and a six hundred cUSDC line, then paid a merchant four hundred
+
+28
+00:02:01,859 --> 00:02:10,435
+The contract is verified, thirty-six contract tests and twenty-four
+browser tests pass, and an outside wallet gets refused by the
+
+29
+00:02:10,989 --> 00:02:14,139
+I will be straight about what is not solved.
+
+30
+00:02:14,089 --> 00:02:18,989
+Tokens are testnet only, the pool is small, and the code is not
+audited.
+
+31
+00:02:18,989 --> 00:02:24,326
+Someone patient can still make fresh wallets, so a real launch needs
+personhood checks.
+
+32
+00:02:24,326 --> 00:02:26,876
+That is what I would build next.
+
+33
+00:02:26,876 --> 00:02:29,551
+The rest is here, and it works.
+
+34
+00:02:30,109 --> 00:02:34,221
+veilline lets you prove you are good for it without showing your life.
+
+35
+00:02:34,171 --> 00:02:37,296
+It is live at veilline dot vercel dot app.
+
+36
+00:02:37,296 --> 00:02:41,996
+Open a file, toggle the lens, and pay a demo merchant yourself.
+
+37
+00:02:41,996 --> 00:02:43,496
+Thank you.
+

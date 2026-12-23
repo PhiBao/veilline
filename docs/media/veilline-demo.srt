@@ -1,0 +1,125 @@
+1
+00:00:00,100 --> 00:00:02,133
+This is veilline.
+
+2
+00:00:02,083 --> 00:00:05,506
+A credit file that stays sealed while you use it.
+
+3
+00:00:05,506 --> 00:00:09,087
+Your repayments build a score and a credit line.
+
+4
+00:00:09,087 --> 00:00:12,721
+Then you borrow against it, and spend it at a shop.
+
+5
+00:00:12,721 --> 00:00:15,143
+Nobody else can read it.
+
+6
+00:00:15,143 --> 00:00:17,408
+Not even the lender.
+
+7
+00:00:18,020 --> 00:00:21,303
+Here is the app the way anyone else sees it.
+
+8
+00:00:21,253 --> 00:00:24,039
+The passport shows sealed bars.
+
+9
+00:00:24,039 --> 00:00:27,724
+The credit file is a list of ciphertext handles.
+
+10
+00:00:27,724 --> 00:00:32,359
+There is no score to read, no limit, no balance, and no debt.
+
+11
+00:00:32,359 --> 00:00:36,564
+The numbers live on the public chain, locked in ciphertext.
+
+12
+00:00:37,190 --> 00:00:39,965
+Now switch the lens to My view.
+
+13
+00:00:39,915 --> 00:00:51,478
+Your wallet signs one permit, the decryption service checks the file
+is yours, and a moment later the numbers open: three hundred points, a
+
+14
+00:00:51,478 --> 00:00:55,384
+The contract did that math on ciphertext the whole time.
+
+15
+00:00:56,000 --> 00:00:58,671
+Your file is a running record.
+
+16
+00:00:58,621 --> 00:01:05,157
+Three loans repaid, no defaults, and a limit that climbed from a
+hundred cUSDC to six hundred.
+
+17
+00:01:05,157 --> 00:01:11,186
+Every repayment added to your score, and the contract enforced each
+limit without ever seeing it.
+
+18
+00:01:11,789 --> 00:01:14,539
+Spending works the same way.
+
+19
+00:01:14,489 --> 00:01:19,084
+Pick a one hundred fifty cUSDC desk lamp in the demo shop.
+
+20
+00:01:19,084 --> 00:01:27,953
+The app sends the purchase to the contract, and the contract checks
+your sealed score and your sealed limit, then pays the shop in
+
+21
+00:01:27,953 --> 00:01:31,871
+The only thing the shop learns is one word: eligible.
+
+22
+00:01:31,871 --> 00:01:35,674
+It does not see your score, your limit or your debt.
+
+23
+00:01:36,289 --> 00:01:38,621
+And here is the receipt.
+
+24
+00:01:38,572 --> 00:01:41,983
+The price is public because the shop lists it.
+
+25
+00:01:41,983 --> 00:01:45,980
+Your score, your credit limit and your new debt stay sealed.
+
+26
+00:01:45,980 --> 00:01:48,911
+Anyone can see the payment happened.
+
+27
+00:01:48,911 --> 00:01:52,269
+Nobody can see what it cost you in credit.
+
+28
+00:01:52,889 --> 00:01:56,732
+veilline is live on BNB Smart Chain testnet.
+
+29
+00:01:56,682 --> 00:02:03,023
+Open a file, draw without collateral, repay on time, and pay a
+merchant without showing your life.
+
+30
+00:02:03,023 --> 00:02:06,343
+Everything is at veilline dot vercel dot app.
+
