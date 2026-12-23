@@ -127,6 +127,15 @@ test.describe("disconnected states", () => {
       .toBe(false);
   });
 
+  test("shop page: demo catalogue loads invoices from chain", async ({ page }) => {
+    await page.goto("/shop");
+    await expect(page.getByRole("heading", { name: "Buy now, reveal nothing." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Desk Lamp" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Studio Headphones" })).toBeVisible();
+    await expect(page.getByText("150.00 cUSDC")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Who learns what")).toBeVisible();
+  });
+
   test("how page: boundary table + connect-to-try", async ({ page }) => {
     await page.goto("/how");
     await expect(page.getByRole("heading", { level: 1, name: /What stays sealed/ })).toBeVisible();
@@ -210,16 +219,16 @@ test.describe("stubbed wallet: correct network", () => {
     await expect(page.getByRole("button", { name: /open your file/i })).toBeVisible();
   });
 
-  test("opened file: tier ladder stays inside the panel and page has no horizontal overflow", async ({
+  test("opened file: credit journey stays inside the panel and page has no horizontal overflow", async ({
     page,
   }) => {
-    // Borrower A from the live bootstrap run has an opened file on chain 97.
-    await stubWallet(page, "0x61", { address: "0xA63Bddf44487A980783cBDe8b621F862AC308698" });
+    // Borrower A from the V2 live bootstrap run has an opened file on chain 97.
+    await stubWallet(page, "0x61", { address: "0x2872Bc92Ab6D7fAF2e6535B91Cd208ea4Bf796e9" });
     await page.goto("/");
-    await expect(page.locator(".tier-row").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator(".journey-node").first()).toBeVisible({ timeout: 20_000 });
     const bounds = await page.evaluate(() => {
       const panel = document.querySelector(".line-grid section.panel")?.getBoundingClientRect();
-      const rows = [...document.querySelectorAll(".tier-row")].map(
+      const rows = [...document.querySelectorAll(".journey-node")].map(
         (r) => r.getBoundingClientRect().right,
       );
       return {

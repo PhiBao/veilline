@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPublicClient, defineChain, type Hex, http } from "viem";
 import { veillinePoolAbi } from "../abi/VeillinePool.ts";
+import { veillinePoolV2Abi } from "../abi/VeillinePoolV2.ts";
 
 const here = dirname(fileURLToPath(import.meta.url)); // packages/contracts/scripts
 const pkg = join(here, "..");
@@ -103,6 +104,46 @@ if (existsSync(proofPath)) {
   }
 } else {
   console.log("no docs/proof.json found (skipping run checks)");
+}
+
+// V2 pool (passport + merchant checkout): bytecode, token wiring, seeded demo invoices.
+const v2Path = join(pkg, "deployments/bsc-testnet-v2.json");
+if (existsSync(v2Path)) {
+  const v2 = JSON.parse(readFileSync(v2Path, "utf8")) as {
+    veillinePoolV2: string;
+    deployTx?: string;
+    cusdcMock: string;
+  };
+  const v2Pool = v2.veillinePoolV2 as Hex;
+  const v2Code = await client.getBytecode({ address: v2Pool });
+  check("V2 pool bytecode exists", Boolean(v2Code && v2Code.length > 2), v2.veillinePoolV2);
+  const v2Token = (await client.readContract({
+    address: v2Pool,
+    abi: veillinePoolV2Abi,
+    functionName: "token",
+  })) as string;
+  check(
+    "V2 pool token() == cUSDCMock",
+    v2Token.toLowerCase() === dep.cusdcMock.toLowerCase(),
+    v2Token,
+  );
+  const invoiceCount = (await client.readContract({
+    address: v2Pool,
+    abi: veillinePoolV2Abi,
+    functionName: "getInvoiceCount",
+  })) as bigint;
+  check("V2 demo invoices seeded (>=9)", invoiceCount >= 9n, `count=${invoiceCount}`);
+  if (v2.deployTx) {
+    const receipt = await client.getTransactionReceipt({ hash: v2.deployTx as Hex });
+    check(
+      "V2 deploy tx successful + address matches",
+      receipt.status === "success" &&
+        (receipt.contractAddress ?? "").toLowerCase() === v2Pool.toLowerCase(),
+      v2.deployTx,
+    );
+  }
+} else {
+  console.log("no V2 deployment file (skipping V2 checks)");
 }
 
 if (failures > 0) {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Address, WalletClient } from "viem";
 import { formatUsdc6, parseUsdc6 } from "../chain/clients.ts";
+import type { AccountView } from "../chain/contracts.ts";
 import { CREDIT, TERM_OPTIONS } from "../config.ts";
 import { DRAW_STEPS, drawFlow } from "../flows/draw.ts";
 import { useAction } from "../hooks/useAction.ts";
@@ -12,6 +13,7 @@ import TxSteps from "./TxSteps.tsx";
 export default function DrawPanel({
   walletClient,
   address,
+  accountView,
   decryptedLimit,
   isObserver,
   onDone,
@@ -19,6 +21,7 @@ export default function DrawPanel({
 }: {
   walletClient: WalletClient | null;
   address: Address | null;
+  accountView: AccountView;
   decryptedLimit?: bigint;
   isObserver: boolean;
   onDone: () => void | Promise<void>;
@@ -32,6 +35,8 @@ export default function DrawPanel({
 
   const parsed = parseUsdc6(amountStr);
   const fee = parsed !== null ? (parsed * BigInt(CREDIT.FEE_BPS)) / BigInt(CREDIT.BPS) : null;
+  const cooldownActive =
+    accountView.nextDrawAt > 0n && accountView.nextDrawAt * 1000n > BigInt(Date.now());
   const overLimit = parsed !== null && decryptedLimit !== undefined && parsed > decryptedLimit;
 
   const submit = async (e: React.FormEvent) => {
@@ -41,6 +46,10 @@ export default function DrawPanel({
     if (!walletClient || !address) return;
     if (parsed === null || parsed <= 0n) {
       setLocalError("Enter an amount above zero.");
+      return;
+    }
+    if (cooldownActive) {
+      setLocalError("Draw cooldown is still running after your last loan — try again shortly.");
       return;
     }
     const amount = parsed;
@@ -123,9 +132,16 @@ export default function DrawPanel({
         <p className="field-help">Testnet terms; 60s grace after due date.</p>
 
         <p className="fee-line">
-          Fee: 1% flat added to debt
-          {fee !== null ? ` — ${formatUsdc6(fee)} cUSDC on this amount` : ""}
+          Fee: 1% starter · 0.75% established (100+ pts), added to debt
+          {fee !== null ? ` — ${formatUsdc6(fee)} cUSDC at starter rate on this amount` : ""}
         </p>
+        {cooldownActive ? (
+          <Notice kind="info">
+            <span>
+              Next draw unlocks after the {CREDIT.DRAW_COOLDOWN}s cooldown from your last loan.
+            </span>
+          </Notice>
+        ) : null}
 
         {localError ? (
           <Notice kind="error">
@@ -144,7 +160,11 @@ export default function DrawPanel({
         ) : null}
 
         <TxSteps steps={action.steps} isRunning={action.isRunning} />
-        <Button type="submit" block disabled={action.isRunning || !walletClient || !address}>
+        <Button
+          type="submit"
+          block
+          disabled={action.isRunning || !walletClient || !address || cooldownActive}
+        >
           {action.isRunning ? "Working…" : "Draw privately"}
         </Button>
       </form>

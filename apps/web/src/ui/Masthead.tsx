@@ -9,6 +9,7 @@ export default function Masthead() {
   const wallet = useWallet();
   const [isLine] = useRoute("/");
   const [isPool] = useRoute("/pool");
+  const [isShop] = useRoute("/shop");
   const [isHow] = useRoute("/how");
 
   return (
@@ -22,6 +23,9 @@ export default function Masthead() {
         </Link>
         <Link href="/pool" className={isPool ? "active" : undefined}>
           The pool
+        </Link>
+        <Link href="/shop" className={isShop ? "active" : undefined}>
+          Spend
         </Link>
         <Link href="/how" className={isHow ? "active" : undefined}>
           How it stays private

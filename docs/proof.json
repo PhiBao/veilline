@@ -39,5 +39,37 @@
       "repay": "0x61bc961926c02c3a96685540c78f260b80373f2c8594f6f7a9981b9776fd80ed",
       "finalizeRepay": "0x021632179587fa10677683f52718484d65633f22127bc633c17fd1314c5944cf"
     }
+  },
+  "v2": {
+    "note": "VeillinePoolV2 successor (passport eligibility + merchant checkout + weighted points/preferred fee/cooldown), deployed 2026-12-23, Sourcify + BscScan verified. Team bootstrap (burners) proves the V2 lifecycle; NOT external-user proof. Full tx list: docs/proof-v2-bootstrap.json. The app now targets V2; V1 (0x29C0…07fB) remains deployed as predecessor.",
+    "pool": "0xba3d68460d1ebbfa7e236aca1a7cd0bfe398b436",
+    "deployTx": "0x4296dc53237c3c56fbb56016a455473a0d9dd65b7aeec5990e112667a7faf455",
+    "lenderMerchant": "0xDbFe5c4d0256D2459bB216caB905999Ca41bE349",
+    "borrowerA": "0x2872Bc92Ab6D7fAF2e6535B91Cd208ea4Bf796e9",
+    "borrowerBDefault": "0x44406e3C0907718a7D34155A85e1F6946C9Ae744",
+    "keyTxs": {
+      "payHeadphones": "0x034c223db003fa983619369881e58df5a607541a510f16f817fc5784388be5c7",
+      "payHeadphonesFinalize": "0xc0a02831f4a7870ae6e9a85052b6f7873c9617e33ff4d64380fab703a0a3c3dd",
+      "eligibilityFinalizeTrue": "0x1e6b434eaf63c7aa345514f081a445249d51b9dc608e4252ebed3c0a17747ca6",
+      "bFinalizeDefault": "0x85c04ebc126e2406f62945b906924b764fe42997f85d2c1dce160be40c4aa74d",
+      "lenderWithdraw500": "0xb49a7d743ca3cc020b6e850f0650a0101db94d8b731815f7fa6b8c846be5de08"
+    },
+    "finalStates": {
+      "borrowerA": {
+        "score": 400,
+        "limit": "600.00 cUSDC",
+        "eligibilityChecks": 2,
+        "lastEligibilityPassed": true
+      },
+      "borrowerBDefault": { "score": 0, "limit": "25.00 cUSDC" }
+    },
+    "countersAfterBootstrap": {
+      "totalLoans": "5",
+      "totalRepaid": "4",
+      "totalDefaults": "1",
+      "totalDeposits": "1",
+      "totalWithdrawals": "1"
+    },
+    "demoInvoices": "ids 1-9 seeded by merchant (lamp 150/100pts x3, keyboard 250/100pts x3, headphones 400/300pts x3; invoice 7 paid by borrowerA in the bootstrap run)"
   }
 }

@@ -23,6 +23,15 @@ function view(over: Partial<AccountView>): AccountView {
     lastWithdrawn: ZERO,
     pendingClosedBit: ZERO,
     pendingDefaultBit: ZERO,
+    merchantPending: false,
+    eligibilityPending: false,
+    nextDrawAt: 0n,
+    pendingInvoiceId: 0n,
+    lastEligibilityPassed: false,
+    lastEligibilityAt: 0n,
+    eligibilityChecks: 0,
+    pendingMerchantBit: ZERO,
+    pendingEligibilityBit: ZERO,
     ...over,
   };
 }

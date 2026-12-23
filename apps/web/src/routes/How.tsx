@@ -228,9 +228,31 @@ export default function How() {
           </table>
         </div>
         <p className="field-help">
-          Only two values ever leave ciphertext as public facts with KMS signatures: whether a
-          repayment closed a loan, and whether an expired loan defaulted. Everything else above
-          stays encrypted.
+          The core file reveals only two values as public facts with KMS signatures: whether a
+          repayment closed a loan, and whether an expired loan defaulted. Two further bits exist in
+          V2 — a merchant-eligibility verdict and a passport eligibility verdict — and each is only
+          ever produced when the borrower initiates that check. Everything else above stays
+          encrypted.
+        </p>
+      </section>
+
+      <section aria-labelledby="passport-heading">
+        <h2 id="passport-heading">Your passport can be spent privately</h2>
+        <p>
+          Your encrypted file is not just a number you look at — it is a credential other services
+          can check without reading it. When you pay a merchant from your credit line, the contract
+          evaluates your sealed score and limit, pays the merchant in confidential cUSDC, and
+          publishes one KMS-signed bit: eligible, or not. The merchant never sees your score, limit,
+          or debt. Try it in the demo shop.
+        </p>
+        <p>
+          The same primitive powers passport verification: you initiate a check (“300 pts and a 400
+          cUSDC line?”), the contract answers on ciphertext, and only the verdict bit is recorded.
+          Third parties cannot probe your file — checks only run at your initiation, so repeated
+          verdicts cannot be used by outsiders to binary-search your score.
+        </p>
+        <p>
+          <Link to="/shop">Open the demo shop →</Link>
         </p>
       </section>
 
@@ -322,9 +344,11 @@ export default function How() {
           <strong>Sybil / default farming is the main limitation.</strong> Anonymous wallets can
           build a file and abandon it; testnet limits here are small and valueless. A mainnet
           version needs a personhood or identity gate, risk-capped pools, and slower score accrual.
-          Defaults reduce pool liquidity, and early withdrawers can exit ahead of later lenders.
-          Addresses, timing, loan existence, due dates, and the two default/closure bits are public
-          metadata.
+          V2 hardens the economics — points scale with principal (a 10 cUSDC loan earns 10 pts, not
+          100), established borrowers pay a lower encrypted-selected fee, and a 60s cooldown slows
+          repay-and-redraw loops — but none of that solves Sybil resistance on its own. Defaults
+          reduce pool liquidity, and early withdrawers can exit ahead of later lenders. Addresses,
+          timing, loan existence, due dates, and the two default/closure bits are public metadata.
         </p>
         <p>
           Prior art we build on and differ from: Polaris (Zama PL Genesis winner — encrypted

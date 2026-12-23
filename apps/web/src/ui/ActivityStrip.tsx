@@ -11,6 +11,9 @@ const KIND_LABELS: Record<number, string> = {
   6: "Default check requested",
   7: "Default check cleared",
   8: "Loan defaulted",
+  9: "Merchant paid",
+  10: "Merchant not eligible",
+  11: "Eligibility checked",
 };
 
 function timeLabel(sec: bigint): string {

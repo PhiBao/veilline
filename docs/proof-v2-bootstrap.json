@@ -1,0 +1,128 @@
+{
+  "kind": "founder-bootstrap-team-run-v2",
+  "note": "Team burner accounts on live VeillinePoolV2 (valueless test tokens). NOT external-user proof. Proves weighted points, preferred fee, cooldown, merchant checkout, passport eligibility, default.",
+  "pool": "0xba3d68460d1ebbfa7e236aca1a7cd0bfe398b436",
+  "lenderMerchant": "0xDbFe5c4d0256D2459bB216caB905999Ca41bE349",
+  "borrowerA": "0x2872Bc92Ab6D7fAF2e6535B91Cd208ea4Bf796e9",
+  "borrowerBDefault": "0x44406e3C0907718a7D34155A85e1F6946C9Ae744",
+  "invoices": [
+    {
+      "id": "1",
+      "product": "lamp",
+      "amount": "150000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "2",
+      "product": "lamp",
+      "amount": "150000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "3",
+      "product": "lamp",
+      "amount": "150000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "4",
+      "product": "keyboard",
+      "amount": "250000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "5",
+      "product": "keyboard",
+      "amount": "250000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "6",
+      "product": "keyboard",
+      "amount": "250000000",
+      "requiredScore": 100
+    },
+    {
+      "id": "7",
+      "product": "headphones",
+      "amount": "400000000",
+      "requiredScore": 300
+    },
+    {
+      "id": "8",
+      "product": "headphones",
+      "amount": "400000000",
+      "requiredScore": 300
+    },
+    {
+      "id": "9",
+      "product": "headphones",
+      "amount": "400000000",
+      "requiredScore": 300
+    }
+  ],
+  "finalStates": {
+    "borrowerA": {
+      "score": "400",
+      "limit": "600.00 cUSDC",
+      "eligibilityChecks": 2,
+      "lastEligibilityPassed": true
+    },
+    "borrowerBDefault": {
+      "score": "0",
+      "limit": "25.00 cUSDC"
+    }
+  },
+  "counters": {
+    "totalLoans": "5",
+    "totalRepaid": "4",
+    "totalDefaults": "1",
+    "totalDeposits": "1",
+    "totalWithdrawals": "1"
+  },
+  "txs": {
+    "fund-gas-A": "0x016efda1fad401c0c958e230711abed1f529ca80e06423dd733359a767644c46",
+    "fund-gas-B": "0x02c1daf01dd740aecdc3744f8cd361f73eb923d90aad9fb9e49dd97f7062d8fc",
+    "lender-mint": "0x6267a086575065166a6ce7ed2a32b927784b2a9505401468219103b51c4d255d",
+    "lender-approve": "0x4804d3d3f1a7eef4e2cae8a4a2835a51bfd424721ba8d4df4195566b18d66e10",
+    "lender-wrap": "0xb0f12aba1c281fae8cf0ad2b8dfee5a7d753fb904be70592018ee05bb6099c31",
+    "operator-lender": "0x2212881db1b514a7cb6802b7c4179be690e4e67841ba2fb7f6f1e217f62f01fb",
+    "lender-deposit-10000": "0x1ef73f07617ebde72d79efc0067f6368ffa77c7697c3146a06eca227034b65ef",
+    "A-mint": "0x2215b44ed2af9a4d44fb6acf42ad0062312fb6051ed78dbaf651ae13e0bbbd6a",
+    "A-approve": "0x9a6a410112cf761e156d039f2cc263e7e7ac66566aed0f6944b06d67c558721a",
+    "A-wrap": "0xfd4144c09d9ec45e11adbe53fbc744baada777333bb0a554fd7312bccca027d2",
+    "operator-A": "0x82ef3d4958d8bd1e77e87269b3946fc9cc69067b17d3a2e50ca1097cc4716bc0",
+    "A-open": "0xa3c8a14adb3a48b6171d57e42c430edd1103596f132d2affd8cf4d634e904fe0",
+    "A-cycle1-draw": "0xf096f41a377c0879f1031f70d6b6f25797093f80eeb74bafb8cd6cecaa341635",
+    "A-cycle1-repay": "0x177ea03e025599a7ad18064253de694837d6298345bef237172f406a13e85bab",
+    "A-cycle1-finalize": "0xed0e3a1d143a033e354abbe979a1b83eb08623f153f3e17ce9df145ba7d742a4",
+    "A-cycle2-draw": "0x054fef2e1d20fa981d4c6ae01ebc95868c707dff7ed3b7cf83531488665d0cbd",
+    "A-cycle2-repay": "0x231d0bd98e0c1adf648218def5789e34e089346803716b710068dba54ff7a686",
+    "A-cycle2-finalize": "0x0bcfec2dfc030d974ddc21aa0e909084e8572e1f77c518fc8b097317e7ae4bea",
+    "A-cycle3-draw": "0x47adadcc716dff5b49f06224ffeaeda7f44798a12331d8888e78f648ff894406",
+    "A-cycle3-repay": "0xa10d73e59f439cbe85eaf43574bf190cb6c1d2a5ccfae586a5fcfbc88c85659f",
+    "A-cycle3-finalize": "0x587f51bdec325844def5e07b901391f2fd707aba67f84ebe3c1f667a3ee65636",
+    "invoice-lamp-1": "0xa3f0bdeb3ba2d91ea2425ef7eecf2eb85ebd8a4bedc93c3aff12fef48ad5aeb8",
+    "invoice-lamp-2": "0xe978a833bf79cd105a041dfa1bf3219e6e7be42583cb931f2cd4d797ac07720c",
+    "invoice-lamp-3": "0x2b81808860530df215e7f3f021a24f7c7595b6057321357c3afe5317e65bed61",
+    "invoice-keyboard-1": "0xcd6bbd1b0da864dafdf27c18af3d353774502cbc9beb651809b6a37205dbd754",
+    "invoice-keyboard-2": "0xbb8741280ee46fef3d27ca767faf200b3584c99d0706ce109d53b8cb057a3f07",
+    "invoice-keyboard-3": "0x3ab0f6beff0ca29b6b950dcf4e7c3e25f768107e92dd5f14cbab31a49e2de0b3",
+    "invoice-headphones-1": "0xf2c1858545074dccd527305c9e0acfd996bb916735ad3963af637d23ae09ccea",
+    "invoice-headphones-2": "0xd396e424fe02edcdcb4924a067744a2288a08fb73d79885033e30a611a522b04",
+    "invoice-headphones-3": "0xdaa752b7cd141bf0fdd0a3bae3c2939905542403cb1551ec244f84238a15b2a6",
+    "A-eligibility-request-false": "0x078789dc0bf17fe2f4812a0618735c743a39785efaa76742961341f295426a95",
+    "A-eligibility-finalize-false": "0x948e069b79fa9b9c3701d465d04429db2383b17fc3a22899e59e7fe5b1456c05",
+    "A-pay-headphones": "0x034c223db003fa983619369881e58df5a607541a510f16f817fc5784388be5c7",
+    "A-pay-headphones-finalize": "0xc0a02831f4a7870ae6e9a85052b6f7873c9617e33ff4d64380fab703a0a3c3dd",
+    "A-repay-merchant": "0x956309bc5d84a42ed150d344c124b6d1670d4b78f5058232c2f28d208380efda",
+    "A-repay-merchant-finalize": "0x0b18cf3c13b0b6000d6d4bf765abfa48604c392f926872bf2907f1e0f5341c4c",
+    "A-eligibility-request-true": "0xefac46e982b79e12af7daedde2668fa26794ba1a149fb87f1c3fd9ea07ee2979",
+    "A-eligibility-finalize-true": "0x1e6b434eaf63c7aa345514f081a445249d51b9dc608e4252ebed3c0a17747ca6",
+    "B-open": "0x1280fee0fd8dabe90bdcaac4f860239145bb838f7cc10fddddd038fee9faf820",
+    "B-draw-100": "0xad0db658a3979b44fee480e72f4d8e4bf22693b1a0ec4a2c6232e1def8ae94c8",
+    "B-request-default": "0x7d40573f15d4692ecdb3c4b64d70269e40349ce0177978becbedbde21025c965",
+    "B-finalize-default": "0x85c04ebc126e2406f62945b906924b764fe42997f85d2c1dce160be40c4aa74d",
+    "lender-withdraw-500": "0xb49a7d743ca3cc020b6e850f0650a0101db94d8b731815f7fa6b8c846be5de08"
+  }
+}

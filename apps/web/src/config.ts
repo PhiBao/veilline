@@ -40,13 +40,37 @@ export const CHAIN = {
 
 export { addresses };
 
-export const POOL_ADDRESS = addresses.veillinePool as `0x${string}`;
+/** Live pool: V2 (passport eligibility + merchant checkout). V1 stays deployed and documented. */
+export const POOL_ADDRESS = addresses.veillinePoolV2 as `0x${string}`;
+export const POOL_V1_ADDRESS = addresses.veillinePool as `0x${string}`;
+
+/** Demo merchant (founder wallet) that seeded the /shop invoices via live-run-v2. */
+export const DEMO_MERCHANT = "0xDbFe5c4d0256D2459bB216caB905999Ca41bE349" as `0x${string}`;
+
+/** Demo shop catalogue. Invoice ids/amounts/statuses are read from chain 97 at runtime. */
+export const DEMO_INVOICE_GROUPS = [
+  {
+    product: "Desk Lamp",
+    blurb: "Warm task light for late-night builds.",
+    invoiceIds: [1, 2, 3],
+  },
+  {
+    product: "Field Keyboard",
+    blurb: "Low-profile mechanical keyboard.",
+    invoiceIds: [4, 5, 6],
+  },
+  {
+    product: "Studio Headphones",
+    blurb: "Over-ear studio cans, sealed pricing on final debt.",
+    invoiceIds: [7, 8, 9],
+  },
+] as const;
 export const CUSDC_ADDRESS = addresses.cusdcMock as `0x${string}`;
 export const USDCMOCK_ADDRESS = addresses.usdcMock as `0x${string}`;
 
 /** Live proof anchors (deploy + T02 spike). External runs land in docs/proof.json (T18). */
 export const PROOF = {
-  deployTx: "0x498c3ef8f247bc22376634e9904f290b6e2f5ed262f317695ef8c3ab1b738004",
+  deployTx: "0x4296dc53237c3c56fbb56016a455473a0d9dd65b7aeec5990e112667a7faf455", // VeillinePoolV2
   spikeFinalizeTx: "0xd737a0257c187453a7062cc7ea7d5ca3cde9d9a6794cebdaa54782b7844a0eac",
   sourcify: `https://sourcify.dev/server/repo-ui/97/${POOL_ADDRESS}`,
 } as const;

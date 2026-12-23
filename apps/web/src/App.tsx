@@ -4,6 +4,7 @@ import { WalletProvider } from "./hooks/useWallet.tsx";
 import How from "./routes/How.tsx";
 import Line from "./routes/Line.tsx";
 import Pool from "./routes/Pool.tsx";
+import Shop from "./routes/Shop.tsx";
 import AppShell from "./ui/AppShell.tsx";
 
 function Placeholder({ title, body }: { title: string; body: string }) {
@@ -27,6 +28,7 @@ export default function App() {
           <Switch>
             <Route path="/" component={Line} />
             <Route path="/pool" component={Pool} />
+            <Route path="/shop" component={Shop} />
             <Route path="/how" component={How} />
             <Route>
               <Placeholder

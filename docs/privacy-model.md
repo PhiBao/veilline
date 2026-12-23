@@ -17,7 +17,7 @@ Who can read what, and what never leaves ciphertext. The same table is rendered 
 | Counters & activity           | public                    | public         | public         | public             | public              |
 | Token from/to addresses       | public (ERC-7984)         | public         | public         | public             | public              |
 
-**Rule:** exactly two `FHE.makePubliclyDecryptable` call sites exist in `VeillinePool.sol` — `closed` in `repay` and `isDefault` in `requestDefault`. Both are verified on-chain with `FHE.checkSignatures` before any state changes. No amount, score, limit, or deposit is ever publicly decrypted.
+**Rule:** `FHE.makePubliclyDecryptable` call sites exist only in `VeillinePoolV2.sol` — the core `closed` bit in `repay` and `isDefault` in `requestDefault`, plus two borrower-initiated verdict bits (merchant `eligible` in `payInvoice`, passport verdict in `requestEligibility`). Every bit is verified on-chain with `FHE.checkSignatures` before any state changes. No amount, score, limit, or deposit is ever publicly decrypted; the verdict bits reveal only the boolean the borrower asked the contract to compute.
 
 ## Who can decrypt, mechanically
 
@@ -25,11 +25,11 @@ Who can read what, and what never leaves ciphertext. The same table is rendered 
 - **Anyone else:** no ACL grant → relayer refuses (try it live on `/how` — the refusal is the relayer’s real error).
 - **Contract:** `FHE.allowThis` on every stored handle so it can keep computing; it never sees plaintext.
 - **Token contract:** transient ACL (`allowTransient`) only during a transfer.
-- **KMS threshold network:** signs user-decryption responses for permit-holders and public-decryption proofs for the two bits. It does not learn plaintext pool state beyond what a permitted decryption request carries.
+- **KMS threshold network:** signs user-decryption responses for permit-holders and public-decryption proofs for the settlement/verdict bits. It does not learn plaintext pool state beyond what a permitted decryption request carries.
 
 ## Metadata that remains public (stated honestly)
 
-Wallet addresses, transaction timing, loan existence, terms/due dates, repaid/default counts, pool counters, activity (address + kind + timestamp), and the two bits. An observer can tell _that_ someone borrowed, when it is due, and whether it defaulted — never how much, at what limit, or with what score/debt.
+Wallet addresses, transaction timing, loan existence, terms/due dates, repaid/default counts, pool counters, activity (address + kind + timestamp), and the settlement/verdict bits. An observer can tell _that_ someone borrowed, when it is due, and whether it defaulted (plus, for borrower-initiated checks, the single verdict the borrower requested) — never how much, at what limit, or with what score/debt.
 
 ## Sybil note
 

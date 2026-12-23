@@ -6,7 +6,7 @@ Testnet prototype. Not audited. This document states the boundary honestly; the 
 
 Encrypted (ciphertext handles only; decryptable by the ACL-granted owner wallet via the Zama SDK): `score` (euint32), `creditLimit`, `deposit`, `debt`, `principal`, `lastWithdrawn` (euint64), cUSDC balances/transfer amounts (ERC-7984).
 
-Public by design: account addresses, loan existence, term/`dueDate`/`drawTime`, `repaidCount`, `defaultCount`, pool counters (`totalLoans/TotalRepaid/TotalDefaults/totalDeposits/totalWithdrawals`), activity ring (address, kind, timestamp), and exactly two KMS-attested booleans over the loan life: `closed` (on repay) and `defaulted` (on default check). There are exactly two `FHE.makePubliclyDecryptable` call sites in `VeillinePool.sol` (`repay`, `requestDefault`) — enforced by grep in tests/CI notes.
+Public by design: account addresses, loan existence, term/`dueDate`/`drawTime`, `repaidCount`, `defaultCount`, pool counters (`totalLoans/TotalRepaid/TotalDefaults/totalDeposits/totalWithdrawals`), activity ring (address, kind, timestamp), and KMS-attested booleans over the loan life: `closed` (on repay) and `defaulted` (on default check), plus two borrower-initiated verdict bits in V2 (merchant `eligible`, passport verdict) that only exist when the borrower initiates the check. `FHE.makePubliclyDecryptable` call sites in `VeillinePoolV2.sol` are exactly those four — enforced by grep in tests/CI notes.
 
 Who can decrypt what: the owner (via EIP-712 permit + ACL `FHE.allow`), the pool contract (`FHE.allowThis` computation), the token contract (transient ACL during transfers), and the Zama KMS threshold network (only for the two publicly-decryptable bits, or for ACL-authorized user decryption requests carrying the owner's permit). Lenders, keepers, and public observers cannot decrypt any borrower's file.
 
@@ -36,7 +36,7 @@ Who can decrypt what: the owner (via EIP-712 permit + ACL `FHE.allow`), the pool
 
 ## Contract size
 
-Deployed bytecode **12,314 bytes** (< 24,576 EIP-170 limit). Init code 13,479 bytes. Measured from `artifacts/contracts/VeillinePool.sol/VeillinePool.json` at T07.
+Deployed bytecode **17,484 bytes** (< 24,576 EIP-170 limit) for VeillinePoolV2 (V1 was 12,314). Measured from `artifacts/contracts/VeillinePoolV2.sol/VeillinePoolV2.json`.
 
 ## Known limitations
 

@@ -98,7 +98,10 @@ export default function PoolPanel({
             />
             <span className="amount-suffix">cUSDC</span>
           </div>
-          <p className="field-help">You earn the 1% flat fee on every loan drawn from the pool.</p>
+          <p className="field-help">
+            You earn the origination fee on every loan drawn from the pool (1% starter borrowers,
+            0.75% established).
+          </p>
           <TxSteps steps={fundAction.steps} isRunning={fundAction.isRunning} />
           <Button type="submit" block disabled={disabled || fundAction.isRunning}>
             {fundAction.isRunning ? "Working…" : "Fund privately"}

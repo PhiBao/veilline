@@ -19,14 +19,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..");
 
 function loadEnv(): Record<string, string> {
-  for (const p of [join(here, "../../../.env"), join(here, "../../.env"), join(process.cwd(), ".env")]) {
+  for (const p of [
+    join(here, "../../../.env"),
+    join(here, "../../.env"),
+    join(process.cwd(), ".env"),
+  ]) {
     if (!existsSync(p)) continue;
     const out: Record<string, string> = {};
     for (const line of readFileSync(p, "utf8").split(/\r?\n/)) {
       const t = line.trim();
       if (!t || t.startsWith("#") || !t.includes("=")) continue;
       const i = t.indexOf("=");
-      out[t.slice(0, i).trim()] = t.slice(i + 1).trim().replace(/^"|"$/g, "");
+      out[t.slice(0, i).trim()] = t
+        .slice(i + 1)
+        .trim()
+        .replace(/^"|"$/g, "");
     }
     return out;
   }
@@ -35,7 +42,8 @@ function loadEnv(): Record<string, string> {
 
 const env = loadEnv();
 const pkRaw = env.BSC_TESTNET_PRIVATE_KEY || env.PRIVATE_KEY;
-if (!pkRaw) throw new Error("no deployer key in repo-root .env (BSC_TESTNET_PRIVATE_KEY/PRIVATE_KEY)");
+if (!pkRaw)
+  throw new Error("no deployer key in repo-root .env (BSC_TESTNET_PRIVATE_KEY/PRIVATE_KEY)");
 const deployer = privateKeyToAccount((pkRaw.startsWith("0x") ? pkRaw : `0x${pkRaw}`) as Hex);
 const rpc = env.BSC_TESTNET_RPC_URL || "https://bsc-testnet-rpc.publicnode.com";
 const chain = defineChain({
@@ -81,7 +89,8 @@ async function main(): Promise<void> {
     veillinePoolV2: pool,
     deployTx: hash,
     cusdcMock: addresses.cusdcMock,
-    version: "v2 (passport eligibility + merchant checkout + weighted points/preferred fee/cooldown)",
+    version:
+      "v2 (passport eligibility + merchant checkout + weighted points/preferred fee/cooldown)",
     predecessor: addresses.veillinePool,
   };
   writeFileSync(join(pkg, "deployments/bsc-testnet-v2.json"), `${JSON.stringify(out, null, 2)}\n`);

@@ -36,7 +36,7 @@ function PoolRecord({ counters }: { counters: PoolCounters | null }) {
           label="Withdrawals"
           value={counters ? String(counters.totalWithdrawals) : "—"}
         />
-        <CounterRow label="Fee" value="1% flat" />
+        <CounterRow label="Fee" value="1% · 0.75% established" />
       </div>
       <div className="risk-box">
         <p>
@@ -76,8 +76,8 @@ export default function Pool() {
         <p className="eyebrow">BNB Smart Chain Testnet · Zama FHEVM</p>
         <h1>Fund the pool. See only your own position.</h1>
         <p className="lede">
-          Lenders earn the 1% flat origination fee. You never see a borrower’s score, limit, debt,
-          or file.
+          Lenders earn origination fees (1% starter · 0.75% established). You never see a borrower’s
+          score, limit, debt, or file.
         </p>
       </div>
 

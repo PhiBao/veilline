@@ -39,6 +39,19 @@ Production `https://veilline.vercel.app` driven in Chromium with a real signer b
 
 These are team-run proofs of the deployed product contract and app. They are **not** external-user runs; the slots below remain the required external proof.
 
+## V2 bootstrap live run (team accounts — VeillinePoolV2 `0xba3d…b436`)
+
+Full tx list: [`docs/proof-v2-bootstrap.json`](proof-v2-bootstrap.json) (script: `packages/contracts/scripts/live-run-v2.ts`, run 2026-12-23; deploy tx `0x4296…f455`, Sourcify + BscScan verified).
+
+- Lender/merchant seeded 10,000 cUSDC; created 9 demo shop invoices (lamp 150 cUSDC/100 pts ×3, keyboard 250/100 ×3, headphones 400/300 ×3).
+- Borrower A `0x2872…96e9`: three draw/repay cycles proving V2 economics — cycle 1 at the 1% fee (101 debt), cycles 2–3 at the encrypted-preferred 0.75% fee (100.75 debt) with 60s draw cooldowns waited out — reaching score 300/limit 600 (decrypt-verified each step).
+- Borrower A paid the headphones invoice from the credit line (`0x034c…be5c7` → KMS bit → finalize `0xc0a0…a3c3dd`): merchant balance delta decrypt-verified at exactly +400 cUSDC; borrower debt 403 decrypt-verified; repaid in full → score 400.
+- Passport eligibility: negative verdict (600 pts/1,500) recorded false, then positive (300/400) recorded true (`0x1e6b…ca6`); `eligibilityChecks=2` on file.
+- Borrower B defaulted via the one-bit check → score 0/limit 25 (decrypt-verified). Lender withdrew 500 (verified). Counters: loans 5 · repaid 4 · defaults 1 · deposits 1 · withdrawals 1; activity 16.
+- The live app now targets V2; V1 remains deployed as the auditable predecessor.
+
+These remain team-run proofs, **not** external-user runs; the slots below are still the required external proof.
+
 ## External real-input runs (required proof — PENDING)
 
 Status: **not yet recorded.** This section must contain runs by non-team wallets, each with tx hashes appended to `docs/proof.json` (`runs[]`) and re-verified with `pnpm --filter @veilline/contracts verify:proof`. Until then, do not treat team/spike evidence as user proof.
