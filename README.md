@@ -148,7 +148,7 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 ## Media
 
 - Demo video (2:07, recorded on the live app with a real testnet checkout): [`docs/media/veilline-demo.mp4`](docs/media/veilline-demo.mp4) · [`script`](docs/media/demo-video-script.md) · subtitles [`veilline-demo.srt`](docs/media/veilline-demo.srt)
-- Pitch video (2:44, 9 slides): [`docs/media/veilline-pitch.mp4`](docs/media/veilline-pitch.mp4) · speaker notes [`docs/media/pitch-speaker-notes.md`](docs/media/pitch-speaker-notes.md) · deck source `~/open-slide/slides/veilline-pitch/index.tsx`
+- Pitch (9 slides): short-cut speaker notes (~1:50) in [`docs/media/pitch-speaker-notes.md`](docs/media/pitch-speaker-notes.md) and the deck's `notes` export · recorded pitch video [`docs/media/veilline-pitch.mp4`](docs/media/veilline-pitch.mp4) (2:44, earlier longer narration) · deck source `~/open-slide/slides/veilline-pitch/index.tsx`
 - X post draft (not posted): [`docs/media/x-post.md`](docs/media/x-post.md)
 
 Both videos come from the open-video-demo / open-slide toolkits; the demo video's purchase is a real
