@@ -71,5 +71,53 @@
       "totalWithdrawals": "1"
     },
     "demoInvoices": "ids 1-9 seeded by merchant (lamp 150/100pts x3, keyboard 250/100pts x3, headphones 400/300pts x3; invoice 7 paid by borrowerA in the bootstrap run)"
+  },
+  "realWalletBrowserPass": {
+    "note": "Production app driven in a real Chrome browser via browse MCP with the MetaMask extension (no signer bridge, no stubbed provider): automatic network switch 0x1→0x61 on load without a click, full borrower + merchant loop signed by the wallet on BSC testnet (valueless tokens). Self-verified by the founder's wallet — still team-run, NOT external-user proof.",
+    "app": "https://veilline.vercel.app",
+    "chainId": 97,
+    "pool": "0xba3d68460d1ebbfa7e236aca1a7cd0bfe398b436",
+    "wallet": "0x86e95581e41946ed84956433a8a9c836bcba636c",
+    "autoSwitch": { "from": "0x1", "to": "0x61", "clicks": 0 },
+    "verification": {
+      "mintWrap": "800.00 cUSDC decrypted in helper",
+      "firstDecrypt": "0 pts / 100.00 cUSDC / Starter (permit signed)",
+      "cycle1": "draw 100 → repay 101 (1% fee) → KMS closed bit → 100 pts / 250 limit",
+      "cycle2": "draw 100 → debt 100.75 (0.75% preferred, encrypted-selected fee) → repay 100.75 → 200 pts",
+      "cycle3": "draw 100 → repay 100.75 → 300 pts / 600 limit / Established",
+      "eligibility": "request(300 pts, 400 cUSDC) → KMS bit true → lastEligibilityPassed=true, checks=1",
+      "merchantCheckout": "invoice 8 Studio Headphones 400 cUSDC → KMS bit eligible → merchant paid; debt 403.00; receipt shown; copies 2→1",
+      "finalRepay": "repay 403.00 → 400 pts / 600 limit / owed 0.00 / loans repaid 4",
+      "observerLens": "sealed bars + ciphertext handles only; no plaintext leaks",
+      "aclDemo": "relayer refused decryption of lender 0xDbFe…E349 handle 0x1baf…0500 for this wallet: 'not entitled'",
+      "antiFlash": "26s poll window sampled 51x: 0 'Decrypting…', 0 'Updating…', constant values"
+    },
+    "txs": {
+      "accountOpened": "0xdbbc689ff5def5846ea78bb287ecc3c8a0469e86c16cd00f560496aeb649d87c",
+      "cycle1Draw": "0x58805b3913f86149c5b95a033109d4dfec992d40ce8a6be216bc05051f336bac",
+      "cycle1Repay": "0x8bcee04ab03832cbae7fcf6b54e0bfa7b51aa5ca3a04e44f996d889ecf7183d0",
+      "cycle1Finalize": "0xa20ce8806c3cd02657f64343f24c9714d88e4dd029a730dccb7f43ff3883e26e",
+      "cycle2Draw": "0x726886a563d7930b1e346fe1f8c4d995e12166a687ae94c391d5df8abab08327",
+      "cycle2Repay": "0x2f7bcac0ffca87a2692068df0228b999b3872d709eb46fd9277f606f77c55504",
+      "cycle2Finalize": "0xbd4966099772cf32e2d0b1703fb050e9e94b8f1846d544f1eb6eca69bc170905",
+      "cycle3Draw": "0x795f1282662391952cd4db53409b5c315e09b53a3bdce71649afce03a09f040d",
+      "cycle3Repay": "0xf2de9988b1a30ca364ef23da2cfdbf0ab9aaf2acfed3a49553ae154395a66e10",
+      "cycle3Finalize": "0x3812d77866b9948666c545024041bc2292271e643a4e97c7e3f30ce4240699d3",
+      "eligibilityRequest": "0x6dfbecfb87bd23be444605dc693b3f4b38432275df3e2c37369cae2eee7992aa",
+      "eligibilityFinalize": "0xcee46fc4f532cd17a54b0d88c660fbd059298404d124eaf1b11978920f928e74",
+      "merchantPay": "0x9fe89271befa4cf5762289960cdd0d7fb89589328fbf4f402ad5350a45fd7d8d",
+      "merchantFinalize": "0x471427d177187a5da07e32f637d5ddac9cec423593ba8494e707825a16c507aa",
+      "finalRepay": "0xcbca76e372fb9e046990a0e7649692034781c717e8856b8724a22a2a6c2311a0",
+      "finalRepayFinalize": "0x94d3eab16bda84b382111aade1bbffc93a09b657e59655a9456c0b48ae48e7c9"
+    },
+    "finalState": {
+      "score": 400,
+      "limit": "600.00 cUSDC",
+      "tier": "Established",
+      "owed": "0.00 cUSDC",
+      "loansRepaid": 4,
+      "eligibilityChecks": 1,
+      "lastEligibilityPassed": true
+    }
   }
 }

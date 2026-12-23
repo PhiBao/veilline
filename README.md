@@ -147,16 +147,16 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 
 ## Verification
 
-| Claim                                                    | Status                                                                                                                                                        |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pool deployed + verified on BSC testnet                  | ✅ Live V2 (`0xba3d…b436`, Sourcify + BscScan verified; V1 `0x29C0…07fB` retained; see proof log)                                                             |
-| Encrypted inputs, ops, user decryption                   | ✅ Live in T02 spike (chain 97 txs in `docs/proof.md`)                                                                                                        |
-| Operator pull/push + silent-zero safety                  | ✅ Live in T02 spike                                                                                                                                          |
-| KMS one-bit public decryption + on-chain signature check | ✅ Live in T02 spike; tampered proofs revert in tests                                                                                                         |
-| Draw/repay/tiers/default state machine                   | ✅ 36 Hardhat cleartext-FHEVM tests (V1 27 + V2 weighted points/preferred fee/cooldown/merchant/eligibility)                                                  |
-| Browser flows (open/draw/repay/default/fund)             | ✅ Production pass with real signer bridge (mint→open→draw→repay→KMS finalize, score 300/limit 600); e2e state tests + type-checked                           |
-| External non-team runs                                   | ⏳ Slots in `docs/proof.md` pending founder-recruited testers (H5/H6) — not claimed until hashes verify                                                       |
-| Mocked/simulated behavior                                | TestCusdc exists only in Hardhat tests; Playwright stubs only the wallet provider for UI-state tests (reads are live RPC). No demo mode, no seeded histories. |
+| Claim                                                    | Status                                                                                                                                                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pool deployed + verified on BSC testnet                  | ✅ Live V2 (`0xba3d…b436`, Sourcify + BscScan verified; V1 `0x29C0…07fB` retained; see proof log)                                                                                           |
+| Encrypted inputs, ops, user decryption                   | ✅ Live in T02 spike (chain 97 txs in `docs/proof.md`)                                                                                                                                      |
+| Operator pull/push + silent-zero safety                  | ✅ Live in T02 spike                                                                                                                                                                        |
+| KMS one-bit public decryption + on-chain signature check | ✅ Live in T02 spike; tampered proofs revert in tests                                                                                                                                       |
+| Draw/repay/tiers/default state machine                   | ✅ 36 Hardhat cleartext-FHEVM tests (V1 27 + V2 weighted points/preferred fee/cooldown/merchant/eligibility)                                                                                |
+| Browser flows (open/draw/repay/shop/eligibility/fund)    | ✅ Real Chrome + MetaMask extension pass on production (auto-switch 0x1→0x61, 3 repay cycles → 300/600, merchant paid 400, eligibility verified, final 400 pts/600; ACL refusal); e2e 24/24 |
+| External non-team runs                                   | ⏳ Slots in `docs/proof.md` pending founder-recruited testers (H5/H6) — not claimed until hashes verify                                                                                     |
+| Mocked/simulated behavior                                | TestCusdc exists only in Hardhat tests; Playwright stubs only the wallet provider for UI-state tests (reads are live RPC). No demo mode, no seeded histories.                               |
 
 ## Security and Reliability
 

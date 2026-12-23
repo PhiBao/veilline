@@ -52,6 +52,21 @@ Full tx list: [`docs/proof-v2-bootstrap.json`](proof-v2-bootstrap.json) (script:
 
 These remain team-run proofs, **not** external-user runs; the slots below are still the required external proof.
 
+## Real-wallet browser pass (Chrome + MetaMask extension, V2)
+
+Driven via browse MCP in the founder's own Chrome with the MetaMask extension — no signer bridge, no stubbed provider. Wallet `0x86e9…636c` (testnet tokens only); full tx list in `docs/proof.json` → `realWalletBrowserPass`.
+
+- Auto network switch: wallet sat on chain `0x1`, loaded the app → switched to `0x61` with **0 clicks** and no wrong-network banner.
+- Mint + wrap 800 cUSDC via the in-app helper (3 MetaMask txs), decrypted balance shown.
+- Opened file → decrypted `0 pts / 100 cUSDC / Starter` (permit signed).
+- Cycle 1: draw 100 → repay 101 (1% fee) → KMS closed bit → `100 pts / 250`. Cycle 2: draw 100 → debt `100.75` (encrypted-preferred 0.75% fee) → repay → `200 pts`. Cycle 3: draw 100 → repay 100.75 → **`300 pts / 600 limit / Established`**. Cooldowns observed and enforced between draws.
+- Passport eligibility: request `300 pts ∧ 400 cUSDC` → KMS bit `true` → recorded (`checks=1`), receipt *Eligibility verified*.
+- Merchant checkout: paid **Studio Headphones 400 cUSDC** (invoice 8) → KMS bit `eligible` → merchant paid (receipt; copies 2→1), debt `403.00`, then repaid 403 → **`400 pts / 600 limit / owed 0.00 / loans repaid 4`**.
+- Observer lens: sealed bars + ciphertext handles only; no plaintext leaks. `/how` ACL refusal confirmed live (`not entitled` from the relayer for lender `0xDbFe…E349`'s handle).
+- UI flash fix verified live: 26s poll window sampled 51× — 0 `Decrypting…`, 0 `Updating…`, values steady.
+
+Wallet confirmations were approved interactively by the user (MetaMask popups); this is a founder-wallet team run, still **not** an external-user run.
+
 ## External real-input runs (required proof — PENDING)
 
 Status: **not yet recorded.** This section must contain runs by non-team wallets, each with tx hashes appended to `docs/proof.json` (`runs[]`) and re-verified with `pnpm --filter @veilline/contracts verify:proof`. Until then, do not treat team/spike evidence as user proof.
