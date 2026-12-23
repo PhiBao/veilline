@@ -32,7 +32,17 @@ export default function PassportCard({
   onVerify?: () => void;
   verifying?: boolean;
 }) {
-  const sealed = mode === "observer" || score === undefined || limit === undefined;
+  // Observer always sees sealed bars. In My view the last decrypted values stay on screen while a
+  // refresh is in flight; "Decrypting…" only shows before anything has been decrypted.
+  const sealedBar = (wide: boolean) => (
+    <span className="passport-sealed">
+      <span
+        className={wide ? "passport-bar passport-bar-wide" : "passport-bar"}
+        aria-hidden="true"
+      />
+      <span className="passport-sealed-note">Sealed</span>
+    </span>
+  );
   return (
     <section className="passport" aria-labelledby="passport-heading">
       <div className="passport-top">
@@ -49,39 +59,38 @@ export default function PassportCard({
       <div className="passport-figures">
         <div>
           <span className="passport-figure-label">Credit score</span>
-          {sealed ? (
-            <span className="passport-sealed">
-              <span className="passport-bar passport-bar-wide" aria-hidden="true" />
-              <span className="passport-sealed-note">Sealed</span>
-            </span>
+          {mode === "observer" ? (
+            sealedBar(true)
+          ) : score !== undefined ? (
+            <span className="passport-figure">{score} pts</span>
           ) : loading ? (
             <span className="passport-figure decrypt-loading">Decrypting…</span>
           ) : (
-            <span className="passport-figure">{score} pts</span>
+            sealedBar(true)
           )}
         </div>
         <div>
           <span className="passport-figure-label">Credit line</span>
-          {sealed ? (
-            <span className="passport-sealed">
-              <span className="passport-bar passport-bar-wide" aria-hidden="true" />
-              <span className="passport-sealed-note">Sealed</span>
-            </span>
+          {mode === "observer" ? (
+            sealedBar(true)
+          ) : limit !== undefined ? (
+            <span className="passport-figure">{formatUsdc6(limit)} cUSDC</span>
           ) : loading ? (
             <span className="passport-figure decrypt-loading">Decrypting…</span>
           ) : (
-            <span className="passport-figure">{formatUsdc6(limit)} cUSDC</span>
+            sealedBar(true)
           )}
         </div>
         <div>
           <span className="passport-figure-label">Tier</span>
-          {sealed ? (
-            <span className="passport-sealed">
-              <span className="passport-bar" aria-hidden="true" />
-              <span className="passport-sealed-note">Sealed</span>
-            </span>
-          ) : (
+          {mode === "observer" ? (
+            sealedBar(false)
+          ) : score !== undefined ? (
             <span className="passport-figure passport-tier">{tierName(score)}</span>
+          ) : loading ? (
+            <span className="passport-figure decrypt-loading">Decrypting…</span>
+          ) : (
+            sealedBar(false)
           )}
         </div>
       </div>

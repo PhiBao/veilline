@@ -40,6 +40,23 @@ function LedgerRow({ label, children }: { label: string; children: React.ReactNo
   );
 }
 
+/** Self-contained second ticker so an active loan's countdown doesn't re-render the whole page. */
+function DueCell({ dueDate, active }: { dueDate: bigint; active: boolean }) {
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  useEffect(() => {
+    if (!active) return;
+    const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [active]);
+  if (!active) return <span>—</span>;
+  return (
+    <span>
+      {fmtDateTime(dueDate)}
+      <span className="due-countdown"> · {formatCountdown(Number(dueDate) - nowSec)}</span>
+    </span>
+  );
+}
+
 export default function Line() {
   const wallet = useWallet();
   const { lens } = useLens();
@@ -53,7 +70,6 @@ export default function Line() {
   });
   const openAction = useAction();
   const finishAction = useAction();
-  const [nowMs, setNowMs] = useState(() => Date.now());
   const [showTestToken, setShowTestToken] = useState(false);
   const [banner, setBanner] = useState<{ kind: "success" | "error" | "info"; text: string } | null>(
     null,
@@ -61,15 +77,10 @@ export default function Line() {
   const eligibilityAction = useAction();
   const [receipt, setReceipt] = useState<PrivacyReceiptData | null>(null);
 
-  useEffect(() => {
-    if (!data?.loanActive) return;
-    const t = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [data?.loanActive]);
-
+  // Refresh the on-chain view only; when ciphertext handles change the decrypt hook updates the
+  // plaintext in place (keeping the previous numbers on screen instead of flashing).
   const refreshAll = async () => {
     await account.refresh();
-    await decrypted.refresh();
   };
 
   // ---------- Disconnected landing (State A) ----------
@@ -128,7 +139,6 @@ export default function Line() {
   }
 
   const isObserver = lens === "observer";
-  const dueDelta = data?.dueDate ? Number(data.dueDate) - Math.floor(nowMs / 1000) : 0;
 
   const openFile = async () => {
     if (!wallet.walletClient || !wallet.address) return;
@@ -385,14 +395,7 @@ export default function Line() {
                   />
                 </LedgerRow>
                 <LedgerRow label="Due">
-                  {data.loanActive ? (
-                    <span>
-                      {fmtDateTime(data.dueDate)}
-                      <span className="due-countdown"> · {formatCountdown(dueDelta)}</span>
-                    </span>
-                  ) : (
-                    "—"
-                  )}
+                  <DueCell dueDate={data.dueDate} active={data.loanActive} />
                 </LedgerRow>
                 <LedgerRow label="Deposit">
                   <CipherValue
@@ -410,10 +413,13 @@ export default function Line() {
                 <LedgerRow label="Loans repaid">{String(data.repaidCount)}</LedgerRow>
                 <LedgerRow label="Defaults">{String(data.defaultCount)}</LedgerRow>
               </div>
-              <p className="field-help">
+              <p className="field-help" aria-live="polite">
                 {isObserver
                   ? "Sealed values are ciphertext handles. Only the owner’s wallet can decrypt them."
                   : "Only your wallet can read this."}
+                {!isObserver && decrypted.updating && decrypted.values ? (
+                  <span className="decrypt-updating"> Updating…</span>
+                ) : null}
               </p>
               <CreditJourney mode={lens} score={decrypted.values?.score} />
               <p className="mono muted">

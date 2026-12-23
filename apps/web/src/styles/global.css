@@ -449,6 +449,7 @@ h2 {
 }
 .decrypted-value {
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .decrypted-big {
   font-family: var(--font-display);
@@ -458,6 +459,25 @@ h2 {
 }
 .decrypt-loading {
   color: var(--ink-2);
+}
+.decrypt-updating {
+  color: var(--ink-3);
+  font-size: 13px;
+  animation: decrypt-pulse 1.2s ease-in-out infinite;
+}
+@keyframes decrypt-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decrypt-updating {
+    animation: none;
+  }
 }
 .due-countdown {
   color: var(--ink-2);

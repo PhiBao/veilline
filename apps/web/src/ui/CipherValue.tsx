@@ -47,8 +47,10 @@ export default function CipherValue({
   if (mode === "observer") {
     return <CipherChip handle={handle} typeLabel={typeLabel} barWidth={big ? 140 : 96} />;
   }
+  // Keep showing the last known plaintext while a refresh is in flight; "Decrypting…" is only for
+  // the first read when there is nothing to show yet.
+  if (valueText !== undefined)
+    return <span className={big ? "decrypted-big" : "decrypted-value"}>{valueText}</span>;
   if (loading) return <span className="decrypt-loading">Decrypting…</span>;
-  if (valueText === undefined)
-    return <CipherChip handle={handle} typeLabel={typeLabel} barWidth={big ? 140 : 96} />;
-  return <span className={big ? "decrypted-big" : "decrypted-value"}>{valueText}</span>;
+  return <CipherChip handle={handle} typeLabel={typeLabel} barWidth={big ? 140 : 96} />;
 }

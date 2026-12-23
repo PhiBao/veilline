@@ -66,7 +66,6 @@ export default function Pool() {
 
   const refreshAll = async () => {
     await account.refresh();
-    await decrypted.refresh();
     await pool.refresh();
   };
 
@@ -172,10 +171,13 @@ export default function Pool() {
                     </span>
                   </div>
                 </div>
-                <p className="field-help">
+                <p className="field-help" aria-live="polite">
                   {lens === "observer"
                     ? "Sealed values are ciphertext handles. Switch to My view to read your position."
                     : "Only your wallet can read this."}
+                  {lens === "mine" && decrypted.updating && decrypted.values ? (
+                    <span className="decrypt-updating"> Updating…</span>
+                  ) : null}
                 </p>
               </>
             ) : (
