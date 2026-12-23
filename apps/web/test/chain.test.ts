@@ -135,5 +135,9 @@ describe("web constants mirror CreditRules.sol", () => {
     expect(CREDIT.TIER3_LIMIT).toBe(num("TIER3_LIMIT"));
     expect(BigInt(CREDIT.SCORE_PER_REPAY)).toBe(num("SCORE_PER_REPAY"));
     expect(CREDIT.MIN_SCORE_PRINCIPAL).toBe(num("MIN_SCORE_PRINCIPAL"));
+    expect(BigInt(CREDIT.PREFERRED_FEE_BPS)).toBe(num("PREFERRED_FEE_BPS"));
+    expect(BigInt(CREDIT.DRAW_COOLDOWN)).toBe(num("DRAW_COOLDOWN"));
+    expect(CREDIT.POINTS_CAP_PRINCIPAL).toBe(num("POINTS_CAP_PRINCIPAL"));
+    expect(CREDIT.FACTORY_MAX_INVOICE).toBe(num("FACTORY_MAX_INVOICE"));
   });
 });

@@ -20,4 +20,9 @@ abstract contract CreditRules {
     uint32 internal constant SCORE_PER_REPAY = 100;
     uint64 internal constant MIN_SCORE_PRINCIPAL = 10_000_000; // 10.00 cUSDC
     uint256 internal constant ACTIVITY_CAP = 20;
+    // V2 economics hardening (VeillinePoolV2):
+    uint64 internal constant PREFERRED_FEE_BPS = 75; // 0.75% once score >= TIER1_SCORE
+    uint64 internal constant DRAW_COOLDOWN = 60; // seconds before the next draw after a closed loan
+    uint64 internal constant POINTS_CAP_PRINCIPAL = 100_000_000; // principal that earns the full SCORE_PER_REPAY
+    uint64 internal constant FACTORY_MAX_INVOICE = 1_500_000_000; // merchant invoice ceiling (top tier limit)
 }

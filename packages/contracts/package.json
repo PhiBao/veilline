@@ -13,7 +13,9 @@
     "deploy:bscTestnet": "printf 'y\\n' | hardhat ignition deploy ignition/modules/VeillinePool.ts --network bscTestnet",
     "export-abi": "node scripts/export-abi.ts",
     "verify:proof": "node scripts/verify-proof.ts",
-    "live-run": "hardhat run scripts/live-run.ts --network bscTestnet"
+    "live-run": "hardhat run scripts/live-run.ts --network bscTestnet",
+    "deploy:v2": "hardhat run scripts/deploy-v2.ts --network bscTestnet",
+    "live-run:v2": "hardhat run scripts/live-run-v2.ts --network bscTestnet"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",

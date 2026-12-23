@@ -1,0 +1,10 @@
+{
+  "chainId": 97,
+  "chain": "BNB Smart Chain testnet",
+  "explorer": "https://testnet.bscscan.com",
+  "veillinePoolV2": "0xba3d68460d1ebbfa7e236aca1a7cd0bfe398b436",
+  "deployTx": "0x4296dc53237c3c56fbb56016a455473a0d9dd65b7aeec5990e112667a7faf455",
+  "cusdcMock": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "version": "v2 (passport eligibility + merchant checkout + weighted points/preferred fee/cooldown)",
+  "predecessor": "0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB"
+}

@@ -2,6 +2,7 @@
 export const addresses = {
   chainId: 97,
   veillinePool: "0x29C03D59d17c2132dB2fA0CCfbd03c218E2C07fB",
+  veillinePoolV2: "0xba3d68460d1ebbfa7e236aca1a7cd0bfe398b436",
   cusdcMock: "0xbD875FBC6048461f703691793049Da082CeF9e78",
   usdcMock: "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
   confidentialTokenRegistry: "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
