@@ -120,6 +120,10 @@ export default function Line() {
             <li>
               <span className="step-num">03</span> Repay on time — your limit steps up, privately.
             </li>
+            <li>
+              <span className="step-num">04</span>{" "}
+              <Link href="/shop">Spend privately at the demo shop</Link>
+            </li>
           </ol>
         </div>
         <aside aria-label="Sealed credit passport specimen">

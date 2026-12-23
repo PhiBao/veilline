@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Address, WalletClient } from "viem";
-import { formatUsdc6, parseUsdc6 } from "../chain/clients.ts";
+import { formatCountdown, formatUsdc6, parseUsdc6 } from "../chain/clients.ts";
 import type { AccountView } from "../chain/contracts.ts";
 import { CREDIT, TERM_OPTIONS } from "../config.ts";
 import { DRAW_STEPS, drawFlow } from "../flows/draw.ts";
@@ -33,10 +33,19 @@ export default function DrawPanel({
   const [zeroDebtNotice, setZeroDebtNotice] = useState(false);
   const action = useAction();
 
+  // Tick the cooldown locally so the button unlocks the moment it expires instead of
+  // waiting for the next 20s account poll.
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const cooldownLeft = Math.max(0, Math.ceil(Number(accountView.nextDrawAt) - nowMs / 1000));
+  const cooldownActive = cooldownLeft > 0;
+  useEffect(() => {
+    if (!cooldownActive) return;
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [cooldownActive]);
+
   const parsed = parseUsdc6(amountStr);
   const fee = parsed !== null ? (parsed * BigInt(CREDIT.FEE_BPS)) / BigInt(CREDIT.BPS) : null;
-  const cooldownActive =
-    accountView.nextDrawAt > 0n && accountView.nextDrawAt * 1000n > BigInt(Date.now());
   const overLimit = parsed !== null && decryptedLimit !== undefined && parsed > decryptedLimit;
 
   const submit = async (e: React.FormEvent) => {
@@ -138,7 +147,8 @@ export default function DrawPanel({
         {cooldownActive ? (
           <Notice kind="info">
             <span>
-              Next draw unlocks after the {CREDIT.DRAW_COOLDOWN}s cooldown from your last loan.
+              Next draw unlocks in {formatCountdown(cooldownLeft)} — the contract spaces draws by{" "}
+              {CREDIT.DRAW_COOLDOWN}s after a closed loan.
             </span>
           </Notice>
         ) : null}
