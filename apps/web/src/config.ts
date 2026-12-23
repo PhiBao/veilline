@@ -52,7 +52,8 @@ export const DEMO_INVOICE_GROUPS = [
   {
     product: "Desk Lamp",
     blurb: "Warm task light for late-night builds.",
-    invoiceIds: [1, 2, 3],
+    // 1-3 sold in the live demo runs; 10-12 are the restock so a fresh borrower can always buy one.
+    invoiceIds: [10, 11, 12],
   },
   {
     product: "Field Keyboard",

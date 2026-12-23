@@ -147,9 +147,12 @@ Deployed app: https://veilline.vercel.app (Vercel production, verified logged-ou
 
 ## Media
 
-- Demo video (2:07, recorded on the live app with a real testnet checkout): [`docs/media/veilline-demo.mp4`](docs/media/veilline-demo.mp4) · [`script`](docs/media/demo-video-script.md) · subtitles [`veilline-demo.srt`](docs/media/veilline-demo.srt)
-- Pitch (9 slides): short-cut speaker notes (~1:50) in [`docs/media/pitch-speaker-notes.md`](docs/media/pitch-speaker-notes.md) and the deck's `notes` export · recorded pitch video [`docs/media/veilline-pitch.mp4`](docs/media/veilline-pitch.mp4) (2:44, earlier longer narration) · deck source `~/open-slide/slides/veilline-pitch/index.tsx`
-- X post draft (not posted): [`docs/media/x-post.md`](docs/media/x-post.md)
+- **HackQuest submission (submitted 2026-12-23, Zama track):** [project page](https://www.hackquest.io/projects/veilline) · copy, links and gallery notes in [`docs/media/hackquest-project.md`](docs/media/hackquest-project.md)
+- Demo video (2:07, recorded on the live app with a real testnet checkout): [YouTube](https://youtu.be/mfMyPC43BNw) · [`docs/media/veilline-demo.mp4`](docs/media/veilline-demo.mp4) · [`script`](docs/media/demo-video-script.md) · subtitles [`veilline-demo.srt`](docs/media/veilline-demo.srt)
+- Pitch (9 slides): [YouTube](https://youtu.be/41XgCtoQjF4) · [`docs/media/veilline-pitch.mp4`](docs/media/veilline-pitch.mp4) (recorded 2:44 cut) · short-cut speaker notes (~1:50) in [`docs/media/pitch-speaker-notes.md`](docs/media/pitch-speaker-notes.md) and the deck's `notes` export · deck source `~/open-slide/slides/veilline-pitch/index.tsx`
+- X post: [@0xKiter](https://x.com/0xKiter/status/2135668386269192341) · draft in [`docs/media/x-post.md`](docs/media/x-post.md)
+- Brand: [`docs/media/brand/veilline-logo.png`](docs/media/brand/veilline-logo.png) (1024 square, served at `/logo.png`) · [`veilline-lockup.png`](docs/media/brand/veilline-lockup.png)
+- Screenshots: [`docs/media/screenshots/`](docs/media/screenshots/) (landing, My view, Observer sealed, merchant receipt, shop, `/how` boundary, pool) and 1280×720 gallery crops in [`gallery/`](docs/media/screenshots/gallery/)
 
 Both videos come from the open-video-demo / open-slide toolkits; the demo video's purchase is a real
 BNB Smart Chain testnet transaction from the demo wallet (tx hashes in the script doc).
